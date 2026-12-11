@@ -44,6 +44,10 @@ Other commands:
 
 Progress is saved on the device (AsyncStorage). Settings has a reset button with a confirmation dialog.
 
+**Testing shortcut:** under `npx expo start`, Settings has "Unlock every compound" so any reaction can be tried directly. It is not in release builds.
+
+The textbooks are not part of this repository.
+
 ## 3. What is implemented
 
 **Modes**: Free Lab, Synthesis Challenge (missions with multiple valid pathways), Reaction Rush (60 s, no repeats until the whole deck has been seen), Chemistry Atlas (search by name, formula, functional group, reaction type).
@@ -55,9 +59,9 @@ Progress is saved on the device (AsyncStorage). Settings has a reset button with
 **NCERT**: 62 of the 70 reactions show their Class XI or XII chapter and page (Reprint 2026-27), and the Reactions tab can be filtered by class.
 
 **Difficulty** (changeable any time, progress is kept):
-- Beginner: guided lab cards, free hints, fundamentals.
+- Beginner: free goal checklist and hints, fundamentals.
 - Intermediate: you choose reagents and conditions; oxidation states shown; controlled vs. full oxidation depends on conditions.
-- Advanced: no guide; mechanism identification, limiting reagent and yield, selectivity notes.
+- Advanced: no checklist; mechanism identification, limiting reagent and yield, selectivity notes.
 
 **Screens (16)**: splash, menu, difficulty, lab, reaction network, atlas, missions, compound picker, experiment, result, compound detail (structure viewer with functional-group highlight), mission detail, Reaction Rush, progress, settings. Bottom nav: Lab / Reactions / Atlas / Missions.
 
@@ -69,6 +73,8 @@ Progress is saved on the device (AsyncStorage). Settings has a reset button with
 - Aromatic: nitration, bromination, reduction of nitrobenzene to aniline
 - Inorganic: neutralisation, precipitation, displacement, decomposition, redox, hydrogen peroxide disproportionation, copper-ammonia complex
 - Organometallic: Grignard formation and reactions with ethanal and CO2
+- Named reactions: ozonolysis, Friedel-Crafts, Wurtz, Finkelstein, Swarts, Williamson, Lucas test, Kolbe, Reimer-Tiemann, aldol, Cannizzaro, Fehling, iodoform, Clemmensen, Wolff-Kishner, Hoffmann, diazotisation, Sandmeyer
+- Textbook alternatives are accepted where there are several correct reagents (for example PCC or dichromate)
 
 Mission 12, "From Ethene to Ethanoic Acid", works as the spec example: ethene → ethanol → ethanal → ethanoic acid, or via the direct ethanol → ethanoic acid route. After completing it, all valid routes are listed.
 
@@ -80,7 +86,7 @@ Mission 12, "From Ethene to Ethanoic Acid", works as the spec example: ethene �
 
 ## 4. Data sources
 
-- **Curated local database** (`src/data/*.json`): all gameplay reactions. Written for this project from standard textbook chemistry and checked by the validator (balanced atoms and charge, formulas match structures, valid references). **They were written by an AI and checked by software, not by a chemist or textbook proofreader. Have a teacher review them before classroom use.**
+- **Curated local database** (`src/data/*.json`): all gameplay reactions. Written for this project from standard textbook chemistry, partly compared with the NCERT Class XI and XII books, and checked by the validator (balanced atoms and charge, formulas match structures, valid references). **They were written by an AI and checked by software, not by a chemist or textbook proofreader. Have a teacher review them before classroom use.**
 - **PubChem** (optional, compound detail screen): looks up formula, weight, IUPAC name and InChIKey by name, caches locally, and warns if its formula disagrees with ours. Never used for reaction rules.
 - **Open Reaction Database**: importer script only (below). No ORD data ships with the game.
 
@@ -96,9 +102,11 @@ Mission 12, "From Ethene to Ethanoic Acid", works as the spec example: ethene �
 - **Live PubChem has not been tested.** The build sandbox could not reach it. The client is tested against mocked responses only (success, cache, 404, rate limit, offline, formula mismatch). Try the button once on your device.
 - **Not tested on a physical phone or in Expo Go.** What was verified: TypeScript is clean; all 93 tests pass; the Android bundle builds offline with Metro; and the web build was driven headlessly through menu → difficulty → lab → experiment → result → mission completion with no console errors. Touch feel, haptics, safe-area insets and performance on real devices are unverified.
 - **Package versions were pinned offline** from Expo's bundled version list because Expo's servers were unreachable. `npx expo install --check` on your machine is a good first step.
+- **Chemistry not fully verified:** colours, observations and state symbols have not been checked against a textbook, and the newest 20 reactions have no mechanisms or missions.
+- **Known simplifications:** the sodium hydroxide step after reducing nitrobenzene and the acid work-up after LiAlH4 are explained but not selected; the copper-ammonia equation leaves out two water ligands.
 - **No Rhea or KEGG integration** (listed as optional/future).
 - **No condition-optimisation mechanic.** Advanced mechanics implemented: limiting reagent/yield, mechanism identification, competing-pathway notes, strict condition selection. "Yield" is a typical textbook value per reaction, not a simulation.
-- Scale is a little above the spec's "approximate" targets (46 compounds, 49 reactions) but is still a small, teaching-sized database, not a research tool. Several real-world subtleties (e.g. mixtures of products in radical halogenation) are noted in text rather than simulated.
+- This is not all of NCERT. Scale is well above the original targets but is still a small, teaching-sized database, not a research tool. Several real-world subtleties (e.g. mixtures of products in radical halogenation) are noted in text rather than simulated.
 - Structure diagrams exist for organic compounds and small inorganics; compounds without a drawing show their formula instead of an invented picture.
 - No sound effects. No accessibility audit beyond labels and 48 px touch targets.
 - Missions unlock families in a fixed order; there is no save-slot or cloud sync.
@@ -115,5 +123,6 @@ src/storage/    persistence (AsyncStorage-compatible, tested in memory)
 src/services/   optional PubChem client
 src/ui/         shared components, animation, structure viewer
 scripts/        validate-data, import-ord
+Books/          local textbooks for reference (not committed)
 tests/          93 tests (node:test via tsx)
 ```
