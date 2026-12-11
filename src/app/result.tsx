@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 import { molarMass, prettyFormula } from "../chem/formula";
 import { stoichiometry } from "../chem/stoich";
+import { MECHANISMS } from "../data/mechanisms";
 import type { Mission, Reaction } from "../data/types";
 import { db } from "../engine/db";
 import { resolveRoute } from "../engine/engine";
@@ -25,6 +26,7 @@ import { Badge, Body, Button, Chip, GlassCard, Muted, Screen, SectionTitle } fro
 import { CompoundVisual, Formula } from "../ui/CompoundVisual";
 import { Equation } from "../ui/Equation";
 import { haptic } from "../ui/haptics";
+import { MechanismPlayer } from "../ui/MechanismPlayer";
 import { ReactionAnimation } from "../ui/ReactionAnimation";
 import { colors } from "../ui/theme";
 
@@ -170,9 +172,10 @@ export default function Result() {
   const mechQ = g.difficulty === "advanced" ? mechanismQuestion(reaction) : null;
   const optionName = last.success.optionIndex >= 0 ? "alternative route" : null;
   const repeat = !last.reward.newReaction;
+  const mechanism = last.success.optionIndex < 0 ? MECHANISMS[reaction.id] : undefined;
 
   return (
-    <Screen title={repeat ? "Reaction repeated" : "Reaction successful"} subtitle={REACTION_TYPE_LABELS[reaction.reactionType] + (reaction.subtype ? ` · ${reaction.subtype}` : "")} back>
+    <Screen title={repeat ? "Reaction repeated" : "Reaction successful"} subtitle={REACTION_TYPE_LABELS[reaction.reactionType] + (reaction.subtype && !(mechQ && !g.solved.includes(`${reaction.id}:mechanism`)) ? ` · ${reaction.subtype}` : "")} back>
       <GlassCard accent={colors.green}>
         <Text style={{ color: colors.green, fontWeight: "800", fontSize: 12, letterSpacing: 1 }}>{repeat ? "KNOWN REACTION · NO NEW PROGRESS" : "NEW DISCOVERY"}</Text>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginVertical: 6 }}>
@@ -231,6 +234,15 @@ export default function Result() {
           <Muted key={i}>⚖ {n}</Muted>
         ))}
       </GlassCard>
+
+      {mechanism ? (
+        <GlassCard accent={colors.violet}>
+          <Text style={{ color: colors.violet, fontSize: 11, fontWeight: "800", letterSpacing: 1 }}>HOW IT HAPPENS</Text>
+          {/* the name is a quiz answer at advanced level until it is solved */}
+          {!mechQ || g.solved.includes(`${reaction.id}:mechanism`) ? <Body style={{ fontWeight: "700" }}>{mechanism.title}</Body> : null}
+          <MechanismPlayer key={reaction.id} mechanism={mechanism} />
+        </GlassCard>
+      ) : null}
 
       {showOx ? (
         <GlassCard accent={colors.orange}>

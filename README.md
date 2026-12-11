@@ -13,7 +13,7 @@ npm install
 npx expo start
 ```
 
-Checks (type-check, database validation, 79 tests):
+Checks (type-check, database validation, 82 tests):
 
 ```bash
 npm run check
@@ -47,6 +47,8 @@ Progress is saved on the device (AsyncStorage). Settings has a reset button with
 ## 3. What is implemented
 
 **Modes**: Free Lab, Synthesis Challenge (missions with multiple valid pathways), Reaction Rush (60 s, no repeats until the whole deck has been seen), Chemistry Atlas (search by name, formula, functional group, reaction type).
+
+**Mechanisms**: the result screen steps through curly-arrow mechanisms for bromine and hydrogen bromide adding to ethene, and for substitution and elimination of bromoethane. A test checks that the arrows of each step produce the next one.
 
 **Difficulty** (changeable any time, progress is kept):
 - Beginner: guided lab cards, free hints, fundamentals.
@@ -88,7 +90,7 @@ Mission 12, "From Ethene to Ethanoic Acid", works as the spec example: ethene �
 ## 6. Incomplete, untested or missing (read this)
 
 - **Live PubChem has not been tested.** The build sandbox could not reach it. The client is tested against mocked responses only (success, cache, 404, rate limit, offline, formula mismatch). Try the button once on your device.
-- **Not tested on a physical phone or in Expo Go.** What was verified: TypeScript is clean; all 79 tests pass; the Android bundle builds offline with Metro; and the web build was driven headlessly through menu → difficulty → lab → experiment → result → mission completion with no console errors. Touch feel, haptics, safe-area insets and performance on real devices are unverified.
+- **Not tested on a physical phone or in Expo Go.** What was verified: TypeScript is clean; all 82 tests pass; the Android bundle builds offline with Metro; and the web build was driven headlessly through menu → difficulty → lab → experiment → result → mission completion with no console errors. Touch feel, haptics, safe-area insets and performance on real devices are unverified.
 - **Package versions were pinned offline** from Expo's bundled version list because Expo's servers were unreachable. `npx expo install --check` on your machine is a good first step.
 - **No Rhea or KEGG integration** (listed as optional/future).
 - **No condition-optimisation mechanic.** Advanced mechanics implemented: limiting reagent/yield, mechanism identification, competing-pathway notes, strict condition selection. "Yield" is a typical textbook value per reaction, not a simulation.
@@ -109,5 +111,5 @@ src/storage/    persistence (AsyncStorage-compatible, tested in memory)
 src/services/   optional PubChem client
 src/ui/         shared components, animation, structure viewer
 scripts/        validate-data, import-ord
-tests/          79 tests (node:test via tsx)
+tests/          82 tests (node:test via tsx)
 ```
