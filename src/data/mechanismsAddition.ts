@@ -1,0 +1,221 @@
+// Hydration, substitution by ammonia, the eliminations to ethyne, hydride
+// reduction and radical bromination. Drawing area is 300 x 220.
+
+import type { Mechanism } from "../chem/mechanism";
+
+type Pos = Record<string, [number, number]>;
+type Bonds = Mechanism["frames"][number]["bonds"];
+
+export function hydration(propene: boolean): Mechanism {
+  const g = propene ? "me" : "h4";
+  const base: Bonds = [["c1", "c2", 1], ["c1", "h1", 1], ["c1", "h2", 1], ["c2", "h3", 1], ["c2", g, 1]];
+  const at: Pos = { c1: [100, 75], c2: [100, 140], h1: [55, 62], h2: [90, 30], h3: [52, 148], [g]: [105, 190] };
+  const water: Bonds = [["o", "ha", 1], ["o", "hb", 1]];
+  return {
+    title: "Acid-catalysed hydration",
+    atoms: { c1: "C", c2: "C", h1: "H", h2: "H", h3: "H", [g]: propene ? "Me" : "H", hp: "H", o: "O", ha: "H", hb: "H" },
+    frames: [
+      {
+        caption: "The acid catalyst supplies H⁺. The π electrons of the double bond take it.",
+        pos: { ...at, hp: [180, 70], o: [235, 140], ha: [268, 125], hb: [240, 175] },
+        bonds: [["c1", "c2", 2], ...base.slice(1), ...water],
+        lone: { o: 4 },
+        arrows: [{ from: { bond: ["c1", "c2"] }, to: { bond: ["c1", "hp"] }, bend: -28 }],
+      },
+      {
+        caption: propene
+          ? "The H⁺ joins the end carbon, leaving the positive charge on the middle carbon. This secondary carbocation is more stable than a primary one (Markovnikov). Water attacks it."
+          : "A carbocation forms. A lone pair on a water molecule attacks it.",
+        pos: { ...at, hp: [148, 58], o: [205, 140], ha: [235, 112], hb: [240, 165] },
+        bonds: [...base, ["c1", "hp", 1], ...water],
+        lone: { o: 4 },
+        arrows: [{ from: { lone: "o" }, to: { bond: ["o", "c2"] }, bend: 28 }],
+      },
+      {
+        caption: "The oxygen now has three bonds and a positive charge. It releases a proton.",
+        pos: { ...at, hp: [148, 58], o: [170, 140], ha: [190, 105], hb: [220, 160] },
+        bonds: [...base, ["c1", "hp", 1], ["c2", "o", 1], ...water],
+        lone: { o: 2 },
+        arrows: [{ from: { bond: ["o", "hb"] }, to: { atom: "o" }, bend: -26 }],
+      },
+      {
+        caption: `${propene ? "Propan-2-ol" : "Ethanol"} forms and H⁺ is released again, so the acid is a catalyst.`,
+        pos: { ...at, hp: [148, 58], o: [170, 140], ha: [190, 105], hb: [250, 175] },
+        bonds: [...base, ["c1", "hp", 1], ["c2", "o", 1], ["o", "ha", 1]],
+        lone: { o: 4 },
+      },
+    ],
+  };
+}
+
+export const ammonia: Mechanism = {
+  title: "Nucleophilic substitution by ammonia",
+  atoms: { n: "N", a: "H", b: "H", c: "H", c1: "C", me: "Me", h1: "H", h2: "H", br: "Br", n2: "N", d: "H", e: "H", f: "H" },
+  frames: [
+    {
+      caption: "The lone pair on ammonia attacks the δ+ carbon, and the C–Br bond breaks.",
+      pos: { n: [75, 100], a: [45, 80], b: [45, 120], c: [90, 135], c1: [170, 100], me: [170, 45], h1: [155, 142], h2: [190, 142], br: [245, 100], n2: [80, 188], d: [48, 195], e: [112, 198], f: [80, 213] },
+      bonds: [["n", "a", 1], ["n", "b", 1], ["n", "c", 1], ["c1", "me", 1], ["c1", "h1", 1], ["c1", "h2", 1], ["c1", "br", 1], ["n2", "d", 1], ["n2", "e", 1], ["n2", "f", 1]],
+      lone: { n: 2, br: 6, n2: 2 },
+      partialCharge: { c1: "δ+", br: "δ−" },
+      arrows: [
+        { from: { lone: "n" }, to: { bond: ["n", "c1"] }, bend: -28 },
+        { from: { bond: ["c1", "br"] }, to: { atom: "br" }, bend: -26 },
+      ],
+    },
+    {
+      caption: "An ethylammonium ion forms. A second ammonia molecule removes one of its protons.",
+      pos: { n: [115, 100], a: [90, 70], b: [75, 105], c: [100, 135], c1: [170, 100], me: [170, 45], h1: [155, 142], h2: [190, 142], br: [262, 100], n2: [75, 188], d: [43, 195], e: [107, 200], f: [75, 213] },
+      bonds: [["n", "a", 1], ["n", "b", 1], ["n", "c", 1], ["n", "c1", 1], ["c1", "me", 1], ["c1", "h1", 1], ["c1", "h2", 1], ["n2", "d", 1], ["n2", "e", 1], ["n2", "f", 1]],
+      lone: { br: 8, n2: 2 },
+      arrows: [
+        { from: { lone: "n2" }, to: { bond: ["n2", "c"] }, bend: -22 },
+        { from: { bond: ["n", "c"] }, to: { atom: "n" }, bend: 26 },
+      ],
+    },
+    {
+      caption: "Ethylamine, plus an ammonium ion and a bromide ion (together, ammonium bromide).",
+      pos: { n: [115, 100], a: [90, 70], b: [75, 105], c: [92, 158], c1: [170, 100], me: [170, 45], h1: [155, 142], h2: [190, 142], br: [262, 150], n2: [70, 185], d: [38, 192], e: [102, 198], f: [70, 213] },
+      bonds: [["n", "a", 1], ["n", "b", 1], ["n", "c1", 1], ["c1", "me", 1], ["c1", "h1", 1], ["c1", "h2", 1], ["n2", "c", 1], ["n2", "d", 1], ["n2", "e", 1], ["n2", "f", 1]],
+      lone: { n: 2, br: 8 },
+    },
+  ],
+};
+
+export const toBromoethene: Mechanism = {
+  title: "Elimination (E2)",
+  atoms: { o: "O", ho: "H", ha: "H", c1: "C", c2: "C", br1: "Br", h1: "H", h2: "H", h3: "H", br2: "Br" },
+  frames: [
+    {
+      caption: "Hydroxide takes a hydrogen from one carbon while a bromide ion leaves from the other.",
+      pos: { o: [52, 40], ho: [20, 58], ha: [85, 76], c1: [108, 125], c2: [175, 125], br2: [220, 175], h2: [185, 76], h3: [225, 112], h1: [60, 140], br1: [100, 185] },
+      bonds: [["o", "ho", 1], ["c1", "ha", 1], ["c1", "c2", 1], ["c2", "br2", 1], ["c2", "h2", 1], ["c2", "h3", 1], ["c1", "h1", 1], ["c1", "br1", 1]],
+      lone: { o: 6, br1: 6, br2: 6 },
+      arrows: [
+        { from: { lone: "o" }, to: { bond: ["o", "ha"] }, bend: -22 },
+        { from: { bond: ["c1", "ha"] }, to: { bond: ["c1", "c2"] }, bend: -26 },
+        { from: { bond: ["c2", "br2"] }, to: { atom: "br2" }, bend: 28 },
+      ],
+    },
+    {
+      caption: "Bromoethene, water and a bromide ion.",
+      pos: { o: [52, 40], ho: [22, 62], ha: [88, 52], c1: [112, 130], c2: [175, 130], br2: [262, 188], h2: [208, 92], h3: [208, 168], h1: [78, 94], br1: [78, 175] },
+      bonds: [["o", "ho", 1], ["o", "ha", 1], ["c1", "c2", 2], ["c2", "h2", 1], ["c2", "h3", 1], ["c1", "h1", 1], ["c1", "br1", 1]],
+      lone: { o: 4, br1: 6, br2: 8 },
+    },
+  ],
+};
+
+export const toEthyne: Mechanism = {
+  title: "Second elimination with amide ion",
+  atoms: { n: "N", na: "H", nb: "H", ha: "H", c1: "C", c2: "C", br: "Br", h1: "H", h2: "H" },
+  frames: [
+    {
+      caption: "The amide ion NH₂⁻, from sodium amide, is a strong enough base to remove a hydrogen from the double bond.",
+      pos: { n: [55, 45], na: [22, 32], nb: [30, 75], ha: [90, 78], c1: [112, 125], c2: [180, 125], br: [225, 175], h1: [70, 160], h2: [220, 88] },
+      bonds: [["n", "na", 1], ["n", "nb", 1], ["c1", "ha", 1], ["c1", "c2", 2], ["c2", "br", 1], ["c1", "h1", 1], ["c2", "h2", 1]],
+      lone: { n: 4, br: 6 },
+      arrows: [
+        { from: { lone: "n" }, to: { bond: ["n", "ha"] }, bend: -22 },
+        { from: { bond: ["c1", "ha"] }, to: { bond: ["c1", "c2"] }, bend: -26 },
+        { from: { bond: ["c2", "br"] }, to: { atom: "br" }, bend: 28 },
+      ],
+    },
+    {
+      caption: "Ethyne, ammonia and a bromide ion.",
+      pos: { n: [55, 45], na: [22, 32], nb: [30, 75], ha: [88, 40], c1: [115, 130], c2: [180, 130], br: [262, 188], h1: [70, 130], h2: [225, 130] },
+      bonds: [["n", "na", 1], ["n", "nb", 1], ["n", "ha", 1], ["c1", "c2", 3], ["c1", "h1", 1], ["c2", "h2", 1]],
+      lone: { n: 2, br: 8 },
+    },
+  ],
+};
+
+export function reduction(ketone: boolean): Mechanism {
+  const g = ketone ? "me2" : "h";
+  return {
+    title: "Nucleophilic addition of hydride",
+    atoms: { hm: "H", c: "C", me: "Me", [g]: ketone ? "Me" : "H", o: "O", ow: "O", hw: "H", hx: "H" },
+    frames: [
+      {
+        caption: "NaBH₄ delivers a hydride ion (H⁻) to the δ+ carbon of the C=O group, and one pair of the double bond moves onto oxygen.",
+        pos: { hm: [60, 110], c: [145, 110], me: [135, 165], [g]: [135, 55], o: [200, 110], ow: [250, 185], hw: [250, 150], hx: [278, 200] },
+        bonds: [["c", "me", 1], ["c", g, 1], ["c", "o", 2], ["ow", "hw", 1], ["ow", "hx", 1]],
+        lone: { hm: 2, o: 4, ow: 4 },
+        partialCharge: { c: "δ+", o: "δ−" },
+        arrows: [
+          { from: { lone: "hm" }, to: { bond: ["hm", "c"] }, bend: -26 },
+          { from: { bond: ["c", "o"] }, to: { atom: "o" }, bend: -28 },
+        ],
+      },
+      {
+        caption: "An alkoxide ion forms. It takes a proton from the solvent (water or ethanol).",
+        pos: { hm: [90, 110], c: [140, 110], me: [135, 165], [g]: [135, 55], o: [190, 110], hw: [225, 140], ow: [255, 170], hx: [280, 198] },
+        bonds: [["hm", "c", 1], ["c", "me", 1], ["c", g, 1], ["c", "o", 1], ["ow", "hw", 1], ["ow", "hx", 1]],
+        lone: { o: 6, ow: 4 },
+        arrows: [
+          { from: { lone: "o" }, to: { bond: ["o", "hw"] }, bend: -24 },
+          { from: { bond: ["ow", "hw"] }, to: { atom: "ow" }, bend: -24 },
+        ],
+      },
+      {
+        caption: ketone ? "Propan-2-ol, a secondary alcohol, and a hydroxide ion." : "Ethanol, a primary alcohol, and a hydroxide ion.",
+        pos: { hm: [90, 110], c: [140, 110], me: [135, 165], [g]: [135, 55], o: [190, 110], hw: [228, 90], ow: [255, 175], hx: [280, 200] },
+        bonds: [["hm", "c", 1], ["c", "me", 1], ["c", g, 1], ["c", "o", 1], ["o", "hw", 1], ["ow", "hx", 1]],
+        lone: { o: 4, ow: 6 },
+      },
+    ],
+    note: "The hydride really comes from the BH₄⁻ ion. It is drawn on its own to keep the picture clear.",
+  };
+}
+
+export const radical: Mechanism = {
+  title: "Free-radical substitution",
+  atoms: { br1: "Br", br2: "Br", c: "C", me: "Me", h1: "H", h2: "H", hx: "H", br3: "Br", br4: "Br" },
+  frames: [
+    {
+      caption: "Initiation: UV light splits the Br–Br bond evenly. Each bromine keeps one electron.",
+      pos: { br1: [150, 50], br2: [220, 50], c: [95, 140], me: [40, 140], h1: [95, 95], h2: [95, 185], hx: [135, 140] },
+      bonds: [["br1", "br2", 1], ["c", "me", 1], ["c", "h1", 1], ["c", "h2", 1], ["c", "hx", 1]],
+      lone: { br1: 6, br2: 6 },
+      arrows: [
+        { from: { bond: ["br1", "br2"] }, to: { atom: "br1" }, bend: 28, single: true },
+        { from: { bond: ["br1", "br2"] }, to: { atom: "br2" }, bend: -28, single: true },
+      ],
+    },
+    {
+      caption: "Propagation, step 1: a bromine radical pulls a hydrogen atom off ethane.",
+      pos: { br1: [258, 140], br2: [262, 40], c: [95, 140], me: [40, 140], h1: [95, 95], h2: [95, 185], hx: [140, 140] },
+      bonds: [["c", "me", 1], ["c", "h1", 1], ["c", "h2", 1], ["c", "hx", 1]],
+      lone: { br1: 7, br2: 7 },
+      arrows: [
+        { from: { lone: "br1" }, to: { bond: ["br1", "hx"] }, bend: 22, single: true },
+        { from: { bond: ["c", "hx"] }, to: { bond: ["br1", "hx"] }, bend: -24, single: true },
+        { from: { bond: ["c", "hx"] }, to: { atom: "c" }, bend: 26, single: true },
+      ],
+    },
+    {
+      caption: "HBr and an ethyl radical are left. A second Br₂ molecule arrives.",
+      pos: { br1: [215, 195], br2: [262, 40], c: [95, 140], me: [40, 140], h1: [95, 95], h2: [95, 185], hx: [170, 195] },
+      bonds: [["c", "me", 1], ["c", "h1", 1], ["c", "h2", 1], ["br1", "hx", 1]],
+      lone: { c: 1, br1: 6, br2: 7 },
+    },
+    {
+      caption: "Propagation, step 2: the ethyl radical takes one bromine atom from Br₂.",
+      pos: { br1: [215, 195], br2: [262, 40], c: [95, 140], me: [40, 140], h1: [95, 95], h2: [95, 185], hx: [170, 195], br3: [208, 140], br4: [270, 140] },
+      bonds: [["c", "me", 1], ["c", "h1", 1], ["c", "h2", 1], ["br1", "hx", 1], ["br3", "br4", 1]],
+      lone: { c: 1, br1: 6, br2: 7, br3: 6, br4: 6 },
+      arrows: [
+        { from: { lone: "c" }, to: { bond: ["c", "br3"] }, bend: -26, single: true },
+        { from: { bond: ["br3", "br4"] }, to: { bond: ["c", "br3"] }, bend: 28, single: true },
+        { from: { bond: ["br3", "br4"] }, to: { atom: "br4" }, bend: -28, single: true },
+      ],
+    },
+    {
+      caption: "Bromoethane, and a new bromine radical that carries the chain on.",
+      pos: { br1: [215, 195], br2: [262, 40], c: [95, 140], me: [40, 140], h1: [95, 95], h2: [95, 185], hx: [170, 195], br3: [150, 140], br4: [270, 115] },
+      bonds: [["c", "me", 1], ["c", "h1", 1], ["c", "h2", 1], ["br1", "hx", 1], ["c", "br3", 1]],
+      lone: { br1: 6, br2: 7, br3: 6, br4: 7 },
+    },
+  ],
+  note: "Termination: the chain stops when two radicals meet, for example Br• + Br• or two ethyl radicals (giving butane).",
+};
