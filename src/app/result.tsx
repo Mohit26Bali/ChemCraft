@@ -5,6 +5,7 @@ import { Modal, Pressable, Text, View } from "react-native";
 import { molarMass, prettyFormula } from "../chem/formula";
 import { stoichiometry } from "../chem/stoich";
 import { MECHANISMS } from "../data/mechanisms";
+import { NCERT, ncertLabel } from "../data/ncert";
 import type { Mission, Reaction } from "../data/types";
 import { db } from "../engine/db";
 import { resolveRoute } from "../engine/engine";
@@ -230,6 +231,7 @@ export default function Result() {
       <GlassCard>
         <Text style={{ color: colors.faint, fontSize: 11, fontWeight: "800", letterSpacing: 1 }}>WHY IT WORKS</Text>
         <Body>{reaction.explanation}</Body>
+        {NCERT[reaction.id] ? <Muted style={{ fontSize: 12 }}>{ncertLabel(NCERT[reaction.id])}</Muted> : null}
         {last.conditions.map((c) => (reaction.conditionNotes?.[c] ? <Muted key={c}>• {db.conditions.get(c)?.name}: {reaction.conditionNotes[c]}</Muted> : null))}
         {reaction.competing?.map((n, i) => (
           <Muted key={i}>⚖ {n}</Muted>

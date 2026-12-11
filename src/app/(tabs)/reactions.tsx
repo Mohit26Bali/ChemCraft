@@ -5,6 +5,7 @@ import React, { useMemo, useState } from "react";
 import { Pressable, Text, useWindowDimensions, View } from "react-native";
 import Svg, { Line, Rect, Text as SvgText } from "react-native-svg";
 import type { Reaction } from "../../data/types";
+import { NCERT, ncertLabel, type NcertClass } from "../../data/ncert";
 import { db, DIFFICULTY_RANK, FAMILY_LABELS, FAMILY_ORDER } from "../../engine/db";
 import { engine } from "../../engine/engine";
 import { REACTION_TYPE_LABELS } from "../../game/challenges";
@@ -24,7 +25,9 @@ export default function Reactions() {
   const inv = useMemo(() => inventory(g), [g]);
   const known = (id: string) => inv.has(id) || g.discoveredCompounds.includes(id);
 
-  const allowed = db.playable.filter((r) => reactionAllowed(g, r));
+  const [cls, setCls] = useState<NcertClass | "other" | null>(null);
+  const inClass = (r: Reaction) => !cls || (NCERT[r.id]?.cls ?? "other") === cls;
+  const allowed = db.playable.filter((r) => reactionAllowed(g, r) && inClass(r));
   const byFamily = (f: string) => allowed.filter((r) => familyOf(r) === f);
 
   const prod = engine.producers(focus).filter((r) => reactionAllowed(g, r));
@@ -44,6 +47,11 @@ export default function Reactions() {
 
   return (
     <Screen tabScreen title="Reaction network" subtitle={`${g.discoveredReactions.length} of ${allowed.length} reactions discovered at this level`}>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+        {([[null, "All"], ["XI", "Class XI"], ["XII", "Class XII"], ["other", "Not in XI / XII"]] as const).map(([value, text]) => (
+          <Chip key={text} label={text} selected={cls === value} onPress={() => setCls(value)} />
+        ))}
+      </View>
       <SectionTitle>Families</SectionTitle>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10, justifyContent: "space-between" }}>
         {FAMILY_ORDER.map((f) => {
@@ -70,7 +78,7 @@ export default function Reactions() {
           {!familyUnlocked(g, family as any) ? (
             <Muted>This family unlocks as you complete missions. Reactions stay hidden until you discover them.</Muted>
           ) : shown.length === 0 ? (
-            <Muted>No reactions at your difficulty level.</Muted>
+            <Muted>No reactions here at your difficulty level{cls ? " and class" : ""}.</Muted>
           ) : (
             shown.map((r) => {
               const found = g.discoveredReactions.includes(r.id);
@@ -84,6 +92,7 @@ export default function Reactions() {
                       </View>
                       {r.displayEquation ? <Body>{r.displayEquation}</Body> : r.balancedEquation ? <Equation equation={r.balancedEquation} size={15} /> : null}
                       <Muted style={{ marginTop: 4 }}>{r.explanation}</Muted>
+                      {NCERT[r.id] ? <Muted style={{ fontSize: 12, marginTop: 4 }}>{ncertLabel(NCERT[r.id])}</Muted> : null}
                     </>
                   ) : (
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
