@@ -15,7 +15,7 @@ test("following the coach from an empty bench ends in a successful run, for ever
       assert.equal(coachStep(reaction, substrate, chosen, engine.nameOf).row, "reagents", reaction.id);
       chosen.reagents = reagents;
     }
-    if (reaction.conditions.length) {
+    if (reaction.conditions.some((c) => c !== "cond_rt")) {
       assert.equal(coachStep(reaction, substrate, chosen, engine.nameOf).row, "conditions", reaction.id);
       chosen.conditions = reaction.conditions;
     }

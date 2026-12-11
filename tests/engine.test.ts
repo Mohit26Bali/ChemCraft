@@ -23,8 +23,9 @@ test("every reaction succeeds with its own recipe, from every allowed substrate"
 });
 
 test("name matching alone is not enough: reagents and conditions are checked", () => {
-  // ethene with the right reagent but no conditions
-  const noCond = attempt("c_ethene", ["r_br2"], []);
+  // nothing chosen means room temperature, which suits bromine addition but not hydrogenation
+  assert.ok(attempt("c_ethene", ["r_br2"], []).ok);
+  const noCond = attempt("c_ethene", ["c_h2", "r_ni"], []);
   assert.ok(!noCond.ok && noCond.kind === "wrong-conditions");
   // wrong reagent entirely
   const wrongReagent = attempt("c_ethene", ["r_k2cr2o7"], ["cond_rt"]);

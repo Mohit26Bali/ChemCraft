@@ -147,8 +147,20 @@ export function validateDatabase(raw: RawDatabase): ValidationIssue[] {
     for (const id of r.optionalConditions ?? []) if (!conditionMap.has(id)) err(r.id, `Unknown optional condition ${id}`);
     for (const key of Object.keys(r.conditionNotes ?? {})) if (!r.conditions.includes(key)) warn(r.id, `conditionNotes key ${key} is not a required condition`);
 
+    const withoutStates = (s: string) => s.replace(/\((s|l|g|aq|alc|ether)\)/g, "");
+    if (!r.observation?.text?.trim()) err(r.id, "Missing observation");
+    if (r.balancedEquation && withoutStates(r.stateEquation ?? "") !== r.balancedEquation) err(r.id, "stateEquation does not match balancedEquation");
+
     (r.acceptedAlternatives ?? []).forEach((alt, i) => {
       const w = `${r.id}#alt${i}`;
+      if (alt.balancedEquation) {
+        try {
+          if (!checkBalance(parseEquation(alt.balancedEquation)).balanced) err(w, "Alternative equation is not balanced");
+        } catch (e) {
+          err(w, `Equation does not parse: ${(e as Error).message}`);
+        }
+        if (withoutStates(alt.stateEquation ?? "") !== alt.balancedEquation) err(w, "stateEquation does not match balancedEquation");
+      }
       for (const id of alt.reagents) if (!reagentIds.has(id) && !compoundIds.has(id)) err(w, `Unknown reagent or compound ${id}`);
       for (const id of alt.products) if (!compoundIds.has(id)) err(w, `Unknown product ${id}`);
       checkConditionList(w, alt.conditions);

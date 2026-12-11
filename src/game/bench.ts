@@ -38,9 +38,9 @@ export function coachStep(
   const missing = need.filter((x) => !chosen.reagents.includes(x));
   if (missing.length) return { row: "reagents", text: `Tap Add and choose ${missing.map(nameOf).join(" and ")}.` };
 
-  const missingCondition = reaction.conditions.filter((c) => !chosen.conditions.includes(c));
+  const missingCondition = reaction.conditions.filter((c) => c !== "cond_rt" && !chosen.conditions.includes(c));
   if (missingCondition.length) return { row: "conditions", text: `Tap Conditions and choose "${missingCondition.map(nameOf).join('" and "')}".` };
-  const extraCondition = chosen.conditions.find((c) => !reaction.conditions.includes(c));
+  const extraCondition = chosen.conditions.find((c) => c !== "cond_rt" && !reaction.conditions.includes(c));
   if (extraCondition) return { row: "conditions", text: `Take out "${nameOf(extraCondition)}": tap Conditions, then tap it again.` };
 
   return { row: "run", text: "Your setup is ready. Tap Run reaction." };

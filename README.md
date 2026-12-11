@@ -13,7 +13,7 @@ npm install
 npx expo start
 ```
 
-Checks (type-check, database validation, 75 tests):
+Checks (type-check, database validation, 79 tests):
 
 ```bash
 npm run check
@@ -55,11 +55,11 @@ Progress is saved on the device (AsyncStorage). Settings has a reset button with
 
 **Screens (16)**: splash, menu, difficulty, lab, reaction network, atlas, missions, compound picker, experiment, result, compound detail (structure viewer with functional-group highlight), mission detail, Reaction Rush, progress, settings. Bottom nav: Lab / Reactions / Atlas / Missions.
 
-**Reaction families (41 verified reactions, 46 compounds, 16 reagents, 17 missions)**
+**Reaction families (42 verified reactions, 47 compounds, 17 reagents, 17 missions)**
 - Hydrocarbons: combustion (methane, ethane, ethene), radical bromination of ethane, addition to ethene (Br2, HBr, H2, H2O), alkyne hydrogenation (Lindlar and Ni catalysts), Markovnikov hydration of propene
 - Alcohols: ethanol combustion, dehydration to ethene, oxidation to ethanal or ethanoic acid (conditions decide), oxidation of propan-2-ol to propanone
 - Carbonyl compounds and acids: NaBH4 reduction of ethanal and propanone, LiAlH4 reduction of ethanoic acid, esterification and ester hydrolysis
-- Haloalkanes and amines: bromoethane substitution (hydrolysis, ammonia) vs. elimination (decided by solvent), dibromoethane to ethyne
+- Haloalkanes and amines: bromoethane substitution (hydrolysis, ammonia) vs. elimination (decided by solvent), dibromoethane to ethyne in two steps
 - Aromatic: nitration, bromination, reduction of nitrobenzene to aniline
 - Inorganic: neutralisation, precipitation, displacement, decomposition, redox, hydrogen peroxide disproportionation, copper-ammonia complex
 - Organometallic: Grignard formation and reactions with ethanal and CO2
@@ -88,11 +88,11 @@ Mission 12, "From Ethene to Ethanoic Acid", works as the spec example: ethene �
 ## 6. Incomplete, untested or missing (read this)
 
 - **Live PubChem has not been tested.** The build sandbox could not reach it. The client is tested against mocked responses only (success, cache, 404, rate limit, offline, formula mismatch). Try the button once on your device.
-- **Not tested on a physical phone or in Expo Go.** What was verified: TypeScript is clean; all 75 tests pass; the Android bundle builds offline with Metro; and the web build was driven headlessly through menu → difficulty → lab → experiment → result → mission completion with no console errors. Touch feel, haptics, safe-area insets and performance on real devices are unverified.
+- **Not tested on a physical phone or in Expo Go.** What was verified: TypeScript is clean; all 79 tests pass; the Android bundle builds offline with Metro; and the web build was driven headlessly through menu → difficulty → lab → experiment → result → mission completion with no console errors. Touch feel, haptics, safe-area insets and performance on real devices are unverified.
 - **Package versions were pinned offline** from Expo's bundled version list because Expo's servers were unreachable. `npx expo install --check` on your machine is a good first step.
 - **No Rhea or KEGG integration** (listed as optional/future).
 - **No condition-optimisation mechanic.** Advanced mechanics implemented: limiting reagent/yield, mechanism identification, competing-pathway notes, strict condition selection. "Yield" is a typical textbook value per reaction, not a simulation.
-- Scale is a little above the spec's "approximate" targets (46 compounds, 41 reactions) but is still a small, teaching-sized database, not a research tool. Several real-world subtleties (e.g. mixtures of products in radical halogenation) are noted in text rather than simulated.
+- Scale is a little above the spec's "approximate" targets (46 compounds, 42 reactions) but is still a small, teaching-sized database, not a research tool. Several real-world subtleties (e.g. mixtures of products in radical halogenation) are noted in text rather than simulated.
 - Structure diagrams exist for organic compounds and small inorganics; compounds without a drawing show their formula instead of an invented picture.
 - No sound effects. No accessibility audit beyond labels and 48 px touch targets.
 - Missions unlock families in a fixed order; there is no save-slot or cloud sync.
@@ -109,5 +109,5 @@ src/storage/    persistence (AsyncStorage-compatible, tested in memory)
 src/services/   optional PubChem client
 src/ui/         shared components, animation, structure viewer
 scripts/        validate-data, import-ord
-tests/          75 tests (node:test via tsx)
+tests/          79 tests (node:test via tsx)
 ```

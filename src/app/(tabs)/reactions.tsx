@@ -158,7 +158,7 @@ function ScrollChips({ focus, setFocus, known }: { focus: string; setFocus: (id:
   const ids = db.raw.compounds.filter((c) => known(c.id)).map((c) => c.id);
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-      {ids.slice(0, 40).map((id) => (
+      {ids.map((id) => (
         <Chip key={id} label={db.compounds.get(id)!.name} selected={focus === id} onPress={() => setFocus(id)} />
       ))}
     </View>

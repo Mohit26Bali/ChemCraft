@@ -88,7 +88,8 @@ export function redoxQuestion(reaction: Reaction): Question | null {
   }));
   const answer = states.findIndex((s) => s.after > s.before);
   if (answer < 0) return null;
-  return { prompt: "Which change is the OXIDATION?", options, answerId: String(answer) };
+  const rng = mulberry32(hashString(reaction.id + ":redox"));
+  return { prompt: "Which change is the OXIDATION?", options: shuffle(options, rng), answerId: String(answer) };
 }
 
 export function mechanismQuestion(reaction: Reaction): Question | null {

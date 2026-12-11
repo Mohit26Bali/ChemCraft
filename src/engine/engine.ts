@@ -74,6 +74,23 @@ const setEq = (a: Iterable<string>, b: Iterable<string>) => {
   return true;
 };
 
+/** The reaction as run by one route: an alternative may change the equation and explanation. */
+export function resolveRoute(reaction: Reaction, optionIndex: number): Reaction {
+  const alt = optionIndex >= 0 ? reaction.acceptedAlternatives?.[optionIndex] : undefined;
+  if (!alt) return reaction;
+  return {
+    ...reaction,
+    balancedEquation: alt.balancedEquation ?? reaction.balancedEquation,
+    stateEquation: alt.stateEquation ?? reaction.stateEquation,
+    explanation: alt.explanation ?? reaction.explanation,
+    observation: alt.observation ?? reaction.observation,
+    conditions: alt.conditions,
+    conditionNotes: undefined,
+    // a different route need not share the mechanism
+    mechanism: alt.balancedEquation ? undefined : reaction.mechanism,
+  };
+}
+
 export function createEngine(database: Database = defaultDb) {
   const { compounds, reagents, conditions } = database;
 
@@ -176,7 +193,8 @@ export function createEngine(database: Database = defaultDb) {
     if (reagentMatches.length === 0) return diagnoseReagents(sub, chosen, allOptions);
 
     // ---- 2. conditions ----------------------------------------------------
-    const selected = new Map<string, string>();
+    // nothing chosen for temperature means the bench is at room temperature
+    const selected = new Map<string, string>([["setup", "cond_rt"]]);
     for (const c of sel.conditions) {
       const g = condGroup(c);
       if (g) selected.set(g, c);

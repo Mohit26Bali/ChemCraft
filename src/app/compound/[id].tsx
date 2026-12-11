@@ -3,7 +3,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { Text, View } from "react-native";
-import { molarMass, prettyFormula } from "../../chem/formula";
+import { molarMass, prettyEquation, prettyFormula } from "../../chem/formula";
 import { STRUCTURES } from "../../data/structures";
 import { db, FAMILY_LABELS } from "../../engine/db";
 import { engine } from "../../engine/engine";
@@ -96,7 +96,7 @@ export default function CompoundDetail() {
         <Row k="Category" v={c.category} />
         <Row k="Functional groups" v={c.functionalGroups.join(", ") || "none"} />
         {c.smiles ? <Row k="SMILES" v={c.smiles} /> : null}
-        {c.ions ? <Row k="Ions" v={prettyFormula(c.ions)} /> : null}
+        {c.ions ? <Row k="Ions" v={prettyEquation(c.ions)} /> : null}
         <View style={{ flexDirection: "row", gap: 8, marginTop: 6 }}>
           <DifficultyBadge difficulty={c.difficulty} />
           {c.stock ? <Badge label="Stockroom" color={colors.teal} /> : null}

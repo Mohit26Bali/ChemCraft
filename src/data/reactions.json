@@ -45,6 +45,17 @@
     ],
     "hints": {
       "wrongCondition": "Methane and oxygen can sit together at room temperature without reacting: a flame or spark is needed to start the reaction."
+    },
+    "stateEquation": "CH4(g) + 2O2(g) -> CO2(g) + 2H2O(g)",
+    "observation": {
+      "text": "A blue flame. The gases produced are colourless and the container gets hot.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "flame"
+      ],
+      "flame": "#60A5FA",
+      "vessel": "gas"
     }
   },
   {
@@ -78,6 +89,17 @@
     "subtype": "Complete combustion",
     "hints": {
       "wrongCondition": "Alkanes need ignition: they do not react with oxygen at room temperature."
+    },
+    "stateEquation": "2CH3CH3(g) + 7O2(g) -> 4CO2(g) + 6H2O(g)",
+    "observation": {
+      "text": "A pale blue flame in plenty of air, and a lot of heat.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "flame"
+      ],
+      "flame": "#60A5FA",
+      "vessel": "gas"
     }
   },
   {
@@ -111,6 +133,17 @@
     "subtype": "Complete combustion",
     "hints": {
       "wrongCondition": "Ethene needs ignition to burn."
+    },
+    "stateEquation": "CH2=CH2(g) + 3O2(g) -> 2CO2(g) + 2H2O(g)",
+    "observation": {
+      "text": "A bright yellow, slightly smoky flame.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "flame"
+      ],
+      "flame": "#FBBF24",
+      "vessel": "gas"
     }
   },
   {
@@ -144,6 +177,16 @@
     "subtype": "Complete combustion",
     "hints": {
       "wrongCondition": "Ethanol needs ignition to burn."
+    },
+    "stateEquation": "CH3CH2OH(l) + 3O2(g) -> 2CO2(g) + 3H2O(g)",
+    "observation": {
+      "text": "A pale blue flame that is hard to see in bright light.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "flame"
+      ],
+      "flame": "#7DD3FC"
     }
   },
   {
@@ -193,6 +236,15 @@
     ],
     "hints": {
       "wrongCondition": "Hydrochloric acid only behaves as an acid when it is dissolved, so the reaction takes place in aqueous solution."
+    },
+    "stateEquation": "Zn(s) + 2HCl(aq) -> ZnCl2(aq) + H2(g)",
+    "observation": {
+      "text": "Steady fizzing as hydrogen gas forms. The zinc slowly disappears and the solution stays colourless.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas"
+      ]
     }
   },
   {
@@ -227,6 +279,13 @@
     "netIonicEquation": "H^+ + OH^- -> H2O",
     "hints": {
       "wrongCondition": "Acids and bases only release H⁺ and OH⁻ ions when dissolved in water."
+    },
+    "stateEquation": "HCl(aq) + NaOH(aq) -> NaCl(aq) + H2O(l)",
+    "observation": {
+      "text": "No visible change: both solutions and the product are colourless. The mixture gets warmer.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": []
     }
   },
   {
@@ -264,6 +323,16 @@
     },
     "hints": {
       "wrongCondition": "Ions can only meet and form a precipitate when both salts are dissolved in water."
+    },
+    "stateEquation": "AgNO3(aq) + NaCl(aq) -> AgCl(s) + NaNO3(aq)",
+    "observation": {
+      "text": "A white precipitate appears at once. It slowly turns grey-violet in light.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "solid"
+      ],
+      "solid": "#F8FAFC"
     }
   },
   {
@@ -301,6 +370,16 @@
     },
     "hints": {
       "wrongCondition": "Ions can only meet and form a precipitate when both salts are dissolved in water."
+    },
+    "stateEquation": "BaCl2(aq) + Na2SO4(aq) -> BaSO4(s) + 2NaCl(aq)",
+    "observation": {
+      "text": "A fine white precipitate appears at once.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "solid"
+      ],
+      "solid": "#F8FAFC"
     }
   },
   {
@@ -348,6 +427,19 @@
     ],
     "hints": {
       "wrongCondition": "A magnesium ribbon needs to be heated strongly before it will ignite in air."
+    },
+    "stateEquation": "2Mg(s) + O2(g) -> 2MgO(s)",
+    "observation": {
+      "text": "A dazzling white flame, leaving a white powder. Do not look straight at it.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "flame",
+        "solid"
+      ],
+      "flame": "#FFFFFF",
+      "solid": "#F1F5F9",
+      "vessel": "gas"
     }
   },
   {
@@ -380,6 +472,20 @@
     "subtype": "Thermal decomposition",
     "hints": {
       "wrongCondition": "Calcium carbonate is very stable: it only decomposes when heated strongly."
+    },
+    "stateEquation": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "observation": {
+      "text": "The solid stays white. The gas given off turns limewater milky.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "flame",
+        "gas",
+        "solid"
+      ],
+      "flame": "#FB923C",
+      "solid": "#F1F5F9",
+      "vessel": "gas"
     }
   },
   {
@@ -415,7 +521,17 @@
     "mechanism": "electrophilic-addition",
     "hints": {
       "wrongCondition": "Bromine adds to the double bond of ethene on its own at room temperature, with no heat and no catalyst."
-    }
+    },
+    "stateEquation": "CH2=CH2(g) + Br2(l) -> BrCH2CH2Br(l)",
+    "observation": {
+      "text": "The orange-brown colour of bromine disappears.",
+      "from": "#F59E0B",
+      "to": "#8FB8DE",
+      "effects": []
+    },
+    "competing": [
+      "With bromine water, water also takes part and the main product is 2-bromoethanol."
+    ]
   },
   {
     "id": "rx_ethene_hydration",
@@ -461,6 +577,14 @@
     "hints": {
       "missingReagent": "Water does not add to an alkene by itself: an acid catalyst is needed to start the addition.",
       "wrongCondition": "The hydration of ethene is reversible and exothermic, so both rate and equilibrium depend on temperature and pressure."
+    },
+    "stateEquation": "CH2=CH2(g) + H2O(g) -> CH3CH2OH(g)",
+    "observation": {
+      "text": "Nothing visible in the reactor: the gases are colourless. Liquid ethanol is collected when the mixture cools.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [],
+      "vessel": "gas"
     }
   },
   {
@@ -510,6 +634,16 @@
     ],
     "hints": {
       "wrongCondition": "The copper ions must be free in solution to be displaced, so the reaction needs an aqueous medium."
+    },
+    "stateEquation": "Zn(s) + CuSO4(aq) -> ZnSO4(aq) + Cu(s)",
+    "observation": {
+      "text": "The blue colour fades, red-brown copper coats the zinc and the mixture warms.",
+      "from": "#3B82F6",
+      "to": "#8FB8DE",
+      "effects": [
+        "solid"
+      ],
+      "solid": "#B45309"
     }
   },
   {
@@ -545,6 +679,14 @@
     "mechanism": "electrophilic-addition",
     "hints": {
       "wrongCondition": "Hydrogen bromide adds to ethene readily at room temperature."
+    },
+    "stateEquation": "CH2=CH2(g) + HBr(g) -> CH3CH2Br(l)",
+    "observation": {
+      "text": "Colourless gases combine to give droplets of a colourless liquid.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [],
+      "vessel": "gas"
     }
   },
   {
@@ -584,6 +726,14 @@
     "hints": {
       "missingReagent": "Hydrogen and ethene do not react without a metal catalyst.",
       "wrongCondition": "Catalytic hydrogenation needs the metal catalyst to be hot."
+    },
+    "stateEquation": "CH2=CH2(g) + H2(g) -> CH3CH3(g)",
+    "observation": {
+      "text": "No visible change: reactants and product are colourless gases.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [],
+      "vessel": "gas"
     }
   },
   {
@@ -631,6 +781,16 @@
     },
     "hints": {
       "wrongCondition": "Alkanes do not react with bromine in the dark. Radicals need UV light, and the proportion of reagent decides how many hydrogens get replaced."
+    },
+    "stateEquation": "CH3CH3(g) + Br2(g) -> CH3CH2Br(g) + HBr(g)",
+    "observation": {
+      "text": "In UV light the orange bromine colour slowly fades and steamy fumes of HBr appear.",
+      "from": "#F59E0B",
+      "to": "#FDE68A",
+      "effects": [
+        "gas"
+      ],
+      "vessel": "gas"
     }
   },
   {
@@ -669,7 +829,15 @@
     ],
     "competing": [
       "With an ordinary active catalyst such as nickel, hydrogenation continues all the way to ethane."
-    ]
+    ],
+    "stateEquation": "CH≡CH(g) + H2(g) -> CH2=CH2(g)",
+    "observation": {
+      "text": "No visible change: reactants and product are colourless gases.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [],
+      "vessel": "gas"
+    }
   },
   {
     "id": "rx_ethyne_ni",
@@ -704,7 +872,15 @@
     "subtype": "Hydrogenation",
     "substrates": [
       "c_ethyne"
-    ]
+    ],
+    "stateEquation": "CH≡CH(g) + 2H2(g) -> CH3CH3(g)",
+    "observation": {
+      "text": "No visible change: reactants and product are colourless gases.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [],
+      "vessel": "gas"
+    }
   },
   {
     "id": "rx_ethanol_ethene",
@@ -748,7 +924,19 @@
         "products": [
           "c_ethene",
           "c_h2o"
-        ]
+        ],
+        "explanation": "Ethanol vapour passed over hot aluminium oxide loses water on the catalyst surface, forming ethene.",
+        "observation": {
+          "text": "A colourless gas collects. The white aluminium oxide is not used up.",
+          "from": "#8FB8DE",
+          "to": "#8FB8DE",
+          "effects": [
+            "gas",
+            "solid"
+          ],
+          "solid": "#F1F5F9",
+          "vessel": "gas"
+        }
       }
     ],
     "competing": [
@@ -760,6 +948,15 @@
     "hints": {
       "missingReagent": "Ethanol will not lose water on its own: it needs a dehydrating acid or a hot catalyst.",
       "wrongCondition": "Dehydration of an alcohol is very sensitive to temperature. Too low and a different product (an ether) forms."
+    },
+    "stateEquation": "CH3CH2OH(l) -> CH2=CH2(g) + H2O(g)",
+    "observation": {
+      "text": "Bubbles of colourless gas. With concentrated sulfuric acid the mixture often darkens as some ethanol chars.",
+      "from": "#8FB8DE",
+      "to": "#57534E",
+      "effects": [
+        "gas"
+      ]
     }
   },
   {
@@ -800,6 +997,15 @@
     },
     "hints": {
       "wrongCondition": "How far ethanol is oxidised depends on the set-up. If the aldehyde stays in the hot flask with plenty of oxidant, it keeps being oxidised."
+    },
+    "stateEquation": "CH3CH2OH(l) + [O] -> CH3CHO(g) + H2O(l)",
+    "observation": {
+      "text": "The orange dichromate turns green, and a sharp-smelling liquid distils over.",
+      "from": "#F59E0B",
+      "to": "#2F9E6E",
+      "effects": [
+        "gas"
+      ]
     }
   },
   {
@@ -837,6 +1043,13 @@
     },
     "hints": {
       "wrongCondition": "Ethanal is volatile: unless it is kept in the flask, heated, it escapes before it is fully oxidised."
+    },
+    "stateEquation": "CH3CHO(l) + [O] -> CH3COOH(aq)",
+    "observation": {
+      "text": "The orange dichromate turns green. The product smells of vinegar.",
+      "from": "#F59E0B",
+      "to": "#2F9E6E",
+      "effects": []
     }
   },
   {
@@ -877,6 +1090,13 @@
     },
     "hints": {
       "wrongCondition": "To go all the way to the acid, the intermediate aldehyde must stay in contact with plenty of oxidant."
+    },
+    "stateEquation": "CH3CH2OH(l) + 2[O] -> CH3COOH(aq) + H2O(l)",
+    "observation": {
+      "text": "The orange dichromate turns green. The product smells of vinegar.",
+      "from": "#F59E0B",
+      "to": "#2F9E6E",
+      "effects": []
     }
   },
   {
@@ -925,6 +1145,13 @@
     },
     "hints": {
       "wrongCondition": "Haloalkane + hydroxide needs heat to go at a useful rate, and the solvent decides whether hydroxide acts as a nucleophile (substitution) or a base (elimination)."
+    },
+    "stateEquation": "CH3CH2Br(l) + NaOH(aq) -> CH3CH2OH(aq) + NaBr(aq)",
+    "observation": {
+      "text": "Two layers slowly become one as oily bromoethane turns into water-soluble ethanol.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": []
     }
   },
   {
@@ -974,6 +1201,17 @@
     },
     "hints": {
       "wrongCondition": "Same reagents as substitution, different outcome: the solvent and heating decide whether hydroxide removes H⁺ or attacks carbon."
+    },
+    "stateEquation": "CH3CH2Br(l) + NaOH(alc) -> CH2=CH2(g) + NaBr(s) + H2O(l)",
+    "observation": {
+      "text": "A colourless gas bubbles off and white sodium bromide settles out.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas",
+        "solid"
+      ],
+      "solid": "#F1F5F9"
     }
   },
   {
@@ -1024,6 +1262,16 @@
     },
     "hints": {
       "wrongCondition": "Making a primary amine cleanly needs a large excess of ammonia, no water, and a closed vessel because ammonia is volatile."
+    },
+    "stateEquation": "CH3CH2Br(l) + 2NH3(alc) -> CH3CH2NH2(alc) + NH4Br(s)",
+    "observation": {
+      "text": "White crystals of ammonium bromide can form.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "solid"
+      ],
+      "solid": "#F1F5F9"
     }
   },
   {
@@ -1064,6 +1312,13 @@
     "hints": {
       "missingReagent": "Acid + alcohol is very slow on its own. A strong acid catalyst is needed to reach equilibrium in a reasonable time.",
       "wrongCondition": "Esterification is slow: the mixture has to be heated under reflux so nothing is lost."
+    },
+    "stateEquation": "CH3COOH(l) + CH3CH2OH(l) -> CH3COOCH2CH3(l) + H2O(l)",
+    "observation": {
+      "text": "The mixture looks much the same. Poured into water, a sweet-smelling layer of ester floats on top.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": []
     }
   },
   {
@@ -1099,6 +1354,13 @@
     "mechanism": "nucleophilic-acyl-substitution",
     "hints": {
       "wrongCondition": "Ester hydrolysis is slow at room temperature: it needs prolonged heating under reflux."
+    },
+    "stateEquation": "CH3COOCH2CH3(l) + H2O(l) -> CH3COOH(aq) + CH3CH2OH(aq)",
+    "observation": {
+      "text": "The ester layer slowly disappears as the products dissolve, and the sweet smell fades.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": []
     }
   },
   {
@@ -1143,6 +1405,13 @@
     "hints": {
       "missingReagent": "Benzene is too stable to react with nitric acid alone: a strong electrophile has to be generated first.",
       "wrongCondition": "Temperature control matters: too cold and nothing happens, too hot and more than one nitro group is added."
+    },
+    "stateEquation": "C6H6(l) + HNO3(l) -> C6H5NO2(l) + H2O(l)",
+    "observation": {
+      "text": "A pale yellow oily liquid forms.",
+      "from": "#8FB8DE",
+      "to": "#FDE047",
+      "effects": []
     }
   },
   {
@@ -1187,13 +1456,32 @@
         ],
         "products": [
           "c_ethanol"
-        ]
+        ],
+        "balancedEquation": "CH3CHO + H2 -> CH3CH2OH",
+        "stateEquation": "CH3CHO(g) + H2(g) -> CH3CH2OH(g)",
+        "explanation": "Hydrogen adds across the C=O bond on the surface of a hot nickel catalyst, reducing the aldehyde to a primary alcohol. This is catalytic hydrogenation, not hydride transfer.",
+        "observation": {
+          "text": "No visible change: the vapours are colourless.",
+          "from": "#8FB8DE",
+          "to": "#8FB8DE",
+          "effects": [],
+          "vessel": "gas"
+        }
       }
     ],
     "optionalConditions": [
       "cond_aq",
       "cond_ethanolic"
-    ]
+    ],
+    "stateEquation": "CH3CHO(l) + 2[H] -> CH3CH2OH(aq)",
+    "observation": {
+      "text": "Gentle fizzing as some NaBH4 reacts with the solvent. No colour change.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas"
+      ]
+    }
   },
   {
     "id": "rx_propan2ol_oxidation",
@@ -1228,6 +1516,13 @@
     "subtype": "Oxidation of a secondary alcohol",
     "hints": {
       "wrongCondition": "The oxidation of a secondary alcohol needs heating."
+    },
+    "stateEquation": "CH3CH(OH)CH3(l) + [O] -> CH3COCH3(aq) + H2O(l)",
+    "observation": {
+      "text": "The orange dichromate turns green.",
+      "from": "#F59E0B",
+      "to": "#2F9E6E",
+      "effects": []
     }
   },
   {
@@ -1264,7 +1559,16 @@
     "optionalConditions": [
       "cond_aq",
       "cond_ethanolic"
-    ]
+    ],
+    "stateEquation": "CH3COCH3(l) + 2[H] -> CH3CH(OH)CH3(aq)",
+    "observation": {
+      "text": "Gentle fizzing as some NaBH4 reacts with the solvent. No colour change.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas"
+      ]
+    }
   },
   {
     "id": "rx_benzene_bromination",
@@ -1303,6 +1607,15 @@
     ],
     "hints": {
       "missingReagent": "Benzene does not decolourise bromine on its own: the electrophile needs help from a halogen-carrier catalyst."
+    },
+    "stateEquation": "C6H6(l) + Br2(l) -> C6H5Br(l) + HBr(g)",
+    "observation": {
+      "text": "The brown bromine colour fades and steamy fumes of HBr are given off.",
+      "from": "#B45309",
+      "to": "#FDE68A",
+      "effects": [
+        "gas"
+      ]
     }
   },
   {
@@ -1338,6 +1651,15 @@
     "subtype": "Reduction of a nitro group",
     "hints": {
       "wrongCondition": "Reducing a nitro group takes sustained heating under reflux."
+    },
+    "stateEquation": "C6H5NO2(l) + 6[H] -> C6H5NH2(l) + 2H2O(l)",
+    "observation": {
+      "text": "Tin dissolves with fizzing, and the oily drops of nitrobenzene disappear.",
+      "from": "#FDE047",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas"
+      ]
     }
   },
   {
@@ -1383,6 +1705,14 @@
     "hints": {
       "missingReagent": "An acid catalyst is needed to start the addition of water.",
       "wrongCondition": "Industrial hydration of alkenes uses high temperature and pressure."
+    },
+    "stateEquation": "CH3CH=CH2(g) + H2O(g) -> CH3CH(OH)CH3(g)",
+    "observation": {
+      "text": "Nothing visible in the reactor. Liquid propan-2-ol is collected when the mixture cools.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [],
+      "vessel": "gas"
     }
   },
   {
@@ -1419,6 +1749,15 @@
     "mechanism": "hydride-reduction",
     "hints": {
       "wrongCondition": "LiAlH₄ reacts violently with water and alcohols: the medium has to be completely dry."
+    },
+    "stateEquation": "CH3COOH(l) + 4[H] -> CH3CH2OH(l) + H2O(l)",
+    "observation": {
+      "text": "Vigorous fizzing as hydrogen is released, especially at the start.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas"
+      ]
     }
   },
   {
@@ -1455,6 +1794,13 @@
     ],
     "hints": {
       "wrongCondition": "Grignard reagents are destroyed by water and by protic solvents: the ether has to be absolutely dry."
+    },
+    "stateEquation": "CH3CH2Br(l) + Mg(s) -> CH3CH2MgBr(ether)",
+    "observation": {
+      "text": "The magnesium dissolves, the ether warms and turns cloudy grey.",
+      "from": "#8FB8DE",
+      "to": "#9CA3AF",
+      "effects": []
     }
   },
   {
@@ -1475,7 +1821,7 @@
     "reactionType": "organometallic",
     "difficulty": "advanced",
     "balancedEquation": "CH3CH2MgBr + CH3CHO + H2O -> CH3CH(OH)CH2CH3 + Mg(OH)Br",
-    "explanation": "The nucleophilic carbon of the Grignard reagent attacks the carbonyl carbon of ethanal, forming a new C–C bond. A dilute acid work-up then protonates the alkoxide to give the secondary alcohol butan-2-ol.",
+    "explanation": "This happens in two stages. First, in dry ether, the nucleophilic carbon of the Grignard reagent attacks the carbonyl carbon of ethanal, forming a new C–C bond and a magnesium alkoxide. Only then is dilute acid added to protonate it, giving butan-2-ol. Water added any earlier would destroy the Grignard reagent.",
     "source": {
       "name": "ChemCraft curated - standard textbook chemistry",
       "identifier": "CC-CUR-037",
@@ -1496,6 +1842,13 @@
     "hints": {
       "missingReagent": "The first product of a Grignard addition is an alkoxide salt. A separate acid step is needed to release the alcohol.",
       "wrongCondition": "The Grignard reagent must stay in dry ether until the acid work-up."
+    },
+    "stateEquation": "CH3CH2MgBr(ether) + CH3CHO(ether) + H2O(l) -> CH3CH(OH)CH2CH3(l) + Mg(OH)Br(aq)",
+    "observation": {
+      "text": "The cloudy grey mixture changes as ethanal is added, then clears during the acid work-up.",
+      "from": "#9CA3AF",
+      "to": "#8FB8DE",
+      "effects": []
     }
   },
   {
@@ -1516,7 +1869,7 @@
     "reactionType": "organometallic",
     "difficulty": "advanced",
     "balancedEquation": "CH3CH2MgBr + CO2 + H2O -> CH3CH2COOH + Mg(OH)Br",
-    "explanation": "The Grignard reagent attacks the carbon of carbon dioxide, adding one carbon to the chain as a carboxylate salt. Dilute acid then releases propanoic acid.",
+    "explanation": "This happens in two stages. First, in dry ether, the Grignard reagent attacks the carbon of carbon dioxide, adding one carbon to the chain as a magnesium carboxylate. Only then is dilute acid added, releasing propanoic acid.",
     "source": {
       "name": "ChemCraft curated - standard textbook chemistry",
       "identifier": "CC-CUR-038",
@@ -1539,6 +1892,15 @@
     "hints": {
       "missingReagent": "The first product is a carboxylate salt: an acid step is needed to give the carboxylic acid.",
       "wrongCondition": "The Grignard reagent must stay in dry ether until the acid work-up."
+    },
+    "stateEquation": "CH3CH2MgBr(ether) + CO2(g) + H2O(l) -> CH3CH2COOH(aq) + Mg(OH)Br(aq)",
+    "observation": {
+      "text": "Dry ice fizzes in the grey mixture, which clears during the acid work-up.",
+      "from": "#9CA3AF",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas"
+      ]
     }
   },
   {
@@ -1558,7 +1920,7 @@
     "reactionType": "complexation",
     "difficulty": "advanced",
     "balancedEquation": "CuSO4 + 4NH3 -> [Cu(NH3)4]SO4",
-    "explanation": "A little ammonia first gives a pale-blue precipitate of copper(II) hydroxide. Excess ammonia replaces water ligands around Cu²⁺ and forms the deep-blue complex ion [Cu(NH₃)₄]²⁺ (ligand exchange).",
+    "explanation": "A little ammonia first gives a pale-blue precipitate of copper(II) hydroxide. Excess ammonia replaces water ligands around Cu²⁺ and forms the deep-blue complex ion [Cu(NH₃)₄]²⁺ (ligand exchange). In water the complex is really [Cu(NH3)4(H2O)2]2+: four ammonia ligands and two water ligands around the copper ion.",
     "source": {
       "name": "ChemCraft curated - standard textbook chemistry",
       "identifier": "CC-CUR-039",
@@ -1579,6 +1941,13 @@
     ],
     "hints": {
       "wrongCondition": "With a deficiency of ammonia only copper(II) hydroxide precipitates: the ligands must be in excess."
+    },
+    "stateEquation": "CuSO4(aq) + 4NH3(aq) -> [Cu(NH3)4]SO4(aq)",
+    "observation": {
+      "text": "A pale blue precipitate forms first, then dissolves to a deep blue solution.",
+      "from": "#7DD3FC",
+      "to": "#3730A3",
+      "effects": []
     }
   },
   {
@@ -1629,28 +1998,37 @@
     ],
     "hints": {
       "missingReagent": "Hydrogen peroxide decomposes very slowly by itself: a catalyst is needed to see rapid bubbling."
+    },
+    "stateEquation": "2H2O2(aq) -> 2H2O(l) + O2(g)",
+    "observation": {
+      "text": "Rapid bubbling of oxygen. The black manganese dioxide is not used up.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas",
+        "solid"
+      ],
+      "solid": "#111827"
     }
   },
   {
-    "id": "rx_dibromoethane_ethyne",
+    "id": "rx_dibromoethane_bromoethene",
     "reactants": [
       "c_dibromoethane",
       "c_naoh"
     ],
     "products": [
-      "c_ethyne",
-      "c_h2o"
+      "c_bromoethene"
     ],
     "reagents": [],
     "conditions": [
       "cond_ethanolic",
-      "cond_reflux",
-      "cond_excess_reagent"
+      "cond_reflux"
     ],
     "reactionType": "elimination",
     "difficulty": "advanced",
-    "balancedEquation": "BrCH2CH2Br + 2NaOH -> CH≡CH + 2NaBr + 2H2O",
-    "explanation": "Hot ethanolic hydroxide removes HBr twice from 1,2-dibromoethane. The first elimination gives bromoethene, the second forms the triple bond of ethyne. Excess base drives both steps.",
+    "balancedEquation": "BrCH2CH2Br + NaOH -> CH2=CHBr + NaBr + H2O",
+    "explanation": "Hot ethanolic hydroxide removes one molecule of HBr from 1,2-dibromoethane, giving bromoethene. The second HBr is much harder to remove, because the C–Br bond on a C=C carbon is stronger, so a stronger base is needed to reach ethyne.",
     "source": {
       "name": "ChemCraft curated - standard textbook chemistry",
       "identifier": "CC-CUR-041",
@@ -1659,23 +2037,80 @@
     },
     "tags": [
       "derivatives",
-      "haloalkane",
-      "elimination",
-      "alkyne"
+      "elimination"
     ],
-    "subtype": "Double elimination",
-    "mechanism": "elimination-e2",
+    "subtype": "Elimination",
     "substrates": [
       "c_dibromoethane"
     ],
     "byproducts": [
-      "NaBr"
+      "NaBr",
+      "H2O"
     ],
+    "mechanism": "elimination-e2",
+    "hints": {
+      "wrongCondition": "Elimination needs hot hydroxide in ethanol. In water, substitution takes over."
+    },
+    "stateEquation": "BrCH2CH2Br(l) + NaOH(alc) -> CH2=CHBr(g) + NaBr(s) + H2O(l)",
+    "observation": {
+      "text": "A colourless gas bubbles off and white sodium bromide settles out.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas",
+        "solid"
+      ],
+      "solid": "#F1F5F9"
+    }
+  },
+  {
+    "id": "rx_bromoethene_ethyne",
+    "reactants": [
+      "c_bromoethene"
+    ],
+    "products": [
+      "c_ethyne"
+    ],
+    "reagents": [
+      "r_nanh2"
+    ],
+    "conditions": [
+      "cond_liquid_nh3"
+    ],
+    "reactionType": "elimination",
+    "difficulty": "advanced",
+    "balancedEquation": "CH2=CHBr + NaNH2 -> CH≡CH + NaBr + NH3",
+    "explanation": "Sodium amide is a far stronger base than hydroxide. In liquid ammonia it removes the second molecule of HBr and forms the triple bond of ethyne.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-042",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "derivatives",
+      "elimination"
+    ],
+    "subtype": "Elimination",
+    "byproducts": [
+      "NaBr",
+      "NH3"
+    ],
+    "mechanism": "elimination-e2",
     "competing": [
-      "With limited base the reaction can stop at bromoethene (vinyl bromide)."
+      "With excess sodium amide, ethyne loses a proton and forms a sodium acetylide, so water is added to recover ethyne."
     ],
     "hints": {
-      "wrongCondition": "Two eliminations need excess base, no water, and heat."
+      "wrongCondition": "Sodium amide is used in liquid ammonia. Water or ethanol would destroy it."
+    },
+    "stateEquation": "CH2=CHBr(g) + NaNH2(s) -> CH≡CH(g) + NaBr(s) + NH3(l)",
+    "observation": {
+      "text": "Colourless ethyne gas is released.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas"
+      ]
     }
   }
 ]

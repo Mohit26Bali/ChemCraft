@@ -4,8 +4,9 @@ import React, { useMemo, useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 import { molarMass, prettyFormula } from "../chem/formula";
 import { stoichiometry } from "../chem/stoich";
-import type { Mission } from "../data/types";
+import type { Mission, Reaction } from "../data/types";
 import { db } from "../engine/db";
+import { resolveRoute } from "../engine/engine";
 import {
   balanceTerms,
   checkCoefficients,
@@ -24,6 +25,7 @@ import { Badge, Body, Button, Chip, GlassCard, Muted, Screen, SectionTitle } fro
 import { CompoundVisual, Formula } from "../ui/CompoundVisual";
 import { Equation } from "../ui/Equation";
 import { haptic } from "../ui/haptics";
+import { ReactionAnimation } from "../ui/ReactionAnimation";
 import { colors } from "../ui/theme";
 
 type Kind = "balance" | "classify" | "redox" | "mechanism" | "yield";
@@ -61,16 +63,16 @@ function Quiz({ q, solvedKey, kind, reactionId, onReward, title }: { q: Question
   );
 }
 
-function BalanceCard({ reactionId, onReward }: { reactionId: string; onReward: (r: Reward) => void }) {
+function BalanceCard({ reaction: r, onReward }: { reaction: Reaction; onReward: (r: Reward) => void }) {
   const g = useGame();
-  const r = db.reactionById.get(reactionId)!;
+  const reactionId = r.id;
   const terms = balanceTerms(r);
-  const [coefs, setCoefs] = useState<number[]>(() => (terms ?? []).map(() => 1));
+  const [coefs, setCoefs] = useState<number[]>(() => (terms ?? []).map(() => 0));
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const key = `${reactionId}:balance`;
   const solved = g.solved.includes(key);
   if (!terms) return null;
-  const bump = (i: number, d: number) => setCoefs((c) => c.map((x, j) => (j === i ? Math.max(1, Math.min(12, x + d)) : x)));
+  const bump = (i: number, d: number) => setCoefs((c) => c.map((x, j) => (j === i ? Math.max(0, Math.min(12, x + d)) : x)));
   const check = () => {
     const res = checkCoefficients(r, coefs);
     setMsg({ ok: res.ok, text: res.message });
@@ -90,7 +92,7 @@ function BalanceCard({ reactionId, onReward }: { reactionId: string; onReward: (
             <Text style={{ color: colors.text, fontSize: 20 }}>−</Text>
           </Pressable>
         )}
-        <Text style={{ color: colors.cyan, fontSize: 20, fontWeight: "800", minWidth: 22, textAlign: "center" }}>{shown[i]}</Text>
+        <Text style={{ color: colors.cyan, fontSize: 20, fontWeight: "800", minWidth: 22, textAlign: "center" }}>{shown[i] || "?"}</Text>
         {!solved && (
           <Pressable accessibilityLabel={`Increase ${t.pretty}`} onPress={() => bump(i, 1)} style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center", borderRadius: 18, backgroundColor: colors.surfaceStrong }}>
             <Text style={{ color: colors.text, fontSize: 20 }}>+</Text>
@@ -103,7 +105,7 @@ function BalanceCard({ reactionId, onReward }: { reactionId: string; onReward: (
   return (
     <GlassCard accent={solved ? colors.green : colors.violet}>
       <Text style={{ color: solved ? colors.green : colors.violet, fontSize: 11, fontWeight: "800", letterSpacing: 1 }}>BALANCE THE EQUATION {solved ? "· SOLVED ✓" : "· BONUS XP"}</Text>
-      <Muted>Set whole-number coefficients so atoms (and charge) balance, in the simplest ratio.</Muted>
+      <Muted>Set whole-number coefficients so atoms (and charge) balance, in the simplest ratio. Include the 1s.</Muted>
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "flex-end" }}>
         {lhs.map((x, k) => (
           <React.Fragment key={x.i}>
@@ -130,7 +132,7 @@ export default function Result() {
   const last = getLastResult();
   const [bonus, setBonus] = useState<Reward[]>([]);
   const [modal, setModal] = useState(true);
-  const reaction = last?.success.reaction;
+  const reaction = useMemo(() => (last ? resolveRoute(last.success.reaction, last.success.optionIndex) : undefined), [last]);
 
   const yieldQ = useMemo(() => {
     if (!reaction || g.difficulty !== "advanced" || reaction.reactants.length < 2) return null;
@@ -205,8 +207,19 @@ export default function Result() {
 
       {reaction.balancedEquation ? (
         <GlassCard>
-          <Equation equation={reaction.balancedEquation} label="Balanced equation" />
+          <Equation equation={reaction.stateEquation ?? reaction.balancedEquation} label="Balanced equation" />
+          <Muted style={{ fontSize: 12 }}>(s) solid · (l) liquid · (g) gas · (aq) in water · (alc) in ethanol · (ether) in ether</Muted>
           {reaction.netIonicEquation ? <Equation equation={reaction.netIonicEquation} label="Net ionic equation" size={14} color={colors.cyan} /> : null}
+        </GlassCard>
+      ) : null}
+
+      {reaction.observation ? (
+        <GlassCard>
+          <Text style={{ color: colors.faint, fontSize: 11, fontWeight: "800", letterSpacing: 1 }}>WHAT YOU WOULD SEE</Text>
+          <View style={{ marginVertical: 10 }}>
+            <ReactionAnimation phase="success" height={110} look={reaction.observation} />
+          </View>
+          <Body>{reaction.observation.text}</Body>
         </GlassCard>
       ) : null}
 
@@ -232,7 +245,7 @@ export default function Result() {
 
       <SectionTitle>Lab challenges</SectionTitle>
       <Quiz q={classifyQuestion(reaction)} solvedKey={`${reaction.id}:classify`} kind="classify" reactionId={reaction.id} onReward={addBonus} title="Classify" />
-      <BalanceCard reactionId={reaction.id} onReward={addBonus} />
+      <BalanceCard reaction={reaction} onReward={addBonus} />
       {redoxQ ? <Quiz q={redoxQ} solvedKey={`${reaction.id}:redox`} kind="redox" reactionId={reaction.id} onReward={addBonus} title="Redox" /> : null}
       {mechQ ? <Quiz q={mechQ} solvedKey={`${reaction.id}:mechanism`} kind="mechanism" reactionId={reaction.id} onReward={addBonus} title="Mechanism" /> : null}
       {yieldQ ? (
@@ -262,11 +275,11 @@ export default function Result() {
           <Button
             label={`Continue with ${db.compounds.get(mainProduct)!.name}`}
             icon="arrow-forward"
-            onPress={() => router.replace({ pathname: "/experiment", params: { substrate: mainProduct, ...(last.missionId ? { missionId: last.missionId } : {}) } })}
+            onPress={() => router.dismissTo({ pathname: "/experiment", params: { substrate: mainProduct, run: String(Date.now()), ...(last.missionId ? { missionId: last.missionId } : {}) } })}
           />
         ) : null}
-        {mission ? <Button label="Back to mission" kind="secondary" onPress={() => router.replace(`/mission/${mission.id}`)} /> : null}
-        <Button label="Back to the lab" kind="secondary" onPress={() => router.replace("/(tabs)/lab")} />
+        {mission ? <Button label="Back to mission" kind="secondary" onPress={() => router.dismissTo(`/mission/${mission.id}`)} /> : null}
+        <Button label="Back to the lab" kind="secondary" onPress={() => router.dismissTo("/(tabs)/lab")} />
       </View>
 
       <Modal visible={completed.length > 0 && modal} transparent animationType="fade" onRequestClose={() => setModal(false)}>

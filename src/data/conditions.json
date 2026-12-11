@@ -15,6 +15,7 @@
   {"id":"cond_aq","name":"Aqueous solution","group":"medium","description":"Dissolved in water."},
   {"id":"cond_ethanolic","name":"Ethanolic solution","group":"medium","description":"Dissolved in ethanol (alcohol solvent), no water."},
   {"id":"cond_dry_ether","name":"Dry ether (anhydrous)","group":"medium","description":"Completely dry diethyl ether as solvent."},
+  {"id":"cond_liquid_nh3","name":"Liquid ammonia","group":"medium","description":"Ammonia cooled below -33 °C and used as the solvent."},
 
   {"id":"cond_excess_reagent","name":"Excess reagent","group":"ratio","description":"Use more of the added reagent than the starting compound."},
   {"id":"cond_excess_substrate","name":"Excess starting compound","group":"ratio","description":"Use more of the starting compound than the added reagent."}

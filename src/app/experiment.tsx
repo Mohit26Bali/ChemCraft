@@ -3,9 +3,9 @@
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Alert, Pressable, Text, View, type ScrollViewInstance } from "react-native";
-import type { ConditionGroup } from "../data/types";
+import type { ConditionGroup, Observation } from "../data/types";
 import { db } from "../engine/db";
-import { engine, GROUP_LABELS, type Failure } from "../engine/engine";
+import { engine, GROUP_LABELS, resolveRoute, type Failure } from "../engine/engine";
 import { closestReaction, coachStep, rowForFailure, type BenchRow } from "../game/bench";
 import { REACTION_TYPE_LABELS } from "../game/challenges";
 import { setLastResult } from "../game/session";
@@ -42,7 +42,7 @@ function SetupRow({ label, value, empty, mark, onPress, children }: { label: str
 }
 
 export default function Experiment() {
-  const params = useLocalSearchParams<{ substrate?: string; missionId?: string }>();
+  const params = useLocalSearchParams<{ substrate?: string; missionId?: string; run?: string }>();
   const g = useGame();
   const mission = params.missionId ? db.missions.find((m) => m.id === params.missionId) : undefined;
   const available = useMemo(() => (mission ? missionAvailable(g, mission.id) : inventory(g)), [g, mission]);
@@ -66,6 +66,19 @@ export default function Experiment() {
       alive.current = false;
     };
   }, []);
+
+  const [look, setLook] = useState<Observation | undefined>();
+  // "Continue with ..." comes back to this screen with a new starting compound
+  useEffect(() => {
+    if (!params.run) return;
+    if (params.substrate && available.has(params.substrate)) setSubstrate(params.substrate);
+    setReagents([]);
+    setConds({});
+    setFailure(null);
+    setPhase("idle");
+    setBusy(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.run]);
 
   const sub = db.compounds.get(substrate)!;
   const conditionIds = Object.values(conds).filter(Boolean) as string[];
@@ -109,6 +122,7 @@ export default function Experiment() {
     setHintShown(false);
     setBusy(true);
     setPhase("running");
+    setLook(res.ok ? resolveRoute(res.reaction, res.optionIndex).observation : undefined);
     haptic("tap");
     scroll.current?.scrollTo({ y: 0, animated: true });
     await sleep(res.ok ? 1500 : 800);
@@ -175,7 +189,7 @@ export default function Experiment() {
             <Formula compound={sub} size={13} />
           </SetupRow>
           <SetupRow label="Add" value={reagents.length ? reagents.map(engine.nameOf).join(" + ") : "Nothing added"} empty={!reagents.length} mark={mark("reagents")} onPress={() => !busy && setSheet("reagents")} />
-          <SetupRow label="Conditions" value={conditionIds.length ? conditionIds.map(engine.nameOf).join(", ") : "None set"} empty={!conditionIds.length} mark={mark("conditions")} onPress={() => !busy && setSheet("conditions")} />
+          <SetupRow label="Conditions" value={conditionIds.length ? conditionIds.map(engine.nameOf).join(", ") : "Room temperature"} empty={!conditionIds.length} mark={mark("conditions")} onPress={() => !busy && setSheet("conditions")} />
         </View>
       </GlassCard>
 
@@ -199,7 +213,7 @@ export default function Experiment() {
           ) : null}
         </GlassCard>
       ) : (
-        <ReactionAnimation phase={phase} height={120} />
+        <ReactionAnimation phase={phase} height={120} look={phase === "idle" ? undefined : look} />
       )}
 
       {g.difficulty !== "advanced" && !coach ? (
@@ -252,13 +266,13 @@ export default function Experiment() {
         </View>
       </Sheet>
 
-      <Sheet visible={sheet === "conditions"} title="Conditions" rule="At most one from each group. Some reactions need none. Tap again to remove." onClose={() => setSheet(null)}>
+      <Sheet visible={sheet === "conditions"} title="Conditions" rule="At most one from each group; tap again to remove. With no temperature chosen, the mixture is at room temperature." onClose={() => setSheet(null)}>
         {GROUPS.map((grp) => (
           <View key={grp} style={{ gap: 8 }}>
             <Text style={groupTitle}>{GROUP_LABELS[grp]}</Text>
             <View style={chipRow}>
               {db.raw.conditions
-                .filter((c) => c.group === grp)
+                .filter((c) => c.group === grp && c.id !== "cond_rt")
                 .map((c) => (
                   <Chip key={c.id} label={c.name} selected={conds[grp] === c.id} color={colors.amber} onPress={() => toggleCondition(grp, c.id)} />
                 ))}

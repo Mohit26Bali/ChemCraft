@@ -64,6 +64,19 @@ export type Mechanism =
   | "hydride-reduction"
   | "disproportionation";
 
+/** What a student would see at the bench; drives the animation. */
+export type Observation = {
+  text: string;
+  /** liquid colour before and after */
+  from: string;
+  to: string;
+  effects: ("flame" | "gas" | "solid")[];
+  flame?: string;
+  solid?: string;
+  /** no liquid in the vessel: the reaction involves only gases or dry solids */
+  vessel?: "gas";
+};
+
 export type Reaction = {
   id: string;
 
@@ -84,6 +97,9 @@ export type Reaction = {
   difficulty: Difficulty;
 
   balancedEquation?: string;
+  /** balancedEquation with state symbols, e.g. "Zn(s) + 2HCl(aq) -> ..." */
+  stateEquation?: string;
+  observation?: Observation;
 
   explanation: string;
 
@@ -105,6 +121,11 @@ export type Reaction = {
     reagents: string[];
     conditions: string[];
     products: string[];
+    /** only where this route differs from the main one */
+    balancedEquation?: string;
+    stateEquation?: string;
+    explanation?: string;
+    observation?: Observation;
   }[];
 
   tags: string[];

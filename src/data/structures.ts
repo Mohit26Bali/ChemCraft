@@ -224,6 +224,13 @@ structures.c_ethyne = S(
   structures.c_ethylmgbr = S(b.atoms, b.bonds, { organometallic: [1, 2, 3] });
 }
 
+{
+  const b = chain(["C", "C", "Br"]);
+  b.bonds[0][2] = 2;
+  b.atoms[0].label = "CH₂";
+  structures.c_bromoethene = S(b.atoms, b.bonds, { alkene: [0, 1], "vinyl halide": [1, 2] });
+}
+
 // ---- Small inorganic molecules (covalent) ----------------------------------------------
 structures.c_o2 = S(
   [

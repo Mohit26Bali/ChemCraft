@@ -1,6 +1,6 @@
 import React from "react";
 import { Text, View } from "react-native";
-import { prettyFormula } from "../chem/formula";
+import { prettyEquation, prettyFormula } from "../chem/formula";
 import { STRUCTURES } from "../data/structures";
 import type { Compound } from "../data/types";
 import { StructureView } from "./StructureView";
@@ -32,7 +32,7 @@ export function CompoundVisual({
         {prettyFormula(compound.formula)}
       </Text>
       {compound.ions ? (
-        <Text style={{ color: colors.muted, fontFamily: mono, fontSize: 13 }}>{prettyFormula(compound.ions.replace(/ \+ /g, "  ·  "))}</Text>
+        <Text style={{ color: colors.muted, fontFamily: mono, fontSize: 13 }}>{prettyEquation(compound.ions).replace(/ \+ /g, "  ·  ")}</Text>
       ) : (
         <Text style={{ color: colors.faint, fontSize: 12 }}>No structure diagram stored</Text>
       )}
