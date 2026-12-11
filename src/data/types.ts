@@ -129,6 +129,8 @@ export type Reaction = {
     stateEquation?: string;
     explanation?: string;
     observation?: Observation;
+    /** a different reagent that follows the same mechanism */
+    sameMechanism?: boolean;
   }[];
 
   tags: string[];

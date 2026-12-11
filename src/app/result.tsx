@@ -172,7 +172,8 @@ export default function Result() {
   const mechQ = g.difficulty === "advanced" ? mechanismQuestion(reaction) : null;
   const optionName = last.success.optionIndex >= 0 ? "alternative route" : null;
   const repeat = !last.reward.newReaction;
-  const mechanism = last.success.optionIndex < 0 ? MECHANISMS[reaction.id] : undefined;
+  const route = last.success.reaction.acceptedAlternatives?.[last.success.optionIndex];
+  const mechanism = !route || route.sameMechanism ? MECHANISMS[reaction.id] : undefined;
 
   return (
     <Screen title={repeat ? "Reaction repeated" : "Reaction successful"} subtitle={REACTION_TYPE_LABELS[reaction.reactionType] + (reaction.subtype && !(mechQ && !g.solved.includes(`${reaction.id}:mechanism`)) ? ` · ${reaction.subtype}` : "")} back>

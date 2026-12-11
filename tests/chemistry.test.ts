@@ -12,8 +12,20 @@ test("ethyne is made from dibromoethane in two steps, the second needing sodium 
   const first = run("c_dibromoethane", ["c_naoh"], ["cond_ethanolic", "cond_reflux"]);
   assert.ok(first.ok && first.carry === "c_bromoethene");
   assert.ok(!run("c_bromoethene", ["c_naoh"], ["cond_ethanolic", "cond_reflux"]).ok);
-  const second = run("c_bromoethene", ["r_nanh2"], ["cond_liquid_nh3"]);
+  // sodium amide alone leaves the acetylide: water has to follow
+  assert.ok(!run("c_bromoethene", ["r_nanh2"], ["cond_liquid_nh3"]).ok);
+  const second = run("c_bromoethene", ["r_nanh2", "r_water_workup"], ["cond_liquid_nh3"]);
   assert.ok(second.ok && second.carry === "c_ethyne");
+});
+
+test("eliminations use potassium hydroxide, with sodium hydroxide also accepted", () => {
+  for (const base of ["c_koh", "c_naoh"]) {
+    const res = run("c_bromoethane", [base], ["cond_ethanolic", "cond_reflux"]);
+    assert.ok(res.ok && res.carry === "c_ethene", base);
+    const route = resolveRoute(res.reaction, res.optionIndex);
+    assert.match(route.balancedEquation!, base === "c_koh" ? /KBr/ : /NaBr/);
+    assert.equal(route.mechanism, "elimination-e2");
+  }
 });
 
 test("an alternative route shows its own equation, explanation and no borrowed mechanism", () => {

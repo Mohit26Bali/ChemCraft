@@ -107,14 +107,14 @@ export const toBromoethene: Mechanism = {
 };
 
 export const toEthyne: Mechanism = {
-  title: "Second elimination with amide ion",
-  atoms: { n: "N", na: "H", nb: "H", ha: "H", c1: "C", c2: "C", br: "Br", h1: "H", h2: "H" },
+  title: "Elimination with amide ions, then water",
+  atoms: { n: "N", na: "H", nb: "H", ha: "H", c1: "C", c2: "C", br: "Br", h1: "H", h2: "H", m: "N", ma: "H", mb: "H", o: "O", hw: "H", ho: "H" },
   frames: [
     {
-      caption: "The amide ion NH₂⁻, from sodium amide, is a strong enough base to remove a hydrogen from the double bond.",
-      pos: { n: [55, 45], na: [22, 32], nb: [30, 75], ha: [90, 78], c1: [112, 125], c2: [180, 125], br: [225, 175], h1: [70, 160], h2: [220, 88] },
-      bonds: [["n", "na", 1], ["n", "nb", 1], ["c1", "ha", 1], ["c1", "c2", 2], ["c2", "br", 1], ["c1", "h1", 1], ["c2", "h2", 1]],
-      lone: { n: 4, br: 6 },
+      caption: "An amide ion, NH₂⁻, is a strong enough base to remove a hydrogen from the double bond, and bromide leaves.",
+      pos: { n: [55, 45], na: [22, 32], nb: [30, 75], ha: [90, 78], c1: [112, 125], c2: [180, 125], br: [225, 175], h1: [70, 160], h2: [220, 88], m: [50, 192], ma: [22, 200], mb: [75, 208] },
+      bonds: [["n", "na", 1], ["n", "nb", 1], ["c1", "ha", 1], ["c1", "c2", 2], ["c2", "br", 1], ["c1", "h1", 1], ["c2", "h2", 1], ["m", "ma", 1], ["m", "mb", 1]],
+      lone: { n: 4, br: 6, m: 4 },
       arrows: [
         { from: { lone: "n" }, to: { bond: ["n", "ha"] }, bend: -22 },
         { from: { bond: ["c1", "ha"] }, to: { bond: ["c1", "c2"] }, bend: -26 },
@@ -122,10 +122,36 @@ export const toEthyne: Mechanism = {
       ],
     },
     {
-      caption: "Ethyne, ammonia and a bromide ion.",
-      pos: { n: [55, 45], na: [22, 32], nb: [30, 75], ha: [88, 40], c1: [115, 130], c2: [180, 130], br: [262, 188], h1: [70, 130], h2: [225, 130] },
-      bonds: [["n", "na", 1], ["n", "nb", 1], ["n", "ha", 1], ["c1", "c2", 3], ["c1", "h1", 1], ["c2", "h2", 1]],
-      lone: { n: 2, br: 8 },
+      caption: "Ethyne forms, but its hydrogens are weakly acidic. A second amide ion takes one.",
+      pos: { n: [55, 45], na: [22, 32], nb: [30, 75], ha: [88, 40], c1: [140, 125], c2: [200, 125], br: [265, 190], h1: [95, 125], h2: [245, 125], m: [50, 180], ma: [22, 195], mb: [75, 205] },
+      bonds: [["n", "na", 1], ["n", "nb", 1], ["n", "ha", 1], ["c1", "c2", 3], ["c1", "h1", 1], ["c2", "h2", 1], ["m", "ma", 1], ["m", "mb", 1]],
+      lone: { n: 2, br: 8, m: 4 },
+      arrows: [
+        { from: { lone: "m" }, to: { bond: ["m", "h1"] }, bend: 22 },
+        { from: { bond: ["c1", "h1"] }, to: { atom: "c1" }, bend: -28 },
+      ],
+    },
+    {
+      caption: "This leaves an acetylide ion (as sodium acetylide). No ethyne is given off yet.",
+      pos: { n: [55, 45], na: [22, 32], nb: [30, 75], ha: [88, 40], c1: [140, 125], c2: [200, 125], br: [265, 190], h1: [75, 165], h2: [245, 125], m: [50, 188], ma: [22, 200], mb: [75, 208] },
+      bonds: [["n", "na", 1], ["n", "nb", 1], ["n", "ha", 1], ["c1", "c2", 3], ["c2", "h2", 1], ["m", "h1", 1], ["m", "ma", 1], ["m", "mb", 1]],
+      lone: { n: 2, br: 8, m: 2, c1: 2 },
+    },
+    {
+      caption: "Only now is water added. The acetylide ion takes a proton from it.",
+      pos: { n: [55, 45], na: [22, 32], nb: [30, 75], ha: [88, 40], c1: [140, 125], c2: [200, 125], br: [265, 190], h1: [75, 165], h2: [245, 125], m: [50, 188], ma: [22, 200], mb: [75, 208], o: [45, 120], hw: [85, 118], ho: [18, 140] },
+      bonds: [["n", "na", 1], ["n", "nb", 1], ["n", "ha", 1], ["c1", "c2", 3], ["c2", "h2", 1], ["m", "h1", 1], ["m", "ma", 1], ["m", "mb", 1], ["o", "hw", 1], ["o", "ho", 1]],
+      lone: { n: 2, br: 8, m: 2, c1: 2, o: 4 },
+      arrows: [
+        { from: { lone: "c1" }, to: { bond: ["c1", "hw"] }, bend: 28 },
+        { from: { bond: ["o", "hw"] }, to: { atom: "o" }, bend: 26 },
+      ],
+    },
+    {
+      caption: "Ethyne is released, leaving a hydroxide ion.",
+      pos: { n: [55, 45], na: [22, 32], nb: [30, 75], ha: [88, 40], c1: [140, 125], c2: [200, 125], br: [265, 190], h1: [75, 165], h2: [245, 125], m: [50, 188], ma: [22, 200], mb: [75, 208], o: [40, 120], hw: [95, 125], ho: [18, 140] },
+      bonds: [["n", "na", 1], ["n", "nb", 1], ["n", "ha", 1], ["c1", "c2", 3], ["c1", "hw", 1], ["c2", "h2", 1], ["m", "h1", 1], ["m", "ma", 1], ["m", "mb", 1], ["o", "ho", 1]],
+      lone: { n: 2, br: 8, m: 2, o: 6 },
     },
   ],
 };

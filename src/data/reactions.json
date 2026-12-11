@@ -1103,7 +1103,7 @@
     "id": "rx_bromoethane_hydrolysis",
     "reactants": [
       "c_bromoethane",
-      "c_naoh"
+      "c_koh"
     ],
     "products": [
       "c_ethanol"
@@ -1115,7 +1115,7 @@
     ],
     "reactionType": "substitution",
     "difficulty": "intermediate",
-    "balancedEquation": "CH3CH2Br + NaOH -> CH3CH2OH + NaBr",
+    "balancedEquation": "CH3CH2Br + KOH -> CH3CH2OH + KBr",
     "explanation": "Hydroxide ions are nucleophiles: they attack the δ+ carbon of bromoethane and push out bromide. In water, substitution is favoured, giving ethanol.",
     "source": {
       "name": "ChemCraft curated - standard textbook chemistry",
@@ -1134,7 +1134,7 @@
       "c_bromoethane"
     ],
     "byproducts": [
-      "NaBr"
+      "KBr"
     ],
     "competing": [
       "In ethanolic solution the same reagents give mainly elimination (ethene)."
@@ -1146,19 +1146,42 @@
     "hints": {
       "wrongCondition": "Haloalkane + hydroxide needs heat to go at a useful rate, and the solvent decides whether hydroxide acts as a nucleophile (substitution) or a base (elimination)."
     },
-    "stateEquation": "CH3CH2Br(l) + NaOH(aq) -> CH3CH2OH(aq) + NaBr(aq)",
+    "stateEquation": "CH3CH2Br(l) + KOH(aq) -> CH3CH2OH(aq) + KBr(aq)",
     "observation": {
       "text": "Two layers slowly become one as oily bromoethane turns into water-soluble ethanol.",
       "from": "#8FB8DE",
       "to": "#8FB8DE",
       "effects": []
-    }
+    },
+    "acceptedAlternatives": [
+      {
+        "reagents": [
+          "c_naoh"
+        ],
+        "conditions": [
+          "cond_aq",
+          "cond_reflux"
+        ],
+        "products": [
+          "c_ethanol"
+        ],
+        "sameMechanism": true,
+        "balancedEquation": "CH3CH2Br + NaOH -> CH3CH2OH + NaBr",
+        "stateEquation": "CH3CH2Br(l) + NaOH(aq) -> CH3CH2OH(aq) + NaBr(aq)",
+        "observation": {
+          "text": "Two layers slowly become one as oily bromoethane turns into water-soluble ethanol.",
+          "from": "#8FB8DE",
+          "to": "#8FB8DE",
+          "effects": []
+        }
+      }
+    ]
   },
   {
     "id": "rx_bromoethane_elimination",
     "reactants": [
       "c_bromoethane",
-      "c_naoh"
+      "c_koh"
     ],
     "products": [
       "c_ethene",
@@ -1171,7 +1194,7 @@
     ],
     "reactionType": "elimination",
     "difficulty": "intermediate",
-    "balancedEquation": "CH3CH2Br + NaOH -> CH2=CH2 + NaBr + H2O",
+    "balancedEquation": "CH3CH2Br + KOH -> CH2=CH2 + KBr + H2O",
     "explanation": "In hot ethanolic solution, hydroxide acts as a base: it removes a hydrogen from the carbon next to C–Br while bromide leaves, forming a C=C double bond.",
     "source": {
       "name": "ChemCraft curated - standard textbook chemistry",
@@ -1190,7 +1213,7 @@
       "c_bromoethane"
     ],
     "byproducts": [
-      "NaBr"
+      "KBr"
     ],
     "competing": [
       "Some ethanol (substitution) forms as a minor product."
@@ -1202,9 +1225,9 @@
     "hints": {
       "wrongCondition": "Same reagents as substitution, different outcome: the solvent and heating decide whether hydroxide removes H⁺ or attacks carbon."
     },
-    "stateEquation": "CH3CH2Br(l) + NaOH(alc) -> CH2=CH2(g) + NaBr(s) + H2O(l)",
+    "stateEquation": "CH3CH2Br(l) + KOH(alc) -> CH2=CH2(g) + KBr(s) + H2O(l)",
     "observation": {
-      "text": "A colourless gas bubbles off and white sodium bromide settles out.",
+      "text": "A colourless gas bubbles off and white potassium bromide settles out.",
       "from": "#8FB8DE",
       "to": "#8FB8DE",
       "effects": [
@@ -1212,7 +1235,35 @@
         "solid"
       ],
       "solid": "#F1F5F9"
-    }
+    },
+    "acceptedAlternatives": [
+      {
+        "reagents": [
+          "c_naoh"
+        ],
+        "conditions": [
+          "cond_ethanolic",
+          "cond_reflux"
+        ],
+        "products": [
+          "c_ethene",
+          "c_h2o"
+        ],
+        "sameMechanism": true,
+        "balancedEquation": "CH3CH2Br + NaOH -> CH2=CH2 + NaBr + H2O",
+        "stateEquation": "CH3CH2Br(l) + NaOH(alc) -> CH2=CH2(g) + NaBr(s) + H2O(l)",
+        "observation": {
+          "text": "A colourless gas bubbles off and white sodium bromide settles out.",
+          "from": "#8FB8DE",
+          "to": "#8FB8DE",
+          "effects": [
+            "gas",
+            "solid"
+          ],
+          "solid": "#F1F5F9"
+        }
+      }
+    ]
   },
   {
     "id": "rx_bromoethane_nh3",
@@ -2015,7 +2066,7 @@
     "id": "rx_dibromoethane_bromoethene",
     "reactants": [
       "c_dibromoethane",
-      "c_naoh"
+      "c_koh"
     ],
     "products": [
       "c_bromoethene"
@@ -2027,7 +2078,7 @@
     ],
     "reactionType": "elimination",
     "difficulty": "advanced",
-    "balancedEquation": "BrCH2CH2Br + NaOH -> CH2=CHBr + NaBr + H2O",
+    "balancedEquation": "BrCH2CH2Br + KOH -> CH2=CHBr + KBr + H2O",
     "explanation": "Hot ethanolic hydroxide removes one molecule of HBr from 1,2-dibromoethane, giving bromoethene. The second HBr is much harder to remove, because the C–Br bond on a C=C carbon is stronger, so a stronger base is needed to reach ethyne.",
     "source": {
       "name": "ChemCraft curated - standard textbook chemistry",
@@ -2044,16 +2095,16 @@
       "c_dibromoethane"
     ],
     "byproducts": [
-      "NaBr",
+      "KBr",
       "H2O"
     ],
     "mechanism": "elimination-e2",
     "hints": {
       "wrongCondition": "Elimination needs hot hydroxide in ethanol. In water, substitution takes over."
     },
-    "stateEquation": "BrCH2CH2Br(l) + NaOH(alc) -> CH2=CHBr(g) + NaBr(s) + H2O(l)",
+    "stateEquation": "BrCH2CH2Br(l) + KOH(alc) -> CH2=CHBr(g) + KBr(s) + H2O(l)",
     "observation": {
-      "text": "A colourless gas bubbles off and white sodium bromide settles out.",
+      "text": "A colourless gas bubbles off and white potassium bromide settles out.",
       "from": "#8FB8DE",
       "to": "#8FB8DE",
       "effects": [
@@ -2061,7 +2112,34 @@
         "solid"
       ],
       "solid": "#F1F5F9"
-    }
+    },
+    "acceptedAlternatives": [
+      {
+        "reagents": [
+          "c_naoh"
+        ],
+        "conditions": [
+          "cond_ethanolic",
+          "cond_reflux"
+        ],
+        "products": [
+          "c_bromoethene"
+        ],
+        "sameMechanism": true,
+        "balancedEquation": "BrCH2CH2Br + NaOH -> CH2=CHBr + NaBr + H2O",
+        "stateEquation": "BrCH2CH2Br(l) + NaOH(alc) -> CH2=CHBr(g) + NaBr(s) + H2O(l)",
+        "observation": {
+          "text": "A colourless gas bubbles off and white sodium bromide settles out.",
+          "from": "#8FB8DE",
+          "to": "#8FB8DE",
+          "effects": [
+            "gas",
+            "solid"
+          ],
+          "solid": "#F1F5F9"
+        }
+      }
+    ]
   },
   {
     "id": "rx_bromoethene_ethyne",
@@ -2072,15 +2150,16 @@
       "c_ethyne"
     ],
     "reagents": [
-      "r_nanh2"
+      "r_nanh2",
+      "r_water_workup"
     ],
     "conditions": [
       "cond_liquid_nh3"
     ],
     "reactionType": "elimination",
     "difficulty": "advanced",
-    "balancedEquation": "CH2=CHBr + NaNH2 -> CH≡CH + NaBr + NH3",
-    "explanation": "Sodium amide is a far stronger base than hydroxide. In liquid ammonia it removes the second molecule of HBr and forms the triple bond of ethyne.",
+    "balancedEquation": "CH2=CHBr + 2NaNH2 + H2O -> CH≡CH + NaBr + NaOH + 2NH3",
+    "explanation": "This happens in two stages. First, sodium amide in liquid ammonia removes HBr, and a second amide ion takes a hydrogen from the ethyne formed, leaving sodium acetylide. Only then is water added, which gives the hydrogen back and releases ethyne.",
     "source": {
       "name": "ChemCraft curated - standard textbook chemistry",
       "identifier": "CC-CUR-042",
@@ -2094,18 +2173,17 @@
     "subtype": "Elimination",
     "byproducts": [
       "NaBr",
+      "NaOH",
       "NH3"
     ],
     "mechanism": "elimination-e2",
-    "competing": [
-      "With excess sodium amide, ethyne loses a proton and forms a sodium acetylide, so water is added to recover ethyne."
-    ],
     "hints": {
-      "wrongCondition": "Sodium amide is used in liquid ammonia. Water or ethanol would destroy it."
+      "wrongCondition": "Sodium amide is used in liquid ammonia, and water is added only after it has reacted.",
+      "missingReagent": "Two stages are needed: sodium amide first, then water to release the ethyne."
     },
-    "stateEquation": "CH2=CHBr(g) + NaNH2(s) -> CH≡CH(g) + NaBr(s) + NH3(l)",
+    "stateEquation": "CH2=CHBr(g) + 2NaNH2(s) + H2O(l) -> CH≡CH(g) + NaBr(aq) + NaOH(aq) + 2NH3(aq)",
     "observation": {
-      "text": "Colourless ethyne gas is released.",
+      "text": "Little to see in the cold ammonia. Colourless ethyne bubbles off when water is added afterwards.",
       "from": "#8FB8DE",
       "to": "#8FB8DE",
       "effects": [
