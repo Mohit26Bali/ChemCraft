@@ -585,7 +585,45 @@
       "to": "#8FB8DE",
       "effects": [],
       "vessel": "gas"
-    }
+    },
+    "acceptedAlternatives": [
+      {
+        "products": [
+          "c_ethanol"
+        ],
+        "reagents": [
+          "c_h2o",
+          "r_h2so4_dil"
+        ],
+        "conditions": [],
+        "sameMechanism": true,
+        "explanation": "Water adds across the double bond with dilute sulfuric acid as the catalyst, giving ethanol. The acid supplies H+ and gets it back at the end.",
+        "observation": {
+          "text": "No colour change. Ethanol stays dissolved in the acidic water.",
+          "from": "#8FB8DE",
+          "to": "#8FB8DE",
+          "effects": []
+        }
+      },
+      {
+        "products": [
+          "c_ethanol"
+        ],
+        "reagents": [
+          "c_h2o",
+          "r_h2so4_conc"
+        ],
+        "conditions": [],
+        "sameMechanism": true,
+        "explanation": "Water adds across the double bond with a few drops of concentrated sulfuric acid as the catalyst, giving ethanol. The acid supplies H+ and gets it back at the end.",
+        "observation": {
+          "text": "No colour change. Ethanol stays dissolved in the acidic water.",
+          "from": "#8FB8DE",
+          "to": "#8FB8DE",
+          "effects": []
+        }
+      }
+    ]
   },
   {
     "id": "rx_zn_cuso4",
@@ -794,6 +832,62 @@
     }
   },
   {
+    "id": "rx_ethane_cl2",
+    "reactants": [
+      "c_ethane",
+      "c_cl2"
+    ],
+    "products": [
+      "c_chloroethane"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_uv",
+      "cond_excess_substrate"
+    ],
+    "reactionType": "substitution",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH3CH3 + Cl2 -> CH3CH2Cl + HCl",
+    "explanation": "In UV light the Cl–Cl bond splits into chlorine radicals, which replace a hydrogen atom of ethane. Using excess ethane makes further substitution less likely.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-050",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "hydrocarbons",
+      "alkane",
+      "substitution",
+      "radical"
+    ],
+    "subtype": "Free-radical substitution",
+    "mechanism": "free-radical-substitution",
+    "byproducts": [
+      "HCl"
+    ],
+    "competing": [
+      "With excess chlorine, further substitution gives dichloroethanes and more highly chlorinated products."
+    ],
+    "conditionNotes": {
+      "cond_uv": "UV light supplies the energy to split Cl2 into radicals.",
+      "cond_excess_substrate": "A large excess of ethane makes it likely that a chlorine radical meets an unreacted ethane molecule."
+    },
+    "hints": {
+      "wrongCondition": "Alkanes do not react with bromine in the dark. Radicals need UV light, and the proportion of reagent decides how many hydrogens get replaced."
+    },
+    "stateEquation": "CH3CH3(g) + Cl2(g) -> CH3CH2Cl(g) + HCl(g)",
+    "observation": {
+      "text": "In UV light the pale green colour of chlorine slowly fades and steamy fumes of HCl appear.",
+      "from": "#BEF264",
+      "to": "#ECFCCB",
+      "effects": [
+        "gas"
+      ],
+      "vessel": "gas"
+    }
+  },
+  {
     "id": "rx_ethyne_lindlar",
     "reactants": [
       "c_ethyne",
@@ -957,7 +1051,8 @@
       "effects": [
         "gas"
       ]
-    }
+    },
+    "mechanism": "elimination-e1"
   },
   {
     "id": "rx_ethanol_ethanal",
@@ -1006,7 +1101,43 @@
       "effects": [
         "gas"
       ]
-    }
+    },
+    "acceptedAlternatives": [
+      {
+        "products": [
+          "c_ethanal",
+          "c_h2o"
+        ],
+        "reagents": [
+          "r_pcc"
+        ],
+        "conditions": [],
+        "explanation": "PCC oxidises the primary alcohol to the aldehyde. There is no water present, so the aldehyde cannot be oxidised further.",
+        "observation": {
+          "text": "The orange reagent turns into a dark brown solid.",
+          "from": "#F97316",
+          "to": "#3F2A14",
+          "effects": []
+        }
+      },
+      {
+        "products": [
+          "c_ethanal",
+          "c_h2o"
+        ],
+        "reagents": [
+          "r_cro3"
+        ],
+        "conditions": [],
+        "explanation": "Chromium(VI) oxide in the absence of water oxidises the primary alcohol only as far as the aldehyde.",
+        "observation": {
+          "text": "The red oxidant turns green.",
+          "from": "#B91C1C",
+          "to": "#2F9E6E",
+          "effects": []
+        }
+      }
+    ]
   },
   {
     "id": "rx_ethanal_ethanoic",
@@ -1050,7 +1181,27 @@
       "from": "#F59E0B",
       "to": "#2F9E6E",
       "effects": []
-    }
+    },
+    "acceptedAlternatives": [
+      {
+        "products": [
+          "c_ethanoic_acid"
+        ],
+        "reagents": [
+          "r_kmno4"
+        ],
+        "conditions": [
+          "cond_reflux"
+        ],
+        "explanation": "Hot acidified permanganate is a strong oxidant and takes the compound all the way to ethanoic acid.",
+        "observation": {
+          "text": "The purple colour of permanganate disappears.",
+          "from": "#7E22CE",
+          "to": "#8FB8DE",
+          "effects": []
+        }
+      }
+    ]
   },
   {
     "id": "rx_ethanol_ethanoic",
@@ -1097,7 +1248,31 @@
       "from": "#F59E0B",
       "to": "#2F9E6E",
       "effects": []
-    }
+    },
+    "acceptedAlternatives": [
+      {
+        "products": [
+          "c_ethanoic_acid",
+          "c_h2o"
+        ],
+        "reagents": [
+          "r_kmno4"
+        ],
+        "conditions": [
+          "cond_reflux"
+        ],
+        "explanation": "Hot acidified permanganate is a strong oxidant and takes the compound all the way to ethanoic acid.",
+        "observation": {
+          "text": "The purple colour of permanganate disappears.",
+          "from": "#7E22CE",
+          "to": "#8FB8DE",
+          "effects": []
+        }
+      }
+    ],
+    "optionalConditions": [
+      "cond_excess_reagent"
+    ]
   },
   {
     "id": "rx_bromoethane_hydrolysis",
@@ -1574,7 +1749,26 @@
       "from": "#F59E0B",
       "to": "#2F9E6E",
       "effects": []
-    }
+    },
+    "acceptedAlternatives": [
+      {
+        "products": [
+          "c_propanone",
+          "c_h2o"
+        ],
+        "reagents": [
+          "r_cro3"
+        ],
+        "conditions": [],
+        "explanation": "Chromium(VI) oxide oxidises the secondary alcohol to a ketone, which resists further oxidation.",
+        "observation": {
+          "text": "The red oxidant turns green.",
+          "from": "#B91C1C",
+          "to": "#2F9E6E",
+          "effects": []
+        }
+      }
+    ]
   },
   {
     "id": "rx_propanone_nabh4",
@@ -1764,7 +1958,45 @@
       "to": "#8FB8DE",
       "effects": [],
       "vessel": "gas"
-    }
+    },
+    "acceptedAlternatives": [
+      {
+        "products": [
+          "c_propan2ol"
+        ],
+        "reagents": [
+          "c_h2o",
+          "r_h2so4_dil"
+        ],
+        "conditions": [],
+        "sameMechanism": true,
+        "explanation": "Water adds across the double bond with dilute sulfuric acid as the catalyst, giving propan-2-ol. The acid supplies H+ and gets it back at the end.",
+        "observation": {
+          "text": "No colour change. Propan-2-ol stays dissolved in the acidic water.",
+          "from": "#8FB8DE",
+          "to": "#8FB8DE",
+          "effects": []
+        }
+      },
+      {
+        "products": [
+          "c_propan2ol"
+        ],
+        "reagents": [
+          "c_h2o",
+          "r_h2so4_conc"
+        ],
+        "conditions": [],
+        "sameMechanism": true,
+        "explanation": "Water adds across the double bond with a few drops of concentrated sulfuric acid as the catalyst, giving propan-2-ol. The acid supplies H+ and gets it back at the end.",
+        "observation": {
+          "text": "No colour change. Propan-2-ol stays dissolved in the acidic water.",
+          "from": "#8FB8DE",
+          "to": "#8FB8DE",
+          "effects": []
+        }
+      }
+    ]
   },
   {
     "id": "rx_ethanoic_lialh4",
@@ -2511,7 +2743,8 @@
       "identifier": "CC-CUR-048",
       "verificationStatus": "verified",
       "suitability": "curated-educational"
-    }
+    },
+    "netIonicEquation": "CH3CHO + 2[Ag(NH3)2]^+ + 3OH^- -> CH3COO^- + 2Ag + 4NH3 + 2H2O"
   },
   {
     "reagents": [
@@ -2560,6 +2793,31 @@
       "identifier": "CC-CUR-049",
       "verificationStatus": "verified",
       "suitability": "curated-educational"
-    }
+    },
+    "acceptedAlternatives": [
+      {
+        "products": [
+          "c_polyethene"
+        ],
+        "reagents": [
+          "r_peroxide"
+        ],
+        "conditions": [
+          "cond_170",
+          "cond_very_high_pressure"
+        ],
+        "explanation": "At high temperature and very high pressure, radicals from a trace of peroxide start ethene molecules joining into long branched chains. This gives low-density poly(ethene).",
+        "observation": {
+          "text": "A waxy white solid forms.",
+          "from": "#8FB8DE",
+          "to": "#8FB8DE",
+          "effects": [
+            "solid"
+          ],
+          "solid": "#F8FAFC",
+          "vessel": "gas"
+        }
+      }
+    ]
   }
 ]

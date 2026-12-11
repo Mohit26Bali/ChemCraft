@@ -61,6 +61,7 @@ export type Mechanism =
   | "nucleophilic-addition"
   | "nucleophilic-acyl-substitution"
   | "free-radical-substitution"
+  | "elimination-e1"
   | "elimination-e2"
   | "hydride-reduction"
   | "disproportionation";

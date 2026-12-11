@@ -1,7 +1,7 @@
 // Step-by-step mechanisms, keyed by reaction id. Drawing area is 300 x 220.
 
 import type { Mechanism } from "../chem/mechanism";
-import { ammonia, hydration, radical, reduction, toBromoethene, toEthyne } from "./mechanismsAddition";
+import { ammonia, dehydration, hydration, radical, reduction, toBromoethene, toEthyne } from "./mechanismsAddition";
 import { aromaticBromination, esterHydrolysis, esterification, grignardCo2, grignardEthanal, nitration } from "./mechanismsCarbonyl";
 
 const ethene = {
@@ -145,7 +145,9 @@ export const MECHANISMS: Record<string, Mechanism> = {
   rx_bromoethene_ethyne: toEthyne,
   rx_ethanal_nabh4: reduction(false),
   rx_propanone_nabh4: reduction(true),
-  rx_ethane_br2: radical,
+  rx_ethane_br2: radical("Br"),
+  rx_ethane_cl2: radical("Cl"),
+  rx_ethanol_ethene: dehydration,
   rx_benzene_nitration: nitration,
   rx_benzene_bromination: aromaticBromination,
   rx_esterification: esterification,

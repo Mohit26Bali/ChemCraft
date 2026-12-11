@@ -87,7 +87,7 @@ export function resolveRoute(reaction: Reaction, optionIndex: number): Reaction 
     conditions: alt.conditions,
     conditionNotes: undefined,
     // a different route need not share the mechanism
-    mechanism: alt.balancedEquation && !alt.sameMechanism ? undefined : reaction.mechanism,
+    mechanism: alt.sameMechanism ? reaction.mechanism : undefined,
   };
 }
 

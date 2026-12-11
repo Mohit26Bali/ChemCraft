@@ -231,6 +231,12 @@ structures.c_ethyne = S(
   structures.c_bromoethene = S(b.atoms, b.bonds, { alkene: [0, 1], "vinyl halide": [1, 2] });
 }
 
+{
+  const b = chain(["C", "C", "Cl"]);
+  b.atoms[0].label = "CH₃";
+  structures.c_chloroethane = S(b.atoms, b.bonds, { haloalkane: [1, 2] });
+}
+
 // ---- Small inorganic molecules (covalent) ----------------------------------------------
 structures.c_o2 = S(
   [

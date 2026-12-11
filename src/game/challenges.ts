@@ -58,6 +58,7 @@ export const MECHANISM_LABELS: Record<Mechanism, string> = {
   "nucleophilic-addition": "Nucleophilic addition",
   "nucleophilic-acyl-substitution": "Nucleophilic acyl substitution",
   "free-radical-substitution": "Free-radical substitution",
+  "elimination-e1": "Elimination (E1)",
   "elimination-e2": "Elimination (E2)",
   "hydride-reduction": "Hydride reduction",
   disproportionation: "Disproportionation",

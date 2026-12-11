@@ -194,12 +194,49 @@ export function reduction(ketone: boolean): Mechanism {
   };
 }
 
-export const radical: Mechanism = {
-  title: "Free-radical substitution",
-  atoms: { br1: "Br", br2: "Br", c: "C", me: "Me", h1: "H", h2: "H", hx: "H", br3: "Br", br4: "Br" },
+export const dehydration: Mechanism = {
+  title: "Acid-catalysed dehydration (E1)",
+  atoms: { c2: "C", c1: "C", ha: "H", h1: "H", h2: "H", h3: "H", h4: "H", o: "O", ho: "H", hp: "H" },
   frames: [
     {
-      caption: "Initiation: UV light splits the Br–Br bond evenly. Each bromine keeps one electron.",
+      caption: "Step 1, fast: a lone pair on the oxygen takes a proton from the acid.",
+      pos: { c2: [80, 115], c1: [145, 115], ha: [80, 60], h1: [35, 115], h2: [80, 170], h3: [145, 60], h4: [145, 170], o: [200, 115], ho: [225, 160], hp: [255, 65] },
+      bonds: [["c1", "c2", 1], ["c2", "ha", 1], ["c2", "h1", 1], ["c2", "h2", 1], ["c1", "h3", 1], ["c1", "h4", 1], ["c1", "o", 1], ["o", "ho", 1]],
+      lone: { o: 4 },
+      arrows: [{ from: { lone: "o" }, to: { bond: ["o", "hp"] }, bend: -26 }],
+    },
+    {
+      caption: "Step 2, slow: water leaves, taking both electrons of the C–O bond. This step sets the rate.",
+      pos: { c2: [80, 115], c1: [145, 115], ha: [80, 60], h1: [35, 115], h2: [80, 170], h3: [145, 60], h4: [145, 170], o: [208, 115], ho: [230, 160], hp: [235, 72] },
+      bonds: [["c1", "c2", 1], ["c2", "ha", 1], ["c2", "h1", 1], ["c2", "h2", 1], ["c1", "h3", 1], ["c1", "h4", 1], ["c1", "o", 1], ["o", "ho", 1], ["o", "hp", 1]],
+      lone: { o: 2 },
+      arrows: [{ from: { bond: ["c1", "o"] }, to: { atom: "o" }, bend: -30 }],
+    },
+    {
+      caption: "Step 3: the carbocation loses a proton from the next carbon, and that pair of electrons makes the double bond.",
+      pos: { c2: [80, 115], c1: [145, 115], ha: [80, 60], h1: [35, 115], h2: [80, 170], h3: [145, 60], h4: [145, 170], o: [245, 125], ho: [268, 168], hp: [268, 85] },
+      bonds: [["c1", "c2", 1], ["c2", "ha", 1], ["c2", "h1", 1], ["c2", "h2", 1], ["c1", "h3", 1], ["c1", "h4", 1], ["o", "ho", 1], ["o", "hp", 1]],
+      lone: { o: 4 },
+      arrows: [{ from: { bond: ["c2", "ha"] }, to: { bond: ["c1", "c2"] }, bend: 34 }],
+    },
+    {
+      caption: "Ethene, water and H⁺. The acid is returned, and removing ethene as it forms pushes the reaction forward.",
+      pos: { c2: [90, 115], c1: [150, 115], ha: [45, 35], h1: [50, 90], h2: [50, 145], h3: [190, 90], h4: [190, 145], o: [245, 125], ho: [268, 168], hp: [268, 85] },
+      bonds: [["c1", "c2", 2], ["c2", "h1", 1], ["c2", "h2", 1], ["c1", "h3", 1], ["c1", "h4", 1], ["o", "ho", 1], ["o", "hp", 1]],
+      lone: { o: 4 },
+    },
+  ],
+};
+
+export function radical(x: "Br" | "Cl"): Mechanism {
+  const name = x === "Br" ? "bromine" : "chlorine";
+  const alkyl = x === "Br" ? "Bromoethane" : "Chloroethane";
+  return {
+  title: "Free-radical substitution",
+  atoms: { br1: x, br2: x, c: "C", me: "Me", h1: "H", h2: "H", hx: "H", br3: x, br4: x },
+  frames: [
+    {
+      caption: `Initiation: UV light splits the ${x}–${x} bond evenly. Each ${name} keeps one electron.`,
       pos: { br1: [150, 50], br2: [220, 50], c: [95, 140], me: [40, 140], h1: [95, 95], h2: [95, 185], hx: [135, 140] },
       bonds: [["br1", "br2", 1], ["c", "me", 1], ["c", "h1", 1], ["c", "h2", 1], ["c", "hx", 1]],
       lone: { br1: 6, br2: 6 },
@@ -209,7 +246,7 @@ export const radical: Mechanism = {
       ],
     },
     {
-      caption: "Propagation, step 1: a bromine radical pulls a hydrogen atom off ethane.",
+      caption: `Propagation, step 1: a ${name} radical pulls a hydrogen atom off ethane.`,
       pos: { br1: [258, 140], br2: [262, 40], c: [95, 140], me: [40, 140], h1: [95, 95], h2: [95, 185], hx: [140, 140] },
       bonds: [["c", "me", 1], ["c", "h1", 1], ["c", "h2", 1], ["c", "hx", 1]],
       lone: { br1: 7, br2: 7 },
@@ -220,13 +257,13 @@ export const radical: Mechanism = {
       ],
     },
     {
-      caption: "HBr and an ethyl radical are left. A second Br₂ molecule arrives.",
+      caption: `H${x} and an ethyl radical are left. A second ${x}₂ molecule arrives.`,
       pos: { br1: [215, 195], br2: [262, 40], c: [95, 140], me: [40, 140], h1: [95, 95], h2: [95, 185], hx: [170, 195] },
       bonds: [["c", "me", 1], ["c", "h1", 1], ["c", "h2", 1], ["br1", "hx", 1]],
       lone: { c: 1, br1: 6, br2: 7 },
     },
     {
-      caption: "Propagation, step 2: the ethyl radical takes one bromine atom from Br₂.",
+      caption: `Propagation, step 2: the ethyl radical takes one ${name} atom from ${x}₂.`,
       pos: { br1: [215, 195], br2: [262, 40], c: [95, 140], me: [40, 140], h1: [95, 95], h2: [95, 185], hx: [170, 195], br3: [208, 140], br4: [270, 140] },
       bonds: [["c", "me", 1], ["c", "h1", 1], ["c", "h2", 1], ["br1", "hx", 1], ["br3", "br4", 1]],
       lone: { c: 1, br1: 6, br2: 7, br3: 6, br4: 6 },
@@ -237,11 +274,12 @@ export const radical: Mechanism = {
       ],
     },
     {
-      caption: "Bromoethane, and a new bromine radical that carries the chain on.",
+      caption: `${alkyl}, and a new ${name} radical that carries the chain on.`,
       pos: { br1: [215, 195], br2: [262, 40], c: [95, 140], me: [40, 140], h1: [95, 95], h2: [95, 185], hx: [170, 195], br3: [150, 140], br4: [270, 115] },
       bonds: [["c", "me", 1], ["c", "h1", 1], ["c", "h2", 1], ["br1", "hx", 1], ["c", "br3", 1]],
       lone: { br1: 6, br2: 7, br3: 6, br4: 7 },
     },
   ],
-  note: "Termination: the chain stops when two radicals meet, for example Br• + Br• or two ethyl radicals (giving butane).",
+  note: `Termination: the chain stops when two radicals meet, for example ${x}• + ${x}• or two ethyl radicals (giving butane).`,
 };
+}

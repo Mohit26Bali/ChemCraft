@@ -11,7 +11,7 @@ const refs = (cls: NcertClass, chapter: string, pages: Record<string, number>) =
 export const NCERT: Record<string, NcertRef> = {
   ...refs("XI", "Redox Reactions", { methane_combustion: 236, ethene_h2: 236, mg_o2: 236, zn_cuso4: 242, caco3_decomp: 242, zn_hcl: 243, mg_hcl: 243, cl2_kbr: 243, h2o2_decomp: 244 }),
   ...refs("XI", "Hydrocarbons", {
-    ethane_br2: 302, ethane_combustion: 303, ethyne_lindlar: 309, bromoethane_elimination: 309, ethene_br2: 311, ethene_polymer: 314,
+    ethane_br2: 302, ethane_cl2: 303, ethane_combustion: 303, ethyne_lindlar: 309, bromoethane_elimination: 309, ethene_br2: 311, ethene_polymer: 314,
     dibromoethane_bromoethene: 316, bromoethene_ethyne: 316, ethyne_ni: 317, benzene_nitration: 322, benzene_bromination: 322,
   }),
   ...refs("XII", "Coordination Compounds", { cuso4_nh3: 138 }),

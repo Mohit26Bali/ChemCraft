@@ -44,6 +44,21 @@ export type CheckItem = {
   why: string;
 };
 
+/**
+ * The checklist for the accepted route closest to what is chosen, so using a
+ * different correct reagent is never marked for removal.
+ */
+export function closestChecklist(reaction: Reaction, substrate: string, chosen: { reagents: string[]; conditions: string[] }, lookup: Lookup): CheckItem[] {
+  const routes = [reaction, ...(reaction.acceptedAlternatives ?? []).map((a) => ({ ...reaction, reactants: [substrate], reagents: a.reagents, conditions: a.conditions, conditionNotes: undefined }))];
+  const score = (items: CheckItem[]) => {
+    const picked = chosen.reagents.length + chosen.conditions.length;
+    const kept = items.filter((i) => i.done).length;
+    return (picked - kept) * 100 - kept;
+  };
+  // ties keep the main route, which comes first
+  return routes.map((r) => checklist(r, substrate, chosen, lookup)).sort((x, y) => score(x) - score(y))[0];
+}
+
 /** Everything `reaction` needs from `substrate`, ticked against what is chosen. */
 export function checklist(reaction: Reaction, substrate: string, chosen: { reagents: string[]; conditions: string[] }, lookup: Lookup): CheckItem[] {
   const need = [...reaction.reactants.filter((x) => x !== substrate), ...reaction.reagents];

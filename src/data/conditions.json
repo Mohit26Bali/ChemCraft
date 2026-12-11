@@ -18,5 +18,6 @@
   {"id":"cond_liquid_nh3","name":"Liquid ammonia","group":"medium","description":"Ammonia cooled below -33 °C and used as the solvent."},
 
   {"id":"cond_excess_reagent","name":"Excess reagent","group":"ratio","description":"Use more of the added reagent than the starting compound."},
-  {"id":"cond_excess_substrate","name":"Excess starting compound","group":"ratio","description":"Use more of the starting compound than the added reagent."}
+  {"id":"cond_excess_substrate","name":"Excess starting compound","group":"ratio","description":"Use more of the starting compound than the added reagent."},
+  {"id":"cond_very_high_pressure","name":"Very high pressure (1000–2000 atm)","group":"energy","description":"Far above ordinary industrial pressure."}
 ]

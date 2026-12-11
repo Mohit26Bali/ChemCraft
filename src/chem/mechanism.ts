@@ -3,7 +3,7 @@
 // and curly arrows can be checked against the frame that follows.
 
 /** "CH", "Me", "Et", "SO3H" and "FeBr3" are groups drawn as one unit, as textbooks do. */
-export type AtomEl = "C" | "H" | "O" | "N" | "Br" | "Mg" | "CH" | "Me" | "Et" | "SO3H" | "FeBr3";
+export type AtomEl = "C" | "H" | "O" | "N" | "Br" | "Cl" | "Mg" | "CH" | "Me" | "Et" | "SO3H" | "FeBr3";
 
 /** [atom, atom, order]; "partial" is a bond half formed or half broken. */
 export type MechBond = [string, string, 1 | 2 | 3 | "partial"];
@@ -27,9 +27,9 @@ export type Frame = {
 export type Mechanism = { title: string; atoms: Record<string, AtomEl>; frames: Frame[]; note?: string };
 
 // outer electrons each unit brings; FeBr3 only has an empty orbital to offer
-const VALENCE: Record<AtomEl, number> = { C: 4, H: 1, O: 6, N: 5, Br: 7, Mg: 2, CH: 3, Me: 1, Et: 1, SO3H: 1, FeBr3: 0 };
+const VALENCE: Record<AtomEl, number> = { C: 4, H: 1, O: 6, N: 5, Br: 7, Cl: 7, Mg: 2, CH: 3, Me: 1, Et: 1, SO3H: 1, FeBr3: 0 };
 /** Most electrons the unit can have around it in the drawing. */
-export const SHELL: Record<AtomEl, number> = { C: 8, H: 2, O: 8, N: 8, Br: 8, Mg: 8, CH: 6, Me: 2, Et: 2, SO3H: 2, FeBr3: 2 };
+export const SHELL: Record<AtomEl, number> = { C: 8, H: 2, O: 8, N: 8, Br: 8, Cl: 8, Mg: 8, CH: 6, Me: 2, Et: 2, SO3H: 2, FeBr3: 2 };
 export const bondKey = (a: string, b: string) => [a, b].sort().join("-");
 
 export function formalCharge(m: Mechanism, f: Frame, atom: string): number {

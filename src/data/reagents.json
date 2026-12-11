@@ -18,5 +18,9 @@
   {"id":"r_nanh2","name":"Sodium amide (NaNH2)","formula":"NaNH2","equationSpecies":"NaNH2","role":"reagent","description":"A very strong base, used in liquid ammonia."},
   {"id":"r_tollens","name":"Tollens' reagent","formula":"[Ag(NH3)2]OH","equationSpecies":"[Ag(NH3)2]OH","role":"oxidant","description":"A gentle oxidant containing silver. It oxidises aldehydes but not ketones.","targets":["aldehyde"],"limitation":"Ketones are not oxidised, which is how the two are told apart."},
   {"id":"r_ziegler","name":"Ziegler–Natta catalyst","formula":"TiCl3 / Al(C2H5)3","equationSpecies":null,"role":"catalyst","description":"A titanium and aluminium catalyst that joins alkene molecules into long chains.","targets":["alkene"]},
-  {"id":"r_water_workup","name":"Water, added afterwards","formula":"H2O","equationSpecies":"H2O","role":"reagent","description":"Added once the first stage is over, to turn a sodium acetylide back into the alkyne."}
+  {"id":"r_water_workup","name":"Water, added afterwards","formula":"H2O","equationSpecies":"H2O","role":"reagent","description":"Added once the first stage is over, to turn a sodium acetylide back into the alkyne."},
+  {"id":"r_pcc","name":"PCC (pyridinium chlorochromate)","formula":"C5H5NHCrO3Cl","equationSpecies":"[O]","role":"oxidant","description":"A mild oxidant used without water: it stops a primary alcohol at the aldehyde.","targets":["alcohol"]},
+  {"id":"r_cro3","name":"Chromium(VI) oxide, anhydrous (CrO3)","formula":"CrO3","equationSpecies":"[O]","role":"oxidant","description":"Used without water, it oxidises primary alcohols to aldehydes and secondary alcohols to ketones.","targets":["alcohol"]},
+  {"id":"r_kmno4","name":"Acidified potassium permanganate","formula":"KMnO4 / H+","equationSpecies":"[O]","role":"oxidant","description":"A strong oxidant that takes primary alcohols and aldehydes to carboxylic acids."},
+  {"id":"r_peroxide","name":"Peroxide initiator","formula":"R-O-O-R","equationSpecies":null,"role":"catalyst","description":"Breaks into radicals that start alkene molecules joining into a chain.","targets":["alkene"]}
 ]

@@ -9,8 +9,8 @@ import { colors } from "./theme";
 
 type Point = [number, number];
 
-const ATOM_COLOR: Record<AtomEl, string> = { C: colors.text, H: colors.muted, O: colors.red, N: colors.blue, Br: colors.orange, Mg: colors.green, CH: colors.text, Me: colors.text, Et: colors.text, SO3H: colors.amber, FeBr3: colors.violet };
-const RADIUS: Record<AtomEl, number> = { C: 12, H: 9, O: 12, N: 12, Br: 15, Mg: 15, CH: 13, Me: 16, Et: 27, SO3H: 21, FeBr3: 24 };
+const ATOM_COLOR: Record<AtomEl, string> = { C: colors.text, H: colors.muted, O: colors.red, N: colors.blue, Br: colors.orange, Cl: colors.green, Mg: colors.green, CH: colors.text, Me: colors.text, Et: colors.text, SO3H: colors.amber, FeBr3: colors.violet };
+const RADIUS: Record<AtomEl, number> = { C: 12, H: 9, O: 12, N: 12, Br: 15, Cl: 15, Mg: 15, CH: 13, Me: 16, Et: 27, SO3H: 21, FeBr3: 24 };
 const TEXT: Partial<Record<AtomEl, string>> = { Me: "CH₃", Et: "CH₃CH₂", SO3H: "SO₃H", FeBr3: "FeBr₃" };
 const DURATION = 900;
 

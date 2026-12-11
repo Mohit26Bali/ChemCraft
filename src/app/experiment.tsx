@@ -6,7 +6,7 @@ import { Alert, Pressable, Text, View, type ScrollViewInstance } from "react-nat
 import type { ConditionGroup, Observation } from "../data/types";
 import { db } from "../engine/db";
 import { engine, GROUP_LABELS, resolveRoute, type Failure } from "../engine/engine";
-import { checklist, goalLabel, rowForFailure, type BenchRow, type Lookup } from "../game/bench";
+import { closestChecklist, goalLabel, rowForFailure, type BenchRow, type Lookup } from "../game/bench";
 import { setLastResult } from "../game/session";
 import { inventory, missionAvailable } from "../game/state";
 import { actions, getState, useGame } from "../game/store";
@@ -117,7 +117,7 @@ export default function Experiment() {
   const [unlocked, setUnlocked] = useState(false);
   const checklistOn = g.difficulty === "beginner" || (g.difficulty === "intermediate" && unlocked);
   const goal = checklistOn ? (guide.find((r) => r.id === goalId) ?? (guide.length === 1 ? guide[0] : undefined)) : undefined;
-  const items = goal ? checklist(goal, substrate, { reagents, conditions: conditionIds }, lookup) : [];
+  const items = goal ? closestChecklist(goal, substrate, { reagents, conditions: conditionIds }, lookup) : [];
   const nextItem = items.find((i) => !i.done);
   const failedRow = failure ? rowForFailure(failure.kind) : null;
   const mark = (row: BenchRow) => (failedRow === row ? colors.red : nextItem?.row === row ? colors.amber : undefined);
