@@ -48,7 +48,7 @@ Progress is saved on the device (AsyncStorage). Settings has a reset button with
 
 **Modes**: Free Lab, Synthesis Challenge (missions with multiple valid pathways), Reaction Rush (60 s, no repeats until the whole deck has been seen), Chemistry Atlas (search by name, formula, functional group, reaction type).
 
-**Mechanisms**: the result screen steps through curly-arrow mechanisms for bromine and hydrogen bromide adding to ethene, and for substitution and elimination of bromoethane. A test checks that the arrows of each step produce the next one.
+**Mechanisms**: the result screen steps through curly-arrow mechanisms for 18 reactions (addition, substitution, elimination, radical, aromatic, carbonyl, ester and Grignard chemistry). A test checks that the arrows of each step produce the next one. LiAlH4 reduction and hydrogen peroxide decomposition are left out because a simple drawing would be misleading.
 
 **Difficulty** (changeable any time, progress is kept):
 - Beginner: guided lab cards, free hints, fundamentals.
