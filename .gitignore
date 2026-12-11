@@ -39,3 +39,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# textbooks kept locally for reference; not ours to publish
+Books/
