@@ -11,8 +11,8 @@ const errorsOf = (raw: RawDatabase) => buildDatabase(raw).issues.filter((i) => i
 test("shipped database has no validation errors and all reactions are playable", () => {
   assert.deepEqual(db.issues.filter((i) => i.level === "error"), []);
   assert.equal(db.playable.length, db.raw.reactions.length);
-  assert.ok(db.playable.length >= 30 && db.playable.length <= 50);
-  assert.ok(db.compounds.size >= 25 && db.compounds.size <= 50);
+  assert.ok(db.playable.length >= 30 && db.playable.length <= 80);
+  assert.ok(db.compounds.size >= 25 && db.compounds.size <= 80);
   assert.ok(db.missions.length >= 12);
 });
 
@@ -32,7 +32,7 @@ test("all three difficulty levels have meaningful content", () => {
 });
 
 test("every organic compound has a structure that matches its formula", () => {
-  for (const c of db.raw.compounds.filter((x) => x.category === "organic")) {
+  for (const c of db.raw.compounds.filter((x) => x.category === "organic" && !x.polymer)) {
     const s = STRUCTURES[c.id];
     assert.ok(s, `${c.id} has no structure`);
     assert.ok(sameCounts(structureFormula(s), formulaCounts(c.formula)), c.id);

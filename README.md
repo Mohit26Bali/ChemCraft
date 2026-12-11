@@ -50,6 +50,8 @@ Progress is saved on the device (AsyncStorage). Settings has a reset button with
 
 **Mechanisms**: the result screen steps through curly-arrow mechanisms for 18 reactions (addition, substitution, elimination, radical, aromatic, carbonyl, ester and Grignard chemistry). A test checks that the arrows of each step produce the next one. LiAlH4 reduction and hydrogen peroxide decomposition are left out because a simple drawing would be misleading.
 
+**Checklist**: pick what you want to do with a compound, then tick off what it needs, with a "why?" for each line and "Fill it in for me". Free for beginners, 5 credits at intermediate, not offered at advanced.
+
 **Difficulty** (changeable any time, progress is kept):
 - Beginner: guided lab cards, free hints, fundamentals.
 - Intermediate: you choose reagents and conditions; oxidation states shown; controlled vs. full oxidation depends on conditions.
@@ -57,7 +59,7 @@ Progress is saved on the device (AsyncStorage). Settings has a reset button with
 
 **Screens (16)**: splash, menu, difficulty, lab, reaction network, atlas, missions, compound picker, experiment, result, compound detail (structure viewer with functional-group highlight), mission detail, Reaction Rush, progress, settings. Bottom nav: Lab / Reactions / Atlas / Missions.
 
-**Reaction families (42 verified reactions, 47 compounds, 17 reagents, 17 missions)**
+**Reaction families (49 verified reactions, 59 compounds, 19 reagents, 17 missions)**
 - Hydrocarbons: combustion (methane, ethane, ethene), radical bromination of ethane, addition to ethene (Br2, HBr, H2, H2O), alkyne hydrogenation (Lindlar and Ni catalysts), Markovnikov hydration of propene
 - Alcohols: ethanol combustion, dehydration to ethene, oxidation to ethanal or ethanoic acid (conditions decide), oxidation of propan-2-ol to propanone
 - Carbonyl compounds and acids: NaBH4 reduction of ethanal and propanone, LiAlH4 reduction of ethanoic acid, esterification and ester hydrolysis
@@ -94,7 +96,7 @@ Mission 12, "From Ethene to Ethanoic Acid", works as the spec example: ethene â†
 - **Package versions were pinned offline** from Expo's bundled version list because Expo's servers were unreachable. `npx expo install --check` on your machine is a good first step.
 - **No Rhea or KEGG integration** (listed as optional/future).
 - **No condition-optimisation mechanic.** Advanced mechanics implemented: limiting reagent/yield, mechanism identification, competing-pathway notes, strict condition selection. "Yield" is a typical textbook value per reaction, not a simulation.
-- Scale is a little above the spec's "approximate" targets (46 compounds, 42 reactions) but is still a small, teaching-sized database, not a research tool. Several real-world subtleties (e.g. mixtures of products in radical halogenation) are noted in text rather than simulated.
+- Scale is a little above the spec's "approximate" targets (46 compounds, 49 reactions) but is still a small, teaching-sized database, not a research tool. Several real-world subtleties (e.g. mixtures of products in radical halogenation) are noted in text rather than simulated.
 - Structure diagrams exist for organic compounds and small inorganics; compounds without a drawing show their formula instead of an invented picture.
 - No sound effects. No accessibility audit beyond labels and 48 px touch targets.
 - Missions unlock families in a fixed order; there is no save-slot or cloud sync.

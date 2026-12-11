@@ -92,7 +92,7 @@ export default function CompoundDetail() {
 
       <GlassCard>
         <Row k="Molecular formula" v={prettyFormula(c.formula)} />
-        <Row k="Molar mass" v={mass} />
+        <Row k="Molar mass" v={c.polymer ? "Depends on chain length" : mass} />
         <Row k="Category" v={c.category} />
         <Row k="Functional groups" v={c.functionalGroups.join(", ") || "none"} />
         {c.smiles ? <Row k="SMILES" v={c.smiles} /> : null}

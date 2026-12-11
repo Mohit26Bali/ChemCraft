@@ -1,5 +1,5 @@
 // Pure helpers for the experiment screen: which row of the setup caused a
-// failure, and what a first-time player should do next.
+// failure, and the checklist for a reaction the player is aiming at.
 
 import type { Reaction } from "../data/types";
 import type { FailureKind } from "../engine/engine";
@@ -18,44 +18,60 @@ export function rowForFailure(kind: FailureKind): BenchRow | null {
   }
 }
 
-export type CoachStep = { row: BenchRow | "run"; text: string };
+export type Lookup = {
+  name(id: string): string;
+  /** one sentence about a reagent or condition */
+  description(id: string): string | undefined;
+};
 
-/**
- * The next thing to do to run `reaction` from `substrate`. With no reaction
- * to follow, the player is told to pick a different starting compound.
- */
-export function coachStep(
-  reaction: Reaction | undefined,
-  substrate: string,
-  chosen: { reagents: string[]; conditions: string[] },
-  nameOf: (id: string) => string,
-): CoachStep {
-  if (!reaction) return { row: "start", text: `${nameOf(substrate)} has nothing to react with here. Change the starting compound.` };
-
-  const need = [...reaction.reactants.filter((x) => x !== substrate), ...reaction.reagents];
-  const extra = chosen.reagents.find((x) => !need.includes(x));
-  if (extra) return { row: "reagents", text: `Take out ${nameOf(extra)}: tap Add, then tap it again.` };
-  const missing = need.filter((x) => !chosen.reagents.includes(x));
-  if (missing.length) return { row: "reagents", text: `Tap Add and choose ${missing.map(nameOf).join(" and ")}.` };
-
-  const missingCondition = reaction.conditions.filter((c) => c !== "cond_rt" && !chosen.conditions.includes(c));
-  if (missingCondition.length) return { row: "conditions", text: `Tap Conditions and choose "${missingCondition.map(nameOf).join('" and "')}".` };
-  const extraCondition = chosen.conditions.find((c) => c !== "cond_rt" && !reaction.conditions.includes(c));
-  if (extraCondition) return { row: "conditions", text: `Take out "${nameOf(extraCondition)}": tap Conditions, then tap it again.` };
-
-  return { row: "run", text: "Your setup is ready. Tap Run reaction." };
+export function goalLabel(r: Reaction, substrate: string, lookup: Lookup): string {
+  // two reactions may share a product, so say what is added as well
+  const added = [...r.reactants.filter((x) => x !== substrate), ...r.reagents];
+  if (r.conditions.includes("cond_ignite")) {
+    if (r.reactionType === "decomposition") return "Break it down with heat";
+    // starting from oxygen, name the fuel
+    return substrate === "c_o2" ? `Burn ${lookup.name(added[0])} in it` : "Burn it";
+  }
+  const product = r.products.find((p) => p !== "c_h2o") ?? r.products[0];
+  return added.length ? `Make ${lookup.name(product)} using ${lookup.name(added[0])}` : `Make ${lookup.name(product)}`;
 }
 
-/**
- * Of the reactions open to the player, the one closest to what is already
- * chosen, so the guide never argues against a different valid choice.
- */
-export function closestReaction(reactions: Reaction[], substrate: string, chosen: { reagents: string[]; conditions: string[] }): Reaction | undefined {
-  const distance = (r: Reaction) => {
-    const need = [...r.reactants.filter((x) => x !== substrate), ...r.reagents];
-    const extra = chosen.reagents.filter((x) => !need.includes(x)).length;
-    const matched = chosen.reagents.length - extra + chosen.conditions.filter((c) => r.conditions.includes(c)).length;
-    return extra * 100 - matched;
-  };
-  return [...reactions].sort((a, b) => distance(a) - distance(b))[0];
+export type CheckItem = {
+  id: string;
+  row: "reagents" | "conditions";
+  label: string;
+  done: boolean;
+  why: string;
+};
+
+/** Everything `reaction` needs from `substrate`, ticked against what is chosen. */
+export function checklist(reaction: Reaction, substrate: string, chosen: { reagents: string[]; conditions: string[] }, lookup: Lookup): CheckItem[] {
+  const need = [...reaction.reactants.filter((x) => x !== substrate), ...reaction.reagents];
+  const items: CheckItem[] = need.map((id) => ({
+    id,
+    row: "reagents",
+    label: `Add ${lookup.name(id)}`,
+    done: chosen.reagents.includes(id),
+    why: reaction.reactants.includes(id)
+      ? "It is a reactant: its atoms end up in what you make."
+      : (lookup.description(id) ?? "The reaction needs it to take place."),
+  }));
+  // room temperature needs no choosing
+  const conditions = reaction.conditions.filter((c) => c !== "cond_rt");
+  for (const id of conditions) {
+    items.push({
+      id,
+      row: "conditions",
+      label: lookup.name(id),
+      done: chosen.conditions.includes(id),
+      why: reaction.conditionNotes?.[id] ?? lookup.description(id) ?? "This reaction needs it.",
+    });
+  }
+  for (const id of chosen.reagents) {
+    if (!need.includes(id)) items.push({ id, row: "reagents", label: `Take out ${lookup.name(id)}`, done: false, why: "It plays no part here and could cause a different reaction." });
+  }
+  for (const id of chosen.conditions) {
+    if (id !== "cond_rt" && !conditions.includes(id)) items.push({ id, row: "conditions", label: `Remove "${lookup.name(id)}"`, done: false, why: "It could change what is formed." });
+  }
+  return items;
 }

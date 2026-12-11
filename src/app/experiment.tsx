@@ -6,12 +6,12 @@ import { Alert, Pressable, Text, View, type ScrollViewInstance } from "react-nat
 import type { ConditionGroup, Observation } from "../data/types";
 import { db } from "../engine/db";
 import { engine, GROUP_LABELS, resolveRoute, type Failure } from "../engine/engine";
-import { closestReaction, coachStep, rowForFailure, type BenchRow } from "../game/bench";
-import { REACTION_TYPE_LABELS } from "../game/challenges";
+import { checklist, goalLabel, rowForFailure, type BenchRow, type Lookup } from "../game/bench";
 import { setLastResult } from "../game/session";
 import { inventory, missionAvailable } from "../game/state";
 import { actions, getState, useGame } from "../game/store";
 import { Body, Button, Chip, GlassCard, Muted, Screen } from "../ui/components";
+import { Checklist, GoalList } from "../ui/Checklist";
 import { Formula } from "../ui/CompoundVisual";
 import { haptic } from "../ui/haptics";
 import { ReactionAnimation, type Phase } from "../ui/ReactionAnimation";
@@ -22,6 +22,8 @@ const GROUPS: ConditionGroup[] = ["setup", "energy", "medium", "ratio"];
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const chipRow = { flexDirection: "row", flexWrap: "wrap", gap: 8 } as const;
 const groupTitle = { color: colors.muted, fontWeight: "700", fontSize: 13 } as const;
+const lookup: Lookup = { name: engine.nameOf, description: (id) => db.reagents.get(id)?.description ?? db.conditions.get(id)?.description };
+const CHECKLIST_COST = 5;
 
 function SetupRow({ label, value, empty, mark, onPress, children }: { label: string; value: string; empty?: boolean; mark?: string; onPress: () => void; children?: React.ReactNode }) {
   return (
@@ -72,6 +74,7 @@ export default function Experiment() {
   useEffect(() => {
     if (!params.run) return;
     if (params.substrate && available.has(params.substrate)) setSubstrate(params.substrate);
+    setGoalId(null);
     setReagents([]);
     setConds({});
     setFailure(null);
@@ -98,6 +101,7 @@ export default function Experiment() {
   };
   const pickSubstrate = (id: string) => {
     setSubstrate(id);
+    setGoalId(null);
     setReagents((r) => r.filter((x) => x !== id));
     changed();
     setSheet(null);
@@ -108,12 +112,35 @@ export default function Experiment() {
     changed();
   };
 
-  // first-time walkthrough: beginners, until their first successful reaction
-  const coaching = g.difficulty === "beginner" && g.stats.successes === 0 && !mission;
-  const followable = closestReaction(guide.filter((r) => r.reactants.every((x) => available.has(x))), substrate, { reagents, conditions: conditionIds });
-  const coach = coaching ? coachStep(followable, substrate, { reagents, conditions: conditionIds }, engine.nameOf) : null;
+  // beginners get the checklist free; intermediates pay to open it; advanced have none
+  const [goalId, setGoalId] = useState<string | null>(null);
+  const [unlocked, setUnlocked] = useState(false);
+  const checklistOn = g.difficulty === "beginner" || (g.difficulty === "intermediate" && unlocked);
+  const goal = checklistOn ? (guide.find((r) => r.id === goalId) ?? (guide.length === 1 ? guide[0] : undefined)) : undefined;
+  const items = goal ? checklist(goal, substrate, { reagents, conditions: conditionIds }, lookup) : [];
+  const nextItem = items.find((i) => !i.done);
   const failedRow = failure ? rowForFailure(failure.kind) : null;
-  const mark = (row: BenchRow) => (failedRow === row ? colors.red : coach?.row === row ? colors.amber : undefined);
+  const mark = (row: BenchRow) => (failedRow === row ? colors.red : nextItem?.row === row ? colors.amber : undefined);
+
+  const fill = () => {
+    if (!goal || busy) return;
+    setReagents([...goal.reactants.filter((id) => id !== substrate && available.has(id)), ...goal.reagents]);
+    const next: Partial<Record<ConditionGroup, string>> = {};
+    for (const id of goal.conditions) {
+      const group = db.conditions.get(id)?.group;
+      if (group && id !== "cond_rt") next[group] = id;
+    }
+    setConds(next);
+    changed();
+  };
+
+  const unlock = () => {
+    if (!actions.spend(CHECKLIST_COST)) {
+      Alert.alert("Not enough credits", `A checklist costs ${CHECKLIST_COST} credits.`);
+      return;
+    }
+    setUnlocked(true);
+  };
 
   const run = async () => {
     if (busy) return;
@@ -168,13 +195,6 @@ export default function Experiment() {
       scrollRef={scroll}
       footer={<Button label={busy ? "Reacting…" : "Run reaction"} icon="flask" disabled={busy} onPress={run} />}
     >
-      {coach ? (
-        <GlassCard accent={colors.amber}>
-          <Text style={{ color: colors.amber, fontWeight: "800", fontSize: 12, letterSpacing: 1 }}>YOUR FIRST REACTION</Text>
-          <Body>{coach.text}</Body>
-        </GlassCard>
-      ) : null}
-
       <GlassCard accent={colors.cyan}>
         <View style={{ gap: 8 }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
@@ -193,7 +213,7 @@ export default function Experiment() {
         </View>
       </GlassCard>
 
-      {failure ? (
+      {failure && !goal ? (
         <GlassCard accent={colors.red}>
           <Text style={{ color: colors.red, fontSize: 16, fontWeight: "800" }}>{failure.title}</Text>
           <Body>{failure.message}</Body>
@@ -212,30 +232,25 @@ export default function Experiment() {
             )
           ) : null}
         </GlassCard>
-      ) : (
+      ) : failure || (goal && phase === "idle") ? null : (
         <ReactionAnimation phase={phase} height={120} look={phase === "idle" ? undefined : look} />
       )}
 
-      {g.difficulty !== "advanced" && !coach ? (
-        <GlassCard accent={colors.amber}>
-          <Text style={{ color: colors.amber, fontWeight: "800", fontSize: 12, letterSpacing: 1 }}>{g.difficulty === "beginner" ? "GUIDED LAB" : "LAB NOTEBOOK"}</Text>
-          {guide.length === 0 ? (
-            <Muted>{sub.name} has no reactions of its own at your level.</Muted>
-          ) : (
-            <>
-              <Muted>{sub.name} can do this:</Muted>
-              {guide.map((r) => {
-                const needs = [...r.reactants.filter((x) => x !== substrate), ...r.reagents].map(engine.nameOf);
-                return (
-                  <Body key={r.id} style={{ fontSize: 14 }}>
-                    • {REACTION_TYPE_LABELS[r.reactionType]}
-                    {g.difficulty === "beginner" && needs.length ? `: add ${needs.join(" + ")}` : ""}
-                  </Body>
-                );
-              })}
-            </>
-          )}
-        </GlassCard>
+      {goal ? (
+        <Checklist
+          key={goal.id}
+          title={goalLabel(goal, substrate, lookup)}
+          items={items}
+          problem={failure?.message}
+          onFill={fill}
+          onChangeGoal={guide.length > 1 ? () => { setGoalId(null); changed(); } : undefined}
+        />
+      ) : checklistOn && guide.length > 1 ? (
+        <GoalList compound={sub.name} goals={guide.map((r) => ({ id: r.id, label: goalLabel(r, substrate, lookup) }))} onPick={(id) => { setGoalId(id); changed(); }} />
+      ) : g.difficulty === "intermediate" && guide.length > 0 && !unlocked ? (
+        <Button label={`Stuck? Show a checklist (${CHECKLIST_COST} credits)`} kind="secondary" icon="list-outline" onPress={unlock} />
+      ) : g.difficulty !== "advanced" && guide.length === 0 ? (
+        <Muted>{sub.name} has no reactions of its own at your level. Change the starting compound.</Muted>
       ) : null}
 
       <Sheet visible={sheet === "start"} title="Start with" rule="Pick one compound." onClose={() => setSheet(null)}>

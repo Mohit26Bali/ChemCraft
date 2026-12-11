@@ -30,6 +30,8 @@ export const ATOMIC_WEIGHTS: Record<string, number> = {
   Cu: 63.546,
   Zn: 65.38,
   Br: 79.904,
+  I: 126.904,
+  Pb: 207.2,
   Ag: 107.868,
   Ba: 137.327,
 };

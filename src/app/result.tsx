@@ -210,7 +210,7 @@ export default function Result() {
 
       {reaction.balancedEquation ? (
         <GlassCard>
-          <Equation equation={reaction.stateEquation ?? reaction.balancedEquation} label="Balanced equation" />
+          {reaction.displayEquation ? <Body style={{ fontWeight: "700" }}>{reaction.displayEquation}</Body> : <Equation equation={reaction.stateEquation ?? reaction.balancedEquation} label="Balanced equation" />}
           <Muted style={{ fontSize: 12 }}>(s) solid · (l) liquid · (g) gas · (aq) in water · (alc) in ethanol · (ether) in ether</Muted>
           {reaction.netIonicEquation ? <Equation equation={reaction.netIonicEquation} label="Net ionic equation" size={14} color={colors.cyan} /> : null}
         </GlassCard>
@@ -257,7 +257,7 @@ export default function Result() {
 
       <SectionTitle>Lab challenges</SectionTitle>
       <Quiz q={classifyQuestion(reaction)} solvedKey={`${reaction.id}:classify`} kind="classify" reactionId={reaction.id} onReward={addBonus} title="Classify" />
-      <BalanceCard reaction={reaction} onReward={addBonus} />
+      {reaction.displayEquation ? null : <BalanceCard reaction={reaction} onReward={addBonus} />}
       {redoxQ ? <Quiz q={redoxQ} solvedKey={`${reaction.id}:redox`} kind="redox" reactionId={reaction.id} onReward={addBonus} title="Redox" /> : null}
       {mechQ ? <Quiz q={mechQ} solvedKey={`${reaction.id}:mechanism`} kind="mechanism" reactionId={reaction.id} onReward={addBonus} title="Mechanism" /> : null}
       {yieldQ ? (

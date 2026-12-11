@@ -2112,5 +2112,376 @@
         "gas"
       ]
     }
+  },
+  {
+    "reagents": [],
+    "id": "rx_caco3_hcl",
+    "reactants": [
+      "c_caco3",
+      "c_hcl"
+    ],
+    "products": [
+      "c_cacl2",
+      "c_h2o",
+      "c_co2"
+    ],
+    "conditions": [
+      "cond_aq"
+    ],
+    "reactionType": "neutralisation",
+    "subtype": "Acid and carbonate",
+    "difficulty": "beginner",
+    "tags": [
+      "inorganic",
+      "neutralisation",
+      "gas"
+    ],
+    "balancedEquation": "CaCO3 + 2HCl -> CaCl2 + H2O + CO2",
+    "stateEquation": "CaCO3(s) + 2HCl(aq) -> CaCl2(aq) + H2O(l) + CO2(g)",
+    "netIonicEquation": "CaCO3 + 2H^+ -> Ca^2+ + H2O + CO2",
+    "explanation": "An acid reacts with a carbonate to give a salt, water and carbon dioxide. The fizzing is the carbon dioxide escaping.",
+    "observation": {
+      "text": "Brisk fizzing, and the white solid gradually dissolves.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas",
+        "solid"
+      ],
+      "solid": "#F1F5F9"
+    },
+    "hints": {
+      "wrongCondition": "The acid is used as a solution in water."
+    },
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-043",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "reagents": [],
+    "id": "rx_mg_hcl",
+    "reactants": [
+      "c_mg",
+      "c_hcl"
+    ],
+    "products": [
+      "c_mgcl2",
+      "c_h2"
+    ],
+    "conditions": [
+      "cond_aq"
+    ],
+    "reactionType": "displacement",
+    "subtype": "Metal and acid",
+    "difficulty": "beginner",
+    "tags": [
+      "inorganic",
+      "redox",
+      "gas"
+    ],
+    "balancedEquation": "Mg + 2HCl -> MgCl2 + H2",
+    "stateEquation": "Mg(s) + 2HCl(aq) -> MgCl2(aq) + H2(g)",
+    "netIonicEquation": "Mg + 2H^+ -> Mg^2+ + H2",
+    "oxidationStates": [
+      {
+        "species": "Mg",
+        "element": "Mg",
+        "before": 0,
+        "after": 2
+      },
+      {
+        "species": "HCl",
+        "element": "H",
+        "before": 1,
+        "after": 0
+      }
+    ],
+    "explanation": "Magnesium is well above hydrogen in the reactivity series, so it displaces hydrogen from the acid quickly. Magnesium is oxidised and hydrogen ions are reduced.",
+    "observation": {
+      "text": "Rapid fizzing as hydrogen forms. The magnesium disappears and the tube gets warm.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas"
+      ]
+    },
+    "hints": {
+      "wrongCondition": "Use dilute acid: a solution in water."
+    },
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-044",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "reagents": [],
+    "id": "rx_cl2_kbr",
+    "reactants": [
+      "c_cl2",
+      "c_kbr"
+    ],
+    "products": [
+      "c_kcl"
+    ],
+    "byproducts": [
+      "Br2"
+    ],
+    "conditions": [
+      "cond_aq"
+    ],
+    "reactionType": "displacement",
+    "subtype": "Halogen displacement",
+    "difficulty": "beginner",
+    "tags": [
+      "inorganic",
+      "redox",
+      "halogen"
+    ],
+    "balancedEquation": "Cl2 + 2KBr -> 2KCl + Br2",
+    "stateEquation": "Cl2(g) + 2KBr(aq) -> 2KCl(aq) + Br2(aq)",
+    "netIonicEquation": "Cl2 + 2Br^- -> 2Cl^- + Br2",
+    "oxidationStates": [
+      {
+        "species": "Cl2",
+        "element": "Cl",
+        "before": 0,
+        "after": -1
+      },
+      {
+        "species": "KBr",
+        "element": "Br",
+        "before": -1,
+        "after": 0
+      }
+    ],
+    "explanation": "Chlorine is more reactive than bromine, so it takes electrons from bromide ions and displaces bromine.",
+    "observation": {
+      "text": "The colourless solution turns orange as bromine forms. Chlorine is toxic, so this is done in a fume cupboard.",
+      "from": "#8FB8DE",
+      "to": "#F59E0B",
+      "effects": [
+        "gas"
+      ]
+    },
+    "hints": {
+      "wrongCondition": "Potassium bromide is used dissolved in water."
+    },
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-045",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "reagents": [],
+    "id": "rx_pbno3_ki",
+    "reactants": [
+      "c_pbno3",
+      "c_ki"
+    ],
+    "products": [
+      "c_pbi2",
+      "c_kno3"
+    ],
+    "conditions": [
+      "cond_aq"
+    ],
+    "reactionType": "precipitation",
+    "difficulty": "beginner",
+    "tags": [
+      "inorganic",
+      "precipitation"
+    ],
+    "balancedEquation": "Pb(NO3)2 + 2KI -> PbI2 + 2KNO3",
+    "stateEquation": "Pb(NO3)2(aq) + 2KI(aq) -> PbI2(s) + 2KNO3(aq)",
+    "netIonicEquation": "Pb^2+ + 2I^- -> PbI2",
+    "explanation": "Lead ions and iodide ions combine to form insoluble lead(II) iodide. Potassium and nitrate ions stay in solution.",
+    "observation": {
+      "text": "A bright yellow precipitate appears at once. Lead compounds are toxic.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "solid"
+      ],
+      "solid": "#FACC15"
+    },
+    "hints": {
+      "wrongCondition": "Both salts must be dissolved in water so their ions can meet."
+    },
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-046",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "reagents": [],
+    "id": "rx_co2_limewater",
+    "reactants": [
+      "c_co2",
+      "c_caoh2"
+    ],
+    "products": [
+      "c_caco3",
+      "c_h2o"
+    ],
+    "conditions": [
+      "cond_aq"
+    ],
+    "reactionType": "precipitation",
+    "subtype": "Test for carbon dioxide",
+    "difficulty": "beginner",
+    "tags": [
+      "inorganic",
+      "precipitation",
+      "test"
+    ],
+    "balancedEquation": "CO2 + Ca(OH)2 -> CaCO3 + H2O",
+    "stateEquation": "CO2(g) + Ca(OH)2(aq) -> CaCO3(s) + H2O(l)",
+    "explanation": "Carbon dioxide reacts with calcium hydroxide solution to form insoluble calcium carbonate, which makes the liquid cloudy. This is the standard test for carbon dioxide.",
+    "competing": [
+      "If carbon dioxide keeps bubbling through, the cloudiness clears again as soluble calcium hydrogencarbonate forms."
+    ],
+    "observation": {
+      "text": "The clear limewater turns milky.",
+      "from": "#8FB8DE",
+      "to": "#D1D5DB",
+      "effects": [
+        "gas",
+        "solid"
+      ],
+      "solid": "#F8FAFC"
+    },
+    "hints": {
+      "wrongCondition": "Limewater is a solution in water."
+    },
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-047",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "reagents": [
+      "r_tollens"
+    ],
+    "id": "rx_ethanal_tollens",
+    "reactants": [
+      "c_ethanal"
+    ],
+    "products": [
+      "c_ag"
+    ],
+    "byproducts": [
+      "CH3COONH4",
+      "NH3",
+      "H2O"
+    ],
+    "conditions": [
+      "cond_warm50"
+    ],
+    "reactionType": "oxidation",
+    "subtype": "Silver mirror test",
+    "difficulty": "intermediate",
+    "tags": [
+      "carbonyl",
+      "oxidation",
+      "redox",
+      "test"
+    ],
+    "balancedEquation": "CH3CHO + 2[Ag(NH3)2]OH -> CH3COONH4 + 2Ag + 3NH3 + H2O",
+    "stateEquation": "CH3CHO(l) + 2[Ag(NH3)2]OH(aq) -> CH3COONH4(aq) + 2Ag(s) + 3NH3(aq) + H2O(l)",
+    "oxidationStates": [
+      {
+        "species": "CH3CHO",
+        "element": "C",
+        "before": 1,
+        "after": 3
+      },
+      {
+        "species": "[Ag(NH3)2]OH",
+        "element": "Ag",
+        "before": 1,
+        "after": 0
+      }
+    ],
+    "explanation": "The aldehyde is oxidised to ethanoate and the silver(I) ions are reduced to silver metal, which coats the glass. A ketone gives no mirror, so the test tells the two apart.",
+    "conditionNotes": {
+      "cond_warm50": "Gentle warming in a water bath. A flame is never used with this reagent."
+    },
+    "observation": {
+      "text": "A shiny silver mirror forms on the inside of the glass.",
+      "from": "#8FB8DE",
+      "to": "#6B7280",
+      "effects": [
+        "mirror"
+      ]
+    },
+    "hints": {
+      "wrongCondition": "Warm gently in a water bath."
+    },
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-048",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "reagents": [
+      "r_ziegler"
+    ],
+    "id": "rx_ethene_polymer",
+    "reactants": [
+      "c_ethene"
+    ],
+    "products": [
+      "c_polyethene"
+    ],
+    "conditions": [
+      "cond_warm50"
+    ],
+    "reactionType": "addition",
+    "subtype": "Addition polymerisation",
+    "difficulty": "intermediate",
+    "tags": [
+      "hydrocarbons",
+      "addition",
+      "polymer"
+    ],
+    "balancedEquation": "CH2=CH2 -> CH2CH2",
+    "stateEquation": "CH2=CH2(g) -> CH2CH2(s)",
+    "displayEquation": "n CH₂=CH₂(g) → –(CH₂CH₂)ₙ–(s)",
+    "explanation": "Thousands of ethene molecules add to one another: each double bond opens and links to the next, giving one very long chain. Nothing else is formed.",
+    "conditionNotes": {
+      "cond_warm50": "With this catalyst, gentle warmth and low pressure are enough to make high-density poly(ethene)."
+    },
+    "observation": {
+      "text": "A white solid forms as the gas is used up.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "solid"
+      ],
+      "solid": "#F8FAFC",
+      "vessel": "gas"
+    },
+    "hints": {
+      "missingReagent": "Ethene molecules do not join by themselves under these conditions: a catalyst is needed."
+    },
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-049",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
   }
 ]

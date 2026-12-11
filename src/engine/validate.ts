@@ -86,7 +86,7 @@ export function validateDatabase(raw: RawDatabase): ValidationIssue[] {
         err(c.id, `Structure invalid: ${(e as Error).message}`);
       }
     } else if (c.category === "organic") {
-      warn(c.id, "Organic compound has no structure drawing");
+      if (!c.polymer) warn(c.id, "Organic compound has no structure drawing");
     }
   }
 

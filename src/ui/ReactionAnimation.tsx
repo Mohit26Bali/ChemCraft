@@ -2,7 +2,7 @@
 // change, gas bubbles, a solid settling out or a flame. A failed setup only
 // shakes, because nothing happens in the beaker.
 import React, { useEffect, useRef } from "react";
-import { Animated, Easing, View } from "react-native";
+import { Animated, Easing, Platform, View } from "react-native";
 import type { Observation } from "../data/types";
 import { colors } from "./theme";
 
@@ -11,6 +11,8 @@ export type Phase = "idle" | "running" | "success" | "fail";
 const BUBBLES = [0.18, 0.34, 0.5, 0.66, 0.8];
 const GRAINS = [0.2, 0.3, 0.4, 0.48, 0.56, 0.64, 0.74];
 const IDLE = "#1E4E78";
+// in a browser there is no native driver, and asking for one stops loops after one pass
+const NATIVE = Platform.OS !== "web";
 const CLEAR_GAS = "#8FB8DE";
 
 export function ReactionAnimation({ phase, height = 150, look }: { phase: Phase; height?: number; look?: Observation }) {
@@ -26,13 +28,13 @@ export function ReactionAnimation({ phase, height = 150, look }: { phase: Phase;
   useEffect(() => {
     const loops = bubble.map((v, i) => {
       v.setValue(0);
-      return Animated.loop(Animated.timing(v, { toValue: 1, duration: 900 + i * 170, delay: i * 120, easing: Easing.out(Easing.quad), useNativeDriver: true }));
+      return Animated.loop(Animated.timing(v, { toValue: 1, duration: 900 + i * 170, delay: i * 120, easing: Easing.out(Easing.quad), useNativeDriver: NATIVE }));
     });
     loops.push(
       Animated.loop(
         Animated.sequence([
-          Animated.timing(flicker, { toValue: 1, duration: 180, useNativeDriver: true }),
-          Animated.timing(flicker, { toValue: 0, duration: 240, useNativeDriver: true }),
+          Animated.timing(flicker, { toValue: 1, duration: 180, useNativeDriver: NATIVE }),
+          Animated.timing(flicker, { toValue: 0, duration: 240, useNativeDriver: NATIVE }),
         ]),
       ),
     );
@@ -66,7 +68,7 @@ export function ReactionAnimation({ phase, height = 150, look }: { phase: Phase;
           ) : null}
         </View>
       ) : null}
-      <View style={{ width: w, height, borderWidth: 3, borderColor: colors.muted, borderTopWidth: 0, borderBottomLeftRadius: w * 0.35, borderBottomRightRadius: w * 0.35, overflow: "hidden", justifyContent: "flex-end" }}>
+      <View style={{ width: w, height, borderWidth: has("mirror") ? 9 : 3, borderColor: has("mirror") ? "#E5E7EB" : colors.muted, borderTopWidth: 0, borderBottomLeftRadius: w * 0.35, borderBottomRightRadius: w * 0.35, overflow: "hidden", justifyContent: "flex-end" }}>
         <Animated.View style={{ height: gas ? height : surface, backgroundColor: liquid, opacity: gas ? (look!.from === look!.to && look!.from === CLEAR_GAS ? 0.08 : 0.4) : 0.85 }} />
         {has("gas")
           ? BUBBLES.map((x, i) => (

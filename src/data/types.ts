@@ -30,6 +30,7 @@ export type Compound = {
   family: Family;
   stock?: boolean; // always available in the stockroom (starting materials / common reagents)
   pubchemName?: string; // query string for the optional PubChem enrichment
+  polymer?: boolean; // formula is one repeat unit
   ions?: string; // for ionic compounds, e.g. "Na+ + Cl-"
   note?: string;
 };
@@ -70,7 +71,7 @@ export type Observation = {
   /** liquid colour before and after */
   from: string;
   to: string;
-  effects: ("flame" | "gas" | "solid")[];
+  effects: ("flame" | "gas" | "solid" | "mirror")[];
   flame?: string;
   solid?: string;
   /** no liquid in the vessel: the reaction involves only gases or dry solids */
@@ -100,6 +101,8 @@ export type Reaction = {
   /** balancedEquation with state symbols, e.g. "Zn(s) + 2HCl(aq) -> ..." */
   stateEquation?: string;
   observation?: Observation;
+  /** shown instead of the equation for polymers, which need an "n" */
+  displayEquation?: string;
 
   explanation: string;
 

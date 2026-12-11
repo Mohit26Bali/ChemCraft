@@ -368,7 +368,21 @@ export function createEngine(database: Database = defaultDb) {
     const stock = opts.stock ?? new Set(database.raw.compounds.filter((c) => c.stock).map((c) => c.id));
     const results: string[][] = [];
     const seen = new Set<string>();
-    const usable = playable.filter((r) => DIFFICULTY_RANK[r.difficulty] <= DIFFICULTY_RANK[maxDiff]);
+    // only reactions that can feed the target, working backwards from it; without
+    // this the search runs out of budget as the database grows
+    const wanted = new Set([target]);
+    const relevant = new Set<Reaction>();
+    let grew = true;
+    while (grew) {
+      grew = false;
+      for (const r of playable) {
+        if (relevant.has(r) || DIFFICULTY_RANK[r.difficulty] > DIFFICULTY_RANK[maxDiff] || !r.products.some((p) => wanted.has(p))) continue;
+        relevant.add(r);
+        grew = true;
+        for (const x of r.reactants) if (!stock.has(x)) wanted.add(x);
+      }
+    }
+    const usable = playable.filter((r) => relevant.has(r));
 
     // A route is minimal when every step feeds a later step or the target.
     const isMinimal = (steps: string[]): boolean => {

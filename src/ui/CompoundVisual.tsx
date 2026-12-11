@@ -25,6 +25,13 @@ export function CompoundVisual({
   dim?: boolean;
 }) {
   const s = STRUCTURES[compound.id];
+  if (compound.polymer) {
+    return (
+      <View style={{ width, height, alignItems: "center", justifyContent: "center" }}>
+        <Text style={{ color: dim ? colors.faint : colors.cyan, fontFamily: mono, fontSize: Math.min(26, width / 9), fontWeight: "800" }}>–(CH₂CH₂)ₙ–</Text>
+      </View>
+    );
+  }
   if (s) return <StructureView structure={s} width={width} height={height} highlight={highlight} dim={dim} />;
   return (
     <View style={{ width, height, alignItems: "center", justifyContent: "center", gap: 6 }}>

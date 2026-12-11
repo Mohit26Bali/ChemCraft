@@ -82,7 +82,7 @@ export default function Reactions() {
                         <Badge label={REACTION_TYPE_LABELS[r.reactionType]} color={familyColor[family]} />
                         <Badge label={r.difficulty} color={colors.muted} />
                       </View>
-                      {r.balancedEquation ? <Equation equation={r.balancedEquation} size={15} /> : null}
+                      {r.displayEquation ? <Body>{r.displayEquation}</Body> : r.balancedEquation ? <Equation equation={r.balancedEquation} size={15} /> : null}
                       <Muted style={{ marginTop: 4 }}>{r.explanation}</Muted>
                     </>
                   ) : (
