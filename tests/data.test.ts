@@ -11,8 +11,8 @@ const errorsOf = (raw: RawDatabase) => buildDatabase(raw).issues.filter((i) => i
 test("shipped database has no validation errors and all reactions are playable", () => {
   assert.deepEqual(db.issues.filter((i) => i.level === "error"), []);
   assert.equal(db.playable.length, db.raw.reactions.length);
-  assert.ok(db.playable.length >= 30 && db.playable.length <= 80);
-  assert.ok(db.compounds.size >= 25 && db.compounds.size <= 80);
+  assert.ok(db.playable.length >= 30 && db.playable.length <= 150);
+  assert.ok(db.compounds.size >= 25 && db.compounds.size <= 150);
   assert.ok(db.missions.length >= 12);
 });
 

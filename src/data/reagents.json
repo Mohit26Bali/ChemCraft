@@ -22,5 +22,18 @@
   {"id":"r_pcc","name":"PCC (pyridinium chlorochromate)","formula":"C5H5NHCrO3Cl","equationSpecies":"[O]","role":"oxidant","description":"A mild oxidant used without water: it stops a primary alcohol at the aldehyde.","targets":["alcohol"]},
   {"id":"r_cro3","name":"Chromium(VI) oxide, anhydrous (CrO3)","formula":"CrO3","equationSpecies":"[O]","role":"oxidant","description":"Used without water, it oxidises primary alcohols to aldehydes and secondary alcohols to ketones.","targets":["alcohol"]},
   {"id":"r_kmno4","name":"Acidified potassium permanganate","formula":"KMnO4 / H+","equationSpecies":"[O]","role":"oxidant","description":"A strong oxidant that takes primary alcohols and aldehydes to carboxylic acids."},
-  {"id":"r_peroxide","name":"Peroxide initiator","formula":"R-O-O-R","equationSpecies":null,"role":"catalyst","description":"Breaks into radicals that start alkene molecules joining into a chain.","targets":["alkene"]}
+  {"id":"r_peroxide","name":"Peroxide initiator","formula":"R-O-O-R","equationSpecies":null,"role":"catalyst","description":"Breaks into radicals that start alkene molecules joining into a chain.","targets":["alkene"]},
+  {"id":"r_ozone","name":"Ozone (O3)","formula":"O3","equationSpecies":"O3","role":"oxidant","description":"Adds across a C=C double bond to give an ozonide.","targets":["alkene"]},
+  {"id":"r_zn_water","name":"Zinc dust and water","formula":"Zn / H2O","equationSpecies":"Zn","role":"reductant","description":"Breaks an ozonide into aldehydes or ketones without oxidising them further."},
+  {"id":"r_alcl3","name":"Anhydrous aluminium chloride (AlCl3)","formula":"AlCl3","equationSpecies":null,"role":"catalyst","description":"A Lewis acid that creates an electrophile for benzene."},
+  {"id":"r_hgso4","name":"Mercury(II) sulfate in dilute sulfuric acid","formula":"HgSO4 / H2SO4","equationSpecies":null,"role":"catalyst","description":"Lets water add to a triple bond.","targets":["alkyne"]},
+  {"id":"r_lucas","name":"Zinc chloride (Lucas reagent, with HCl)","formula":"ZnCl2","equationSpecies":null,"role":"catalyst","description":"Helps an alcohol's OH group leave; tertiary alcohols react at once.","targets":["alcohol"]},
+  {"id":"r_naoh_then_acid","name":"Sodium hydroxide, then acid","formula":"NaOH / H+","equationSpecies":null,"role":"reagent","description":"Makes the more reactive phenoxide ion, then frees the product with acid.","targets":["phenol"]},
+  {"id":"r_aq_naoh","name":"Aqueous sodium hydroxide, then acid","formula":"NaOH(aq) / H+","equationSpecies":"NaOH","role":"reagent","description":"Used with chloroform on phenol; acid frees the product at the end.","targets":["phenol"]},
+  {"id":"r_dil_naoh","name":"Dilute sodium hydroxide","formula":"NaOH (dilute)","equationSpecies":null,"role":"catalyst","description":"A mild base that lets aldehydes with an alpha-hydrogen join together.","targets":["aldehyde","ketone"]},
+  {"id":"r_i2","name":"Iodine","formula":"I2","equationSpecies":"I2","role":"reagent","description":"With alkali it detects a methyl ketone."},
+  {"id":"r_fehling","name":"Fehling's solution","formula":"Cu(II) tartrate / NaOH","equationSpecies":"Cu(OH)2","role":"oxidant","description":"A blue copper(II) solution that aldehydes reduce to red copper(I) oxide.","targets":["aldehyde"]},
+  {"id":"r_znhg","name":"Zinc amalgam and concentrated HCl","formula":"Zn-Hg / HCl","equationSpecies":"[H]","role":"reductant","description":"Reduces a C=O group to CH2.","targets":["aldehyde","ketone"]},
+  {"id":"r_hydrazine","name":"Hydrazine, then KOH in ethylene glycol","formula":"NH2NH2 / KOH","equationSpecies":"NH2NH2","role":"reductant","description":"Reduces a C=O group to CH2 under strongly basic conditions.","targets":["aldehyde","ketone"]},
+  {"id":"r_cu2cl2","name":"Copper(I) chloride in HCl","formula":"Cu2Cl2 / HCl","equationSpecies":null,"role":"catalyst","description":"Replaces a diazonium group with chlorine.","targets":["diazonium"]}
 ]

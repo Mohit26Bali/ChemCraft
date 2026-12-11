@@ -61,6 +61,13 @@ export default function Settings() {
         <Muted>All reactions are hand-curated and checked for atom and charge balance. Nothing is fetched at play time. Optional PubChem lookups only add compound properties.</Muted>
       </GlassCard>
 
+      {__DEV__ ? (
+        <>
+          <SectionTitle>Testing (development only)</SectionTitle>
+          <Button label="Unlock every compound" kind="secondary" icon="key-outline" onPress={() => { actions.unlockAll(db.raw.compounds.filter((c) => !c.stock).map((c) => c.id)); Alert.alert("Unlocked", "Every compound is now in your inventory."); }} />
+        </>
+      ) : null}
+
       <SectionTitle>Danger zone</SectionTitle>
       <Button label="Reset all progress" kind="danger" icon="trash-outline" onPress={confirmReset} />
     </Screen>

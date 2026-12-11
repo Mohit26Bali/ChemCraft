@@ -9,6 +9,10 @@ const ELEMENT_COLOR: Record<string, string> = {
   Br: "#FB923C",
   Cl: "#4ADE80",
   Mg: "#C4B5FD",
+  F: "#4ADE80",
+  I: "#A78BFA",
+  Na: "#A78BFA",
+  K: "#A78BFA",
   H: "#E8F1FF",
   C: "#E8F1FF",
 };
@@ -43,7 +47,10 @@ export function StructureView({
   const pad = Math.min(26, Math.min(width, height) * 0.14);
   const spanX = Math.max(maxX - minX, 0.001);
   const spanY = Math.max(maxY - minY, 0.001);
-  const scale = Math.min((width - 2 * pad) / spanX, (height - 2 * pad) / spanY, maxBond);
+  // leave room for half of the longest end label, so "CH₃" is not cut off
+  const longest = Math.max(0, ...atoms.map((a) => (a.label ?? (a.el === "C" ? "" : a.el)).length));
+  const padX = Math.max(pad, longest * 5 + 4);
+  const scale = Math.min((width - 2 * padX) / spanX, (height - 2 * pad) / spanY, maxBond);
   const fs = Math.max(8, Math.min(16, scale * 0.4));
   const ox = (width - spanX * scale) / 2;
   const oy = (height - spanY * scale) / 2;

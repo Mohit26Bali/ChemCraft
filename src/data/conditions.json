@@ -19,5 +19,8 @@
 
   {"id":"cond_excess_reagent","name":"Excess reagent","group":"ratio","description":"Use more of the added reagent than the starting compound."},
   {"id":"cond_excess_substrate","name":"Excess starting compound","group":"ratio","description":"Use more of the starting compound than the added reagent."},
-  {"id":"cond_very_high_pressure","name":"Very high pressure (1000–2000 atm)","group":"energy","description":"Far above ordinary industrial pressure."}
+  {"id":"cond_very_high_pressure","name":"Very high pressure (1000–2000 atm)","group":"energy","description":"Far above ordinary industrial pressure."},
+  {"id":"cond_warm60","name":"Warm to about 60 °C","group":"setup","description":"Warming in a water bath."},
+  {"id":"cond_ice","name":"Ice cold (0–5 °C)","group":"setup","description":"Kept in ice so an unstable product does not break down."},
+  {"id":"cond_dry_acetone","name":"Dry acetone","group":"medium","description":"Propanone with no water in it, used as the solvent."}
 ]

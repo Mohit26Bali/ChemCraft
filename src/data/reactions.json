@@ -2819,5 +2819,867 @@
         }
       }
     ]
+  },
+  {
+    "id": "rx_ozonolysis",
+    "reactants": [
+      "c_ethene"
+    ],
+    "products": [
+      "c_methanal"
+    ],
+    "reagents": [
+      "r_ozone",
+      "r_zn_water"
+    ],
+    "conditions": [],
+    "reactionType": "oxidation",
+    "subtype": "Ozonolysis",
+    "difficulty": "intermediate",
+    "tags": [
+      "oxidation"
+    ],
+    "byproducts": [
+      "ZnO"
+    ],
+    "substrates": [
+      "c_ethene"
+    ],
+    "balancedEquation": "CH2=CH2 + O3 + Zn -> 2HCHO + ZnO",
+    "stateEquation": "CH2=CH2(g) + O3(g) + Zn(s) -> 2HCHO(g) + ZnO(s)",
+    "explanation": "Ozone adds across the double bond to give an ozonide, which zinc and water split into two carbonyl compounds. It shows where the double bond was.",
+    "observation": {
+      "text": "Little to see: the gases are colourless. The zinc is used up.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": []
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-051",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_friedel_crafts",
+    "reactants": [
+      "c_benzene",
+      "c_chloromethane"
+    ],
+    "products": [
+      "c_toluene"
+    ],
+    "reagents": [
+      "r_alcl3"
+    ],
+    "conditions": [],
+    "reactionType": "substitution",
+    "subtype": "Friedel-Crafts alkylation",
+    "difficulty": "intermediate",
+    "tags": [
+      "substitution"
+    ],
+    "byproducts": [
+      "HCl"
+    ],
+    "substrates": [
+      "c_benzene"
+    ],
+    "balancedEquation": "C6H6 + CH3Cl -> C6H5CH3 + HCl",
+    "stateEquation": "C6H6(l) + CH3Cl(g) -> C6H5CH3(l) + HCl(g)",
+    "explanation": "Aluminium chloride pulls chloride from chloromethane, and the electrophile this makes replaces a hydrogen on the benzene ring.",
+    "observation": {
+      "text": "Steamy fumes of hydrogen chloride are given off.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas"
+      ]
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-052",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_ethyne_hydration",
+    "reactants": [
+      "c_ethyne",
+      "c_h2o"
+    ],
+    "products": [
+      "c_ethanal"
+    ],
+    "reagents": [
+      "r_hgso4"
+    ],
+    "conditions": [
+      "cond_warm60"
+    ],
+    "reactionType": "addition",
+    "subtype": "Hydration of an alkyne",
+    "difficulty": "intermediate",
+    "tags": [
+      "addition"
+    ],
+    "substrates": [
+      "c_ethyne"
+    ],
+    "balancedEquation": "CH≡CH + H2O -> CH3CHO",
+    "stateEquation": "CH≡CH(g) + H2O(l) -> CH3CHO(g)",
+    "explanation": "Water adds to the triple bond to give an unstable enol, which rearranges to ethanal.",
+    "observation": {
+      "text": "The gas is absorbed and a sharp-smelling vapour forms.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": []
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-053",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_wurtz",
+    "reactants": [
+      "c_bromoethane",
+      "c_sodium"
+    ],
+    "products": [
+      "c_butane"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_dry_ether"
+    ],
+    "reactionType": "substitution",
+    "subtype": "Wurtz reaction",
+    "difficulty": "intermediate",
+    "tags": [
+      "substitution"
+    ],
+    "byproducts": [
+      "NaBr"
+    ],
+    "substrates": [
+      "c_bromoethane"
+    ],
+    "balancedEquation": "2CH3CH2Br + 2Na -> CH3CH2CH2CH3 + 2NaBr",
+    "stateEquation": "2CH3CH2Br(l) + 2Na(s) -> CH3CH2CH2CH3(g) + 2NaBr(s)",
+    "explanation": "Sodium joins two ethyl groups from two molecules of bromoethane, doubling the length of the carbon chain.",
+    "observation": {
+      "text": "The sodium is used up, white sodium bromide appears and butane bubbles off.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas",
+        "solid"
+      ],
+      "solid": "#F1F5F9"
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-054",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_finkelstein",
+    "reactants": [
+      "c_bromoethane",
+      "c_nai"
+    ],
+    "products": [
+      "c_iodoethane"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_dry_acetone"
+    ],
+    "reactionType": "substitution",
+    "subtype": "Finkelstein reaction",
+    "difficulty": "intermediate",
+    "tags": [
+      "substitution"
+    ],
+    "byproducts": [
+      "NaBr"
+    ],
+    "substrates": [
+      "c_bromoethane"
+    ],
+    "balancedEquation": "CH3CH2Br + NaI -> CH3CH2I + NaBr",
+    "stateEquation": "CH3CH2Br(l) + NaI(s) -> CH3CH2I(l) + NaBr(s)",
+    "explanation": "Iodide replaces bromide. Sodium bromide is insoluble in dry acetone, so it drops out and pulls the reaction forward.",
+    "observation": {
+      "text": "A white precipitate of sodium bromide appears.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "solid"
+      ],
+      "solid": "#F1F5F9"
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-055",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_swarts",
+    "reactants": [
+      "c_bromoethane",
+      "c_agf"
+    ],
+    "products": [
+      "c_fluoroethane"
+    ],
+    "reagents": [],
+    "conditions": [],
+    "reactionType": "substitution",
+    "subtype": "Swarts reaction",
+    "difficulty": "intermediate",
+    "tags": [
+      "substitution"
+    ],
+    "byproducts": [
+      "AgBr"
+    ],
+    "substrates": [
+      "c_bromoethane"
+    ],
+    "balancedEquation": "CH3CH2Br + AgF -> CH3CH2F + AgBr",
+    "stateEquation": "CH3CH2Br(l) + AgF(s) -> CH3CH2F(g) + AgBr(s)",
+    "explanation": "A metal fluoride exchanges its fluorine for the bromine. This is how alkyl fluorides are made.",
+    "observation": {
+      "text": "Pale yellow silver bromide forms and a gas is given off.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas",
+        "solid"
+      ],
+      "solid": "#FEF3C7"
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-056",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_williamson",
+    "reactants": [
+      "c_bromoethane",
+      "c_sodium_ethoxide"
+    ],
+    "products": [
+      "c_ethoxyethane"
+    ],
+    "reagents": [],
+    "conditions": [],
+    "reactionType": "substitution",
+    "subtype": "Williamson synthesis",
+    "difficulty": "intermediate",
+    "tags": [
+      "substitution"
+    ],
+    "byproducts": [
+      "NaBr"
+    ],
+    "substrates": [
+      "c_bromoethane"
+    ],
+    "balancedEquation": "CH3CH2Br + CH3CH2ONa -> CH3CH2OCH2CH3 + NaBr",
+    "stateEquation": "CH3CH2Br(l) + CH3CH2ONa(alc) -> CH3CH2OCH2CH3(l) + NaBr(s)",
+    "explanation": "The ethoxide ion attacks the carbon carrying bromine (SN2) and pushes bromide out, giving an ether.",
+    "observation": {
+      "text": "White sodium bromide settles out.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "solid"
+      ],
+      "solid": "#F1F5F9"
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-057",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_lucas",
+    "reactants": [
+      "c_tert_butanol",
+      "c_hcl"
+    ],
+    "products": [
+      "c_tert_butyl_chloride"
+    ],
+    "reagents": [
+      "r_lucas"
+    ],
+    "conditions": [],
+    "reactionType": "substitution",
+    "subtype": "Lucas test",
+    "difficulty": "intermediate",
+    "tags": [
+      "substitution"
+    ],
+    "byproducts": [
+      "H2O"
+    ],
+    "substrates": [
+      "c_tert_butanol"
+    ],
+    "balancedEquation": "(CH3)3COH + HCl -> (CH3)3CCl + H2O",
+    "stateEquation": "(CH3)3COH(l) + HCl(aq) -> (CH3)3CCl(l) + H2O(l)",
+    "explanation": "A tertiary alcohol forms a stable carbocation, so it turns into an insoluble chloride at once. Secondary alcohols take a few minutes and primary alcohols do not react at room temperature.",
+    "observation": {
+      "text": "The clear mixture turns cloudy immediately.",
+      "from": "#8FB8DE",
+      "to": "#D1D5DB",
+      "effects": []
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-058",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_kolbe",
+    "reactants": [
+      "c_phenol",
+      "c_co2"
+    ],
+    "products": [
+      "c_salicylic_acid"
+    ],
+    "reagents": [
+      "r_naoh_then_acid"
+    ],
+    "conditions": [],
+    "reactionType": "substitution",
+    "subtype": "Kolbe's reaction",
+    "difficulty": "advanced",
+    "tags": [
+      "substitution"
+    ],
+    "substrates": [
+      "c_phenol"
+    ],
+    "balancedEquation": "C6H5OH + CO2 -> C6H4(OH)COOH",
+    "stateEquation": "C6H5OH(s) + CO2(g) -> C6H4(OH)COOH(s)",
+    "explanation": "Sodium hydroxide turns phenol into the phenoxide ion, which is reactive enough to attack carbon dioxide at the position next to the oxygen. Acid then gives salicylic acid.",
+    "observation": {
+      "text": "A white solid forms when the mixture is acidified.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "solid"
+      ],
+      "solid": "#F1F5F9"
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-059",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_reimer_tiemann",
+    "reactants": [
+      "c_phenol",
+      "c_chloroform"
+    ],
+    "products": [
+      "c_salicylaldehyde"
+    ],
+    "reagents": [
+      "r_aq_naoh"
+    ],
+    "conditions": [],
+    "reactionType": "substitution",
+    "subtype": "Reimer-Tiemann reaction",
+    "difficulty": "advanced",
+    "tags": [
+      "substitution"
+    ],
+    "byproducts": [
+      "NaCl",
+      "H2O"
+    ],
+    "substrates": [
+      "c_phenol"
+    ],
+    "balancedEquation": "C6H5OH + CHCl3 + 3NaOH -> C6H4(OH)CHO + 3NaCl + 2H2O",
+    "stateEquation": "C6H5OH(s) + CHCl3(l) + 3NaOH(aq) -> C6H4(OH)CHO(l) + 3NaCl(aq) + 2H2O(l)",
+    "explanation": "Chloroform and alkali put a CHO group on the ring next to the OH group. Acid at the end frees salicylaldehyde.",
+    "observation": {
+      "text": "The mixture warms and turns yellow.",
+      "from": "#8FB8DE",
+      "to": "#FDE047",
+      "effects": []
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-060",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_aldol",
+    "reactants": [
+      "c_ethanal"
+    ],
+    "products": [
+      "c_aldol"
+    ],
+    "reagents": [
+      "r_dil_naoh"
+    ],
+    "conditions": [],
+    "reactionType": "addition",
+    "subtype": "Aldol reaction",
+    "difficulty": "advanced",
+    "tags": [
+      "addition"
+    ],
+    "balancedEquation": "2CH3CHO -> CH3CH(OH)CH2CHO",
+    "stateEquation": "2CH3CHO(l) -> CH3CH(OH)CH2CHO(aq)",
+    "explanation": "A base removes an alpha-hydrogen from one ethanal molecule, and the ion formed attacks the carbonyl carbon of another, making an aldol.",
+    "observation": {
+      "text": "The sharp smell of ethanal fades and the liquid becomes thicker.",
+      "from": "#8FB8DE",
+      "to": "#FDE68A",
+      "effects": []
+    },
+    "acceptedAlternatives": [
+      {
+        "reagents": [
+          "c_naoh"
+        ],
+        "conditions": [],
+        "products": [
+          "c_aldol"
+        ],
+        "sameMechanism": true
+      }
+    ],
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-061",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_aldol_condensation",
+    "reactants": [
+      "c_ethanal"
+    ],
+    "products": [
+      "c_butenal",
+      "c_h2o"
+    ],
+    "reagents": [
+      "r_dil_naoh"
+    ],
+    "conditions": [
+      "cond_reflux"
+    ],
+    "reactionType": "condensation",
+    "subtype": "Aldol condensation",
+    "difficulty": "advanced",
+    "tags": [
+      "condensation"
+    ],
+    "balancedEquation": "2CH3CHO -> CH3CH=CHCHO + H2O",
+    "stateEquation": "2CH3CHO(l) -> CH3CH=CHCHO(l) + H2O(l)",
+    "explanation": "On heating, the aldol loses water to give but-2-enal. This is the aldol condensation.",
+    "observation": {
+      "text": "A yellow oily liquid forms.",
+      "from": "#8FB8DE",
+      "to": "#FACC15",
+      "effects": []
+    },
+    "acceptedAlternatives": [
+      {
+        "reagents": [
+          "c_naoh"
+        ],
+        "conditions": [
+          "cond_reflux"
+        ],
+        "products": [
+          "c_butenal",
+          "c_h2o"
+        ]
+      }
+    ],
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-070",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_cannizzaro",
+    "reactants": [
+      "c_methanal",
+      "c_koh"
+    ],
+    "products": [
+      "c_methanol",
+      "c_potassium_formate"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_reflux"
+    ],
+    "reactionType": "redox",
+    "subtype": "Cannizzaro reaction",
+    "difficulty": "advanced",
+    "tags": [
+      "redox"
+    ],
+    "substrates": [
+      "c_methanal"
+    ],
+    "balancedEquation": "2HCHO + KOH -> CH3OH + HCOOK",
+    "stateEquation": "2HCHO(aq) + KOH(aq) -> CH3OH(aq) + HCOOK(aq)",
+    "explanation": "Methanal has no alpha-hydrogen. With concentrated alkali, one molecule is reduced to methanol while another is oxidised to the methanoate salt.",
+    "observation": {
+      "text": "No visible change: both products stay dissolved.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": []
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-062",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_fehling",
+    "reactants": [
+      "c_ethanal",
+      "c_naoh"
+    ],
+    "products": [
+      "c_cu2o"
+    ],
+    "reagents": [
+      "r_fehling"
+    ],
+    "conditions": [
+      "cond_warm60"
+    ],
+    "reactionType": "oxidation",
+    "subtype": "Fehling's test",
+    "difficulty": "intermediate",
+    "tags": [
+      "oxidation"
+    ],
+    "byproducts": [
+      "CH3COONa",
+      "H2O"
+    ],
+    "substrates": [
+      "c_ethanal"
+    ],
+    "balancedEquation": "CH3CHO + 2Cu(OH)2 + NaOH -> CH3COONa + Cu2O + 3H2O",
+    "stateEquation": "CH3CHO(l) + 2Cu(OH)2(aq) + NaOH(aq) -> CH3COONa(aq) + Cu2O(s) + 3H2O(l)",
+    "netIonicEquation": "CH3CHO + 2Cu^2+ + 5OH^- -> CH3COO^- + Cu2O + 3H2O",
+    "explanation": "The aldehyde reduces blue copper(II) to red-brown copper(I) oxide and is itself oxidised to ethanoate. Aromatic aldehydes and ketones do not give this test.",
+    "observation": {
+      "text": "The blue solution fades and a red-brown precipitate forms.",
+      "from": "#2563EB",
+      "to": "#93C5FD",
+      "effects": [
+        "solid"
+      ],
+      "solid": "#B91C1C"
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-063",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_iodoform",
+    "reactants": [
+      "c_propanone",
+      "c_naoh"
+    ],
+    "products": [
+      "c_iodoform"
+    ],
+    "reagents": [
+      "r_i2"
+    ],
+    "conditions": [
+      "cond_warm60"
+    ],
+    "reactionType": "substitution",
+    "subtype": "Iodoform test",
+    "difficulty": "intermediate",
+    "tags": [
+      "substitution"
+    ],
+    "byproducts": [
+      "CH3COONa",
+      "NaI",
+      "H2O"
+    ],
+    "substrates": [
+      "c_propanone"
+    ],
+    "balancedEquation": "CH3COCH3 + 3I2 + 4NaOH -> CHI3 + CH3COONa + 3NaI + 3H2O",
+    "stateEquation": "CH3COCH3(l) + 3I2(s) + 4NaOH(aq) -> CHI3(s) + CH3COONa(aq) + 3NaI(aq) + 3H2O(l)",
+    "explanation": "A methyl ketone is turned into iodoform and the salt of an acid with one carbon fewer. Ethanol and other CH3CH(OH) compounds also give it.",
+    "observation": {
+      "text": "The brown iodine colour fades and a pale yellow precipitate with an antiseptic smell forms.",
+      "from": "#B45309",
+      "to": "#8FB8DE",
+      "effects": [
+        "solid"
+      ],
+      "solid": "#FDE047"
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-064",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_clemmensen",
+    "reactants": [
+      "c_propanone"
+    ],
+    "products": [
+      "c_propane"
+    ],
+    "reagents": [
+      "r_znhg"
+    ],
+    "conditions": [],
+    "reactionType": "reduction",
+    "subtype": "Clemmensen reduction",
+    "difficulty": "intermediate",
+    "tags": [
+      "reduction"
+    ],
+    "byproducts": [
+      "H2O"
+    ],
+    "balancedEquation": "CH3COCH3 + 4[H] -> CH3CH2CH3 + H2O",
+    "stateEquation": "CH3COCH3(l) + 4[H] -> CH3CH2CH3(g) + H2O(l)",
+    "explanation": "Zinc amalgam in concentrated hydrochloric acid reduces the C=O group all the way to CH2.",
+    "observation": {
+      "text": "Fizzing around the zinc.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas"
+      ]
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-065",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_wolff_kishner",
+    "reactants": [
+      "c_propanone"
+    ],
+    "products": [
+      "c_propane"
+    ],
+    "reagents": [
+      "r_hydrazine"
+    ],
+    "conditions": [
+      "cond_reflux"
+    ],
+    "reactionType": "reduction",
+    "subtype": "Wolff-Kishner reduction",
+    "difficulty": "intermediate",
+    "tags": [
+      "reduction"
+    ],
+    "byproducts": [
+      "N2",
+      "H2O"
+    ],
+    "balancedEquation": "CH3COCH3 + NH2NH2 -> CH3CH2CH3 + N2 + H2O",
+    "stateEquation": "CH3COCH3(l) + NH2NH2(l) -> CH3CH2CH3(g) + N2(g) + H2O(l)",
+    "explanation": "Hydrazine forms a hydrazone, which strong base breaks down on heating: nitrogen escapes and the C=O group has become CH2.",
+    "observation": {
+      "text": "Nitrogen and propane bubble off.",
+      "from": "#8FB8DE",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas"
+      ]
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-066",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_hoffmann",
+    "reactants": [
+      "c_ethanamide",
+      "c_naoh"
+    ],
+    "products": [
+      "c_methylamine"
+    ],
+    "reagents": [
+      "r_br2"
+    ],
+    "conditions": [],
+    "reactionType": "substitution",
+    "subtype": "Hoffmann bromamide degradation",
+    "difficulty": "advanced",
+    "tags": [
+      "substitution"
+    ],
+    "byproducts": [
+      "Na2CO3",
+      "NaBr",
+      "H2O"
+    ],
+    "substrates": [
+      "c_ethanamide"
+    ],
+    "balancedEquation": "CH3CONH2 + Br2 + 4NaOH -> CH3NH2 + Na2CO3 + 2NaBr + 2H2O",
+    "stateEquation": "CH3CONH2(s) + Br2(l) + 4NaOH(aq) -> CH3NH2(g) + Na2CO3(aq) + 2NaBr(aq) + 2H2O(l)",
+    "explanation": "Bromine and alkali remove the C=O carbon as carbonate. The amine formed has one carbon fewer than the amide.",
+    "observation": {
+      "text": "The brown bromine colour fades and a gas with a fishy smell is given off.",
+      "from": "#B45309",
+      "to": "#8FB8DE",
+      "effects": [
+        "gas"
+      ]
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-067",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_diazotisation",
+    "reactants": [
+      "c_phenylamine",
+      "c_nano2",
+      "c_hcl"
+    ],
+    "products": [
+      "c_diazonium"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_ice"
+    ],
+    "reactionType": "substitution",
+    "subtype": "Diazotisation",
+    "difficulty": "advanced",
+    "tags": [
+      "substitution"
+    ],
+    "byproducts": [
+      "NaCl",
+      "H2O"
+    ],
+    "substrates": [
+      "c_phenylamine"
+    ],
+    "balancedEquation": "C6H5NH2 + NaNO2 + 2HCl -> C6H5N2Cl + NaCl + 2H2O",
+    "stateEquation": "C6H5NH2(l) + NaNO2(aq) + 2HCl(aq) -> C6H5N2Cl(aq) + NaCl(aq) + 2H2O(l)",
+    "explanation": "Nitrous acid, made from sodium nitrite and hydrochloric acid, turns the amine into a diazonium salt. Above about 5 °C the salt breaks down.",
+    "observation": {
+      "text": "The oily amine disappears into a clear, cold solution.",
+      "from": "#FDE68A",
+      "to": "#8FB8DE",
+      "effects": []
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-068",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
+  },
+  {
+    "id": "rx_sandmeyer",
+    "reactants": [
+      "c_diazonium"
+    ],
+    "products": [
+      "c_chlorobenzene"
+    ],
+    "reagents": [
+      "r_cu2cl2"
+    ],
+    "conditions": [],
+    "reactionType": "substitution",
+    "subtype": "Sandmeyer reaction",
+    "difficulty": "advanced",
+    "tags": [
+      "substitution"
+    ],
+    "byproducts": [
+      "N2"
+    ],
+    "balancedEquation": "C6H5N2Cl -> C6H5Cl + N2",
+    "stateEquation": "C6H5N2Cl(aq) -> C6H5Cl(l) + N2(g)",
+    "explanation": "Copper(I) chloride replaces the diazonium group with chlorine, and nitrogen escapes.",
+    "observation": {
+      "text": "Nitrogen bubbles off and an oily layer forms.",
+      "from": "#8FB8DE",
+      "to": "#FEF9C3",
+      "effects": [
+        "gas"
+      ]
+    },
+    "source": {
+      "name": "ChemCraft curated - checked against NCERT Class XI/XII",
+      "identifier": "CC-CUR-069",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    }
   }
 ]

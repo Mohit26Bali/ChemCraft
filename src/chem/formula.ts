@@ -18,6 +18,7 @@ export const ATOMIC_WEIGHTS: Record<string, number> = {
   C: 12.011,
   N: 14.007,
   O: 15.999,
+  F: 18.998,
   Na: 22.99,
   Mg: 24.305,
   Al: 26.982,

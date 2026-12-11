@@ -52,7 +52,7 @@ Progress is saved on the device (AsyncStorage). Settings has a reset button with
 
 **Checklist**: pick what you want to do with a compound, then tick off what it needs, with a "why?" for each line and "Fill it in for me". Free for beginners, 5 credits at intermediate, not offered at advanced.
 
-**NCERT**: 42 of the 50 reactions show their Class XI or XII chapter and page (Reprint 2026-27), and the Reactions tab can be filtered by class.
+**NCERT**: 62 of the 70 reactions show their Class XI or XII chapter and page (Reprint 2026-27), and the Reactions tab can be filtered by class.
 
 **Difficulty** (changeable any time, progress is kept):
 - Beginner: guided lab cards, free hints, fundamentals.
@@ -61,7 +61,7 @@ Progress is saved on the device (AsyncStorage). Settings has a reset button with
 
 **Screens (16)**: splash, menu, difficulty, lab, reaction network, atlas, missions, compound picker, experiment, result, compound detail (structure viewer with functional-group highlight), mission detail, Reaction Rush, progress, settings. Bottom nav: Lab / Reactions / Atlas / Missions.
 
-**Reaction families (50 verified reactions, 61 compounds, 24 reagents, 17 missions)**
+**Reaction families (70 verified reactions, 90 compounds, 37 reagents, 17 missions)**
 - Hydrocarbons: combustion (methane, ethane, ethene), radical bromination of ethane, addition to ethene (Br2, HBr, H2, H2O), alkyne hydrogenation (Lindlar and Ni catalysts), Markovnikov hydration of propene
 - Alcohols: ethanol combustion, dehydration to ethene, oxidation to ethanal or ethanoic acid (conditions decide), oxidation of propan-2-ol to propanone
 - Carbonyl compounds and acids: NaBH4 reduction of ethanal and propanone, LiAlH4 reduction of ethanoic acid, esterification and ester hydrolysis

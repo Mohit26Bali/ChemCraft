@@ -107,6 +107,8 @@ export const actions = {
     return res.index;
   },
   refreshMissions: () => set(S.refreshMissions(state)),
+  /** development only: every compound, to test reactions directly */
+  unlockAll: (ids: string[]) => set({ ...state, discoveredCompounds: ids }),
   spend(amount: number): boolean {
     const next = S.spendCredits(state, amount);
     if (!next) return false;
