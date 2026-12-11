@@ -1,11 +1,11 @@
 // Bottom sheet: one list of choices at a time, with the selection rule on top.
 import React from "react";
-import { Modal, Pressable, ScrollView, Text, View } from "react-native";
+import { Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button, Muted } from "./components";
 import { colors, radius, space } from "./theme";
 
-export function Sheet({ visible, title, rule, onClose, children }: { visible: boolean; title: string; rule: string; onClose: () => void; children: React.ReactNode }) {
+export function Sheet({ visible, title, rule, onClose, search, children }: { visible: boolean; title: string; rule: string; onClose: () => void; search?: { value: string; onChange: (v: string) => void }; children: React.ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
@@ -16,7 +16,19 @@ export function Sheet({ visible, title, rule, onClose, children }: { visible: bo
             <Text accessibilityRole="header" style={{ color: colors.text, fontSize: 19, fontWeight: "800" }}>{title}</Text>
             <Muted>{rule}</Muted>
           </View>
-          <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={{ gap: space.md }}>
+          {search ? (
+            <TextInput
+              value={search.value}
+              onChangeText={search.onChange}
+              placeholder="Search by name or formula"
+              placeholderTextColor={colors.faint}
+              autoCorrect={false}
+              autoCapitalize="none"
+              accessibilityLabel={`Search ${title}`}
+              style={{ color: colors.text, fontSize: 15, minHeight: 46, paddingHorizontal: 14, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface }}
+            />
+          ) : null}
+          <ScrollView keyboardShouldPersistTaps="handled" style={{ flexGrow: 0 }} contentContainerStyle={{ gap: space.md }}>
             {children}
           </ScrollView>
           <Button label="Done" onPress={onClose} />

@@ -59,6 +59,12 @@ export default function Experiment() {
   const [hintShown, setHintShown] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sheet, setSheet] = useState<BenchRow | null>(null);
+  const [query, setQuery] = useState("");
+  // each list opens with an empty search
+  useEffect(() => setQuery(""), [sheet]);
+  const matches = (...texts: (string | undefined)[]) => !query.trim() || texts.some((t) => t?.toLowerCase().includes(query.trim().toLowerCase()));
+  const found = list.filter((c) => matches(c.name, c.formula, c.condensed));
+  const foundReagents = db.raw.reagents.filter((r) => matches(r.name, r.formula));
   const scroll = useRef<ScrollViewInstance>(null);
   // leaving the screen cancels a reaction that is still running
   const alive = useRef(true);
@@ -183,8 +189,8 @@ export default function Experiment() {
   };
 
   const startGroups = [
-    { title: "Can react at your level", items: list.filter((c) => canReact(c.id)) },
-    { title: "Nothing recorded to start from", items: list.filter((c) => !canReact(c.id)) },
+    { title: "Can react at your level", items: found.filter((c) => canReact(c.id)) },
+    { title: "Nothing recorded to start from", items: found.filter((c) => !canReact(c.id)) },
   ].filter((x) => x.items.length);
 
   return (
@@ -193,7 +199,7 @@ export default function Experiment() {
       subtitle={mission ? `Mission: ${mission.title}` : "Free Lab"}
       back
       scrollRef={scroll}
-      footer={<Button label={busy ? "Reacting…" : "Run reaction"} icon="flask" disabled={busy} onPress={run} />}
+      footer={<Button label={busy ? "Reacting…" : "Run reaction"} icon="flask" loading={busy} onPress={run} />}
     >
       <GlassCard accent={colors.cyan}>
         <View style={{ gap: 8 }}>
@@ -253,7 +259,8 @@ export default function Experiment() {
         <Muted>{sub.name} has no reactions of its own at your level. Change the starting compound.</Muted>
       ) : null}
 
-      <Sheet visible={sheet === "start"} title="Start with" rule="Pick one compound." onClose={() => setSheet(null)}>
+      <Sheet visible={sheet === "start"} title="Start with" rule="Pick one compound." onClose={() => setSheet(null)} search={{ value: query, onChange: setQuery }}>
+        {startGroups.length === 0 ? <Muted>Nothing matches "{query}".</Muted> : null}
         {startGroups.map((group) => (
           <View key={group.title} style={{ gap: 8 }}>
             <Text style={groupTitle}>{group.title}</Text>
@@ -266,16 +273,27 @@ export default function Experiment() {
         ))}
       </Sheet>
 
-      <Sheet visible={sheet === "reagents"} title="Add" rule="Pick as many as the reaction needs, or none. Tap again to remove." onClose={() => setSheet(null)}>
+      <Sheet visible={sheet === "reagents"} title="Add" rule="Pick as many as the reaction needs, or none. Tap again to remove." onClose={() => setSheet(null)} search={{ value: query, onChange: setQuery }}>
+        {reagents.length ? (
+          <View style={{ gap: 8 }}>
+            <Text style={groupTitle}>Added (tap to remove)</Text>
+            <View style={chipRow}>
+              {reagents.map((id) => (
+                <Chip key={id} label={engine.nameOf(id)} selected onPress={() => toggleReagent(id)} color={colors.green} />
+              ))}
+            </View>
+          </View>
+        ) : null}
+        {found.length + foundReagents.length === 0 ? <Muted>Nothing matches "{query}".</Muted> : null}
         <Text style={groupTitle}>Compounds you have</Text>
         <View style={chipRow}>
-          {list.filter((c) => c.id !== substrate).map((c) => (
+          {found.filter((c) => c.id !== substrate).map((c) => (
             <Chip key={c.id} label={c.name} selected={reagents.includes(c.id)} onPress={() => toggleReagent(c.id)} color={colors.teal} />
           ))}
         </View>
         <Text style={groupTitle}>Reagents and catalysts</Text>
         <View style={chipRow}>
-          {db.raw.reagents.map((r) => (
+          {foundReagents.map((r) => (
             <Chip key={r.id} label={r.name} sub={r.role} selected={reagents.includes(r.id)} onPress={() => toggleReagent(r.id)} color={colors.violet} />
           ))}
         </View>

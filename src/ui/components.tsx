@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import React from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance, type StyleProp, type ViewStyle } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance, type StyleProp, type ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { Difficulty } from "../data/types";
 import { haptic } from "./haptics";
@@ -93,6 +93,7 @@ export function Button({
   disabled,
   style,
   color,
+  loading,
 }: {
   label: string;
   onPress: () => void;
@@ -101,11 +102,13 @@ export function Button({
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
   color?: string;
+  /** shows a spinner and ignores taps */
+  loading?: boolean;
 }) {
   const fg = kind === "primary" ? "#04141C" : kind === "danger" ? colors.red : colors.text;
   const content = (
     <View style={styles.btnInner}>
-      {icon ? <Ionicons name={icon} size={18} color={fg} style={{ marginRight: 8 }} /> : null}
+      {loading ? <ActivityIndicator size="small" color={fg} style={{ marginRight: 8 }} /> : icon ? <Ionicons name={icon} size={18} color={fg} style={{ marginRight: 8 }} /> : null}
       <Text style={[styles.btnText, { color: fg }]}>{label}</Text>
     </View>
   );
@@ -113,13 +116,13 @@ export function Button({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
+      accessibilityState={{ disabled: !!(disabled || loading), busy: !!loading }}
+      disabled={disabled || loading}
       onPress={() => {
         haptic("tap");
         onPress();
       }}
-      style={({ pressed }) => [{ opacity: disabled ? 0.4 : pressed ? 0.85 : 1 }, style]}
+      style={({ pressed }) => [{ opacity: disabled ? 0.4 : pressed ? 0.85 : 1, transform: [{ scale: pressed ? 0.98 : 1 }] }, style]}
     >
       {kind === "primary" ? (
         <LinearGradient colors={[color ?? colors.cyan, colors.teal]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.btn}>

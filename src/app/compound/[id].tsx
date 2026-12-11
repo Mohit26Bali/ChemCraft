@@ -13,6 +13,7 @@ import { useGame } from "../../game/store";
 import { getCached, lookupCompound, type LookupResult, type PubChemData } from "../../services/pubchem";
 import { Badge, Body, Button, Chip, DifficultyBadge, GlassCard, Muted, Screen, SectionTitle } from "../../ui/components";
 import { CompoundVisual, Formula } from "../../ui/CompoundVisual";
+import { SkeletonRows } from "../../ui/Skeleton";
 import { colors, familyColor } from "../../ui/theme";
 
 function Row({ k, v }: { k: string; v: string }) {
@@ -120,7 +121,9 @@ export default function CompoundDetail() {
 
       <SectionTitle>Optional PubChem data</SectionTitle>
       <GlassCard>
-        {pub ? (
+        {loading ? (
+          <SkeletonRows rows={4} />
+        ) : pub ? (
           <>
             <Row k="PubChem formula" v={prettyFormula(pub.formula)} />
             <Row k="Molecular weight" v={`${pub.molecularWeight} g/mol`} />
@@ -132,7 +135,7 @@ export default function CompoundDetail() {
         )}
         {pubMsg ? <Text style={{ color: pubMsg.startsWith("Warning") ? colors.amber : colors.muted, marginTop: 6 }}>{pubMsg}</Text> : null}
         <View style={{ marginTop: 8 }}>
-          <Button label={loading ? "Loading…" : pub ? "Refresh from PubChem" : "Look up on PubChem"} kind="secondary" icon="cloud-download-outline" disabled={loading} onPress={() => fetchPub(!!pub)} />
+          <Button label={loading ? "Loading…" : pub ? "Refresh from PubChem" : pubMsg ? "Try again" : "Look up on PubChem"} kind="secondary" icon="cloud-download-outline" loading={loading} onPress={() => fetchPub(!!pub)} />
         </View>
       </GlassCard>
     </Screen>
