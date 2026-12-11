@@ -1,0 +1,155 @@
+[
+  {
+    "id": "m01_methane", "number": 1, "title": "Burn Methane", "difficulty": "beginner", "family": "hydrocarbons", "kind": "discover",
+    "brief": "Your first assignment: show that methane is a fuel. Burn it and discover what is made.",
+    "startingCompounds": ["c_methane"], "targetCompounds": ["c_co2"],
+    "requiredReactions": ["rx_methane_combustion"],
+    "hints": ["Choose methane as the starting compound, then pick the other compound that must be present for burning.", "Combustion needs oxygen from the stockroom shelf.", "Under 'Temperature / set-up', choose the option that starts a fire."],
+    "reward": {"xp": 40, "credits": 20}, "requires": [], "unlocksFamilies": ["hydrocarbons"],
+    "completion": "Discover the combustion of methane."
+  },
+  {
+    "id": "m02_ethene_ethanol", "number": 2, "title": "Ethene to Ethanol", "difficulty": "beginner", "family": "alcohols", "kind": "pathway",
+    "brief": "Industry makes ethanol from ethene. Reproduce the process in the lab.",
+    "startingCompounds": ["c_ethene"], "targetCompounds": ["c_ethanol"],
+    "referencePaths": [["rx_ethene_hydration"]],
+    "hints": ["Ethene is an alkene: it undergoes addition across its double bond.", "Water is the compound that adds, but an acid catalyst is needed.", "Use phosphoric acid with steam at about 300 °C and high pressure."],
+    "reward": {"xp": 50, "credits": 25}, "requires": ["m01_methane"], "unlocksFamilies": ["alcohols"],
+    "completion": "Produce ethanol starting from ethene."
+  },
+  {
+    "id": "m03_neutralisation", "number": 3, "title": "Acid Meets Base", "difficulty": "beginner", "family": "inorganic", "kind": "discover",
+    "brief": "Neutralise hydrochloric acid with sodium hydroxide and see what is formed.",
+    "startingCompounds": ["c_hcl"], "targetCompounds": ["c_nacl"],
+    "requiredReactions": ["rx_hcl_naoh"],
+    "hints": ["An acid reacts with a base to give a salt and water.", "Sodium hydroxide is on the compound shelf.", "Both must be dissolved in water."],
+    "reward": {"xp": 40, "credits": 20}, "requires": ["m01_methane"], "unlocksFamilies": [],
+    "completion": "Discover the neutralisation of HCl by NaOH."
+  },
+  {
+    "id": "m04_balance_precipitate", "number": 4, "title": "Balance the Precipitate", "difficulty": "beginner", "family": "inorganic", "kind": "balance",
+    "brief": "Barium chloride meets sodium sulfate. Run the reaction, then balance its equation correctly.",
+    "startingCompounds": ["c_bacl2", "c_na2so4"], "targetCompounds": ["c_baso4"],
+    "requiredReactions": ["rx_bacl2_na2so4"],
+    "hints": ["Both salts are dissolved in water.", "After the reaction, use the Balance panel on the result screen.", "Count the chlorine atoms on each side."],
+    "reward": {"xp": 60, "credits": 30}, "requires": ["m03_neutralisation"], "unlocksFamilies": [],
+    "completion": "Discover the reaction AND balance its equation in the Balance panel."
+  },
+  {
+    "id": "m05_redox", "number": 5, "title": "Who Loses Electrons?", "difficulty": "beginner", "family": "inorganic", "kind": "redox",
+    "brief": "Run a simple redox reaction (a metal with an acid, or a metal burning) and identify the oxidation.",
+    "startingCompounds": ["c_zn", "c_mg"], "targetCompounds": [],
+    "requiredReactions": ["rx_zn_hcl", "rx_mg_o2"],
+    "hints": ["Zinc reacts with an acid; magnesium burns in oxygen.", "After the reaction, open the Redox panel on the result screen.", "Oxidation is an increase in oxidation state."],
+    "reward": {"xp": 60, "credits": 30}, "requires": ["m03_neutralisation"], "unlocksFamilies": [],
+    "completion": "Run Zn + HCl or Mg + O₂ and answer the redox question correctly."
+  },
+  {
+    "id": "m06_ethanol_ethene", "number": 6, "title": "Ethanol to Ethene", "difficulty": "intermediate", "family": "hydrocarbons", "kind": "pathway",
+    "brief": "Reverse the hydration: remove water from ethanol to regain the alkene.",
+    "startingCompounds": ["c_ethanol"], "targetCompounds": ["c_ethene"],
+    "referencePaths": [["rx_ethanol_ethene"]],
+    "hints": ["This is an elimination (dehydration).", "A dehydrating acid is needed.", "Concentrated sulfuric acid at about 170 °C."],
+    "reward": {"xp": 70, "credits": 35}, "requires": ["m02_ethene_ethanol"], "unlocksFamilies": ["carbonyl"],
+    "completion": "Produce ethene starting from ethanol."
+  },
+  {
+    "id": "m07_ethanol_ethanal", "number": 7, "title": "Stop at the Aldehyde", "difficulty": "intermediate", "family": "carbonyl", "kind": "pathway",
+    "brief": "Oxidise ethanol, but stop at ethanal. Careful: dichromate can oxidise much further.",
+    "startingCompounds": ["c_ethanol"], "targetCompounds": ["c_ethanal"],
+    "referencePaths": [["rx_ethanol_ethanal"]],
+    "hints": ["Acidified dichromate is the oxidant.", "The aldehyde must not stay in contact with the oxidant.", "Distil the product off as it forms and keep the alcohol in excess."],
+    "reward": {"xp": 80, "credits": 40}, "requires": ["m06_ethanol_ethene"], "unlocksFamilies": ["carbonyl"],
+    "completion": "Produce ethanal from ethanol."
+  },
+  {
+    "id": "m08_ethanal_acid", "number": 8, "title": "Over-Oxidation", "difficulty": "intermediate", "family": "acids", "kind": "pathway",
+    "brief": "Take ethanal one step further to the carboxylic acid.",
+    "startingCompounds": ["c_ethanal"], "targetCompounds": ["c_ethanoic_acid"],
+    "referencePaths": [["rx_ethanal_ethanoic"]],
+    "hints": ["The same oxidant works, but now the aldehyde should stay in the flask.", "Refluxing keeps it in contact with the oxidant.", "Acidified dichromate, heat under reflux."],
+    "reward": {"xp": 80, "credits": 40}, "requires": ["m07_ethanol_ethanal"], "unlocksFamilies": ["acids"],
+    "completion": "Produce ethanoic acid from ethanal."
+  },
+  {
+    "id": "m09_ester", "number": 9, "title": "Sweet-Smelling Ester", "difficulty": "intermediate", "family": "esters", "kind": "pathway",
+    "brief": "Combine a carboxylic acid and an alcohol into ethyl ethanoate, the solvent that smells of pear drops.",
+    "startingCompounds": ["c_ethanol", "c_ethanoic_acid"], "targetCompounds": ["c_ethyl_ethanoate"],
+    "referencePaths": [["rx_esterification"]],
+    "hints": ["This is a condensation: water is lost.", "Choose one compound as the starting compound and the other as a reagent.", "A strong acid catalyst, heated under reflux."],
+    "reward": {"xp": 80, "credits": 40}, "requires": ["m08_ethanal_acid"], "unlocksFamilies": ["esters"],
+    "completion": "Produce ethyl ethanoate from ethanol and ethanoic acid."
+  },
+  {
+    "id": "m10_haloalkane", "number": 10, "title": "Substitute the Halogen", "difficulty": "intermediate", "family": "derivatives", "kind": "pathway",
+    "brief": "Convert bromoethane into ethanol. Hydroxide can substitute OR eliminate: pick the conditions that substitute.",
+    "startingCompounds": ["c_bromoethane"], "targetCompounds": ["c_ethanol"],
+    "referencePaths": [["rx_bromoethane_hydrolysis"]],
+    "hints": ["You need hydroxide ions as a nucleophile.", "The solvent decides between substitution and elimination.", "Aqueous sodium hydroxide, heated under reflux."],
+    "reward": {"xp": 80, "credits": 40}, "requires": ["m06_ethanol_ethene"], "unlocksFamilies": ["derivatives"],
+    "completion": "Produce ethanol from bromoethane."
+  },
+  {
+    "id": "m11_nitration", "number": 11, "title": "Nitrate Benzene", "difficulty": "intermediate", "family": "aromatic", "kind": "pathway",
+    "brief": "Put one nitro group onto benzene without adding a second.",
+    "startingCompounds": ["c_benzene"], "targetCompounds": ["c_nitrobenzene"],
+    "referencePaths": [["rx_benzene_nitration"]],
+    "hints": ["Aromatic rings undergo substitution, not addition.", "A nitrating mixture of two concentrated acids is needed.", "Keep the temperature at about 50 °C or below."],
+    "reward": {"xp": 80, "credits": 40}, "requires": ["m06_ethanol_ethene"], "unlocksFamilies": ["aromatic"],
+    "completion": "Produce nitrobenzene from benzene."
+  },
+  {
+    "id": "m12_ethene_to_acid", "number": 12, "title": "From Ethene to Ethanoic Acid", "difficulty": "intermediate", "family": "acids", "kind": "pathway",
+    "brief": "Plan and run a synthesis: turn ethene into ethanoic acid through valid intermediates. Every step must be a verified reaction from the lab database; there is no shortcut across missing steps.",
+    "startingCompounds": ["c_ethene"], "targetCompounds": ["c_ethanoic_acid"],
+    "referencePaths": [["rx_ethene_hydration", "rx_ethanol_ethanal", "rx_ethanal_ethanoic"], ["rx_ethene_hydration", "rx_ethanol_ethanoic"]],
+    "hints": ["Ethene cannot be oxidised directly with dichromate: first make an alcohol.", "Ethene → ethanol → ethanal → ethanoic acid is one route.", "Controlled oxidation (distil) stops at ethanal; oxidation under reflux continues to the acid. A direct ethanol → ethanoic acid reaction is also recorded in the database."],
+    "reward": {"xp": 150, "credits": 75}, "requires": ["m08_ethanal_acid"], "unlocksFamilies": [],
+    "completion": "Reach ethanoic acid from ethene using only valid reaction steps."
+  },
+  {
+    "id": "m13_grignard_acid", "number": 13, "title": "Grow the Chain", "difficulty": "advanced", "family": "acids", "kind": "pathway",
+    "brief": "Lengthen the carbon chain by one: convert bromoethane into propanoic acid using an organometallic reagent.",
+    "startingCompounds": ["c_bromoethane"], "targetCompounds": ["c_propanoic_acid"],
+    "referencePaths": [["rx_bromoethane_mg", "rx_grignard_co2"]],
+    "hints": ["A C–C bond must be formed, so think organometallic.", "Make the Grignard reagent first, in dry ether.", "Carbon dioxide is the one-carbon electrophile, followed by an acid work-up."],
+    "reward": {"xp": 160, "credits": 80}, "requires": ["m12_ethene_to_acid"], "unlocksFamilies": [],
+    "completion": "Produce propanoic acid from bromoethane."
+  },
+  {
+    "id": "m14_aniline", "number": 14, "title": "The Aniline Route", "difficulty": "advanced", "family": "aromatic", "kind": "pathway",
+    "brief": "Benzene has no amine group. Build one in two steps.",
+    "startingCompounds": ["c_benzene"], "targetCompounds": ["c_phenylamine"],
+    "referencePaths": [["rx_benzene_nitration", "rx_nitrobenzene_reduction"]],
+    "hints": ["Nitrogen has to be introduced first, as a nitro group.", "Then reduce the nitro group.", "Tin with concentrated HCl, heated under reflux."],
+    "reward": {"xp": 160, "credits": 80}, "requires": ["m11_nitration"], "unlocksFamilies": [],
+    "completion": "Produce phenylamine from benzene."
+  },
+  {
+    "id": "m15_complex", "number": 15, "title": "Deep Blue", "difficulty": "advanced", "family": "inorganic", "kind": "discover",
+    "brief": "Form a coordination complex by adding the right amount of ammonia to copper(II) sulfate solution.",
+    "startingCompounds": ["c_cuso4"], "targetCompounds": ["c_cu_ammine"],
+    "requiredReactions": ["rx_cuso4_nh3"],
+    "hints": ["Ammonia acts as a ligand.", "A little ammonia only precipitates the hydroxide.", "Aqueous solution with excess ammonia."],
+    "reward": {"xp": 120, "credits": 60}, "requires": [], "unlocksFamilies": [],
+    "completion": "Discover the formation of [Cu(NH₃)₄]SO₄."
+  },
+  {
+    "id": "m16_competing", "number": 16, "title": "Competing Pathways", "difficulty": "advanced", "family": "hydrocarbons", "kind": "pathway",
+    "brief": "Bromoethane + hydroxide can give two different products. Convert bromoethane into ethene. More than one valid route exists.",
+    "startingCompounds": ["c_bromoethane"], "targetCompounds": ["c_ethene"],
+    "referencePaths": [["rx_bromoethane_elimination"], ["rx_bromoethane_hydrolysis", "rx_ethanol_ethene"]],
+    "hints": ["Think about what hydroxide does as a base.", "The solvent is the deciding factor.", "A direct route and a two-step route are both recorded in the database."],
+    "reward": {"xp": 140, "credits": 70}, "requires": ["m10_haloalkane"], "unlocksFamilies": [],
+    "completion": "Produce ethene from bromoethane by any valid route."
+  },
+  {
+    "id": "m17_markovnikov", "number": 17, "title": "Markovnikov to Ketone", "difficulty": "advanced", "family": "carbonyl", "kind": "pathway",
+    "brief": "Convert propene into propanone. The regiochemistry of the first step matters.",
+    "startingCompounds": ["c_propene"], "targetCompounds": ["c_propanone"],
+    "referencePaths": [["rx_propene_hydration", "rx_propan2ol_oxidation"]],
+    "hints": ["First add water across the double bond.", "Markovnikov addition gives a secondary alcohol.", "Oxidising a secondary alcohol gives a ketone."],
+    "reward": {"xp": 160, "credits": 80}, "requires": ["m12_ethene_to_acid"], "unlocksFamilies": [],
+    "completion": "Produce propanone from propene."
+  }
+]

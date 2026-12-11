@@ -1,0 +1,1681 @@
+[
+  {
+    "id": "rx_methane_combustion",
+    "reactants": [
+      "c_methane",
+      "c_o2"
+    ],
+    "products": [
+      "c_co2",
+      "c_h2o"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_ignite"
+    ],
+    "reactionType": "combustion",
+    "difficulty": "beginner",
+    "balancedEquation": "CH4 + 2O2 -> CO2 + 2H2O",
+    "explanation": "Methane burns in plenty of oxygen to give carbon dioxide and water, releasing heat. All the carbon ends up as CO2, so this is complete combustion.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-001",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "hydrocarbons",
+      "combustion",
+      "oxidation"
+    ],
+    "subtype": "Complete combustion",
+    "oxidationStates": [
+      {
+        "species": "CH4",
+        "element": "C",
+        "before": -4,
+        "after": 4
+      },
+      {
+        "species": "O2",
+        "element": "O",
+        "before": 0,
+        "after": -2
+      }
+    ],
+    "hints": {
+      "wrongCondition": "Methane and oxygen can sit together at room temperature without reacting: a flame or spark is needed to start the reaction."
+    }
+  },
+  {
+    "id": "rx_ethane_combustion",
+    "reactants": [
+      "c_ethane",
+      "c_o2"
+    ],
+    "products": [
+      "c_co2",
+      "c_h2o"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_ignite"
+    ],
+    "reactionType": "combustion",
+    "difficulty": "beginner",
+    "balancedEquation": "2CH3CH3 + 7O2 -> 4CO2 + 6H2O",
+    "explanation": "Ethane burns completely in excess oxygen. Balancing needs 7 oxygen molecules for every 2 ethane molecules.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-002",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "hydrocarbons",
+      "combustion"
+    ],
+    "subtype": "Complete combustion",
+    "hints": {
+      "wrongCondition": "Alkanes need ignition: they do not react with oxygen at room temperature."
+    }
+  },
+  {
+    "id": "rx_ethene_combustion",
+    "reactants": [
+      "c_ethene",
+      "c_o2"
+    ],
+    "products": [
+      "c_co2",
+      "c_h2o"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_ignite"
+    ],
+    "reactionType": "combustion",
+    "difficulty": "beginner",
+    "balancedEquation": "CH2=CH2 + 3O2 -> 2CO2 + 2H2O",
+    "explanation": "Ethene burns in excess oxygen to carbon dioxide and water. Compared with alkanes it burns with a more luminous, sootier flame in limited air.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-003",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "hydrocarbons",
+      "combustion"
+    ],
+    "subtype": "Complete combustion",
+    "hints": {
+      "wrongCondition": "Ethene needs ignition to burn."
+    }
+  },
+  {
+    "id": "rx_ethanol_combustion",
+    "reactants": [
+      "c_ethanol",
+      "c_o2"
+    ],
+    "products": [
+      "c_co2",
+      "c_h2o"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_ignite"
+    ],
+    "reactionType": "combustion",
+    "difficulty": "beginner",
+    "balancedEquation": "CH3CH2OH + 3O2 -> 2CO2 + 3H2O",
+    "explanation": "Ethanol burns with a pale blue flame to give carbon dioxide and water, which is why it is used as a fuel.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-004",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "alcohols",
+      "combustion"
+    ],
+    "subtype": "Complete combustion",
+    "hints": {
+      "wrongCondition": "Ethanol needs ignition to burn."
+    }
+  },
+  {
+    "id": "rx_zn_hcl",
+    "reactants": [
+      "c_zn",
+      "c_hcl"
+    ],
+    "products": [
+      "c_zncl2",
+      "c_h2"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_aq"
+    ],
+    "reactionType": "displacement",
+    "difficulty": "beginner",
+    "balancedEquation": "Zn + 2HCl -> ZnCl2 + H2",
+    "explanation": "Zinc is more reactive than hydrogen, so it displaces hydrogen from dilute hydrochloric acid. You see bubbles of hydrogen gas and the zinc dissolves as zinc chloride. Zinc is oxidised and hydrogen ions are reduced.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-005",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "inorganic",
+      "metal-acid",
+      "redox"
+    ],
+    "subtype": "Metal + acid",
+    "netIonicEquation": "Zn + 2H^+ -> Zn^2+ + H2",
+    "oxidationStates": [
+      {
+        "species": "Zn",
+        "element": "Zn",
+        "before": 0,
+        "after": 2
+      },
+      {
+        "species": "HCl",
+        "element": "H",
+        "before": 1,
+        "after": 0
+      }
+    ],
+    "hints": {
+      "wrongCondition": "Hydrochloric acid only behaves as an acid when it is dissolved, so the reaction takes place in aqueous solution."
+    }
+  },
+  {
+    "id": "rx_hcl_naoh",
+    "reactants": [
+      "c_hcl",
+      "c_naoh"
+    ],
+    "products": [
+      "c_nacl",
+      "c_h2o"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_aq"
+    ],
+    "reactionType": "neutralisation",
+    "difficulty": "beginner",
+    "balancedEquation": "HCl + NaOH -> NaCl + H2O",
+    "explanation": "A strong acid and a strong base react to give a salt and water. H⁺ ions from the acid combine with OH⁻ ions from the base to form water; sodium and chloride ions stay dissolved as sodium chloride.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-006",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "inorganic",
+      "acid-base"
+    ],
+    "subtype": "Acid + base",
+    "netIonicEquation": "H^+ + OH^- -> H2O",
+    "hints": {
+      "wrongCondition": "Acids and bases only release H⁺ and OH⁻ ions when dissolved in water."
+    }
+  },
+  {
+    "id": "rx_agno3_nacl",
+    "reactants": [
+      "c_agno3",
+      "c_nacl"
+    ],
+    "products": [
+      "c_agcl",
+      "c_nano3"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_aq"
+    ],
+    "reactionType": "precipitation",
+    "difficulty": "beginner",
+    "balancedEquation": "AgNO3 + NaCl -> AgCl + NaNO3",
+    "explanation": "Mixing colourless solutions of silver nitrate and sodium chloride gives a white precipitate of silver chloride, which is insoluble in water. Sodium nitrate stays dissolved.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-007",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "inorganic",
+      "precipitation"
+    ],
+    "subtype": "Double displacement",
+    "netIonicEquation": "Ag^+ + Cl^- -> AgCl",
+    "states": {
+      "c_agcl": "s"
+    },
+    "hints": {
+      "wrongCondition": "Ions can only meet and form a precipitate when both salts are dissolved in water."
+    }
+  },
+  {
+    "id": "rx_bacl2_na2so4",
+    "reactants": [
+      "c_bacl2",
+      "c_na2so4"
+    ],
+    "products": [
+      "c_baso4",
+      "c_nacl"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_aq"
+    ],
+    "reactionType": "precipitation",
+    "difficulty": "beginner",
+    "balancedEquation": "BaCl2 + Na2SO4 -> BaSO4 + 2NaCl",
+    "explanation": "Barium ions and sulfate ions combine to form insoluble white barium sulfate. The sodium and chloride ions stay in solution as sodium chloride. Note the 2 in front of NaCl when you balance it.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-008",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "inorganic",
+      "precipitation"
+    ],
+    "subtype": "Double displacement",
+    "netIonicEquation": "Ba^2+ + SO4^2- -> BaSO4",
+    "states": {
+      "c_baso4": "s"
+    },
+    "hints": {
+      "wrongCondition": "Ions can only meet and form a precipitate when both salts are dissolved in water."
+    }
+  },
+  {
+    "id": "rx_mg_o2",
+    "reactants": [
+      "c_mg",
+      "c_o2"
+    ],
+    "products": [
+      "c_mgo"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_ignite"
+    ],
+    "reactionType": "redox",
+    "difficulty": "beginner",
+    "balancedEquation": "2Mg + O2 -> 2MgO",
+    "explanation": "Magnesium burns with a dazzling white flame to form magnesium oxide. Magnesium atoms lose electrons (oxidation) and oxygen atoms gain them (reduction).",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-009",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "inorganic",
+      "redox",
+      "combustion"
+    ],
+    "subtype": "Combination (burning a metal)",
+    "oxidationStates": [
+      {
+        "species": "Mg",
+        "element": "Mg",
+        "before": 0,
+        "after": 2
+      },
+      {
+        "species": "O2",
+        "element": "O",
+        "before": 0,
+        "after": -2
+      }
+    ],
+    "hints": {
+      "wrongCondition": "A magnesium ribbon needs to be heated strongly before it will ignite in air."
+    }
+  },
+  {
+    "id": "rx_caco3_decomp",
+    "reactants": [
+      "c_caco3"
+    ],
+    "products": [
+      "c_cao",
+      "c_co2"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_ignite"
+    ],
+    "reactionType": "decomposition",
+    "difficulty": "beginner",
+    "balancedEquation": "CaCO3 -> CaO + CO2",
+    "explanation": "Strong heating breaks calcium carbonate down into calcium oxide and carbon dioxide. One compound splits into two simpler substances. No other reagent is needed.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-010",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "inorganic",
+      "thermal-decomposition"
+    ],
+    "subtype": "Thermal decomposition",
+    "hints": {
+      "wrongCondition": "Calcium carbonate is very stable: it only decomposes when heated strongly."
+    }
+  },
+  {
+    "id": "rx_ethene_br2",
+    "reactants": [
+      "c_ethene"
+    ],
+    "products": [
+      "c_dibromoethane"
+    ],
+    "reagents": [
+      "r_br2"
+    ],
+    "conditions": [
+      "cond_rt"
+    ],
+    "reactionType": "addition",
+    "difficulty": "beginner",
+    "balancedEquation": "CH2=CH2 + Br2 -> BrCH2CH2Br",
+    "explanation": "Bromine adds across the C=C double bond of ethene to give 1,2-dibromoethane. Brown bromine is decolourised, which is the standard test for an alkene.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-011",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "hydrocarbons",
+      "alkene",
+      "addition"
+    ],
+    "subtype": "Electrophilic addition",
+    "mechanism": "electrophilic-addition",
+    "hints": {
+      "wrongCondition": "Bromine adds to the double bond of ethene on its own at room temperature, with no heat and no catalyst."
+    }
+  },
+  {
+    "id": "rx_ethene_hydration",
+    "reactants": [
+      "c_ethene",
+      "c_h2o"
+    ],
+    "products": [
+      "c_ethanol"
+    ],
+    "reagents": [
+      "r_h3po4"
+    ],
+    "conditions": [
+      "cond_300",
+      "cond_pressure"
+    ],
+    "reactionType": "addition",
+    "difficulty": "beginner",
+    "balancedEquation": "CH2=CH2 + H2O -> CH3CH2OH",
+    "explanation": "Steam adds across the double bond of ethene over a phosphoric acid catalyst at about 300 °C and 60–70 atm. This is the industrial route to ethanol.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-012",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "hydrocarbons",
+      "alkene",
+      "addition",
+      "industrial"
+    ],
+    "subtype": "Hydration (electrophilic addition)",
+    "mechanism": "electrophilic-addition",
+    "substrates": [
+      "c_ethene"
+    ],
+    "conditionNotes": {
+      "cond_300": "High temperature gives a fast rate even though the reaction is exothermic.",
+      "cond_pressure": "High pressure favours the single product, because there are fewer gas molecules on the right."
+    },
+    "hints": {
+      "missingReagent": "Water does not add to an alkene by itself: an acid catalyst is needed to start the addition.",
+      "wrongCondition": "The hydration of ethene is reversible and exothermic, so both rate and equilibrium depend on temperature and pressure."
+    }
+  },
+  {
+    "id": "rx_zn_cuso4",
+    "reactants": [
+      "c_zn",
+      "c_cuso4"
+    ],
+    "products": [
+      "c_znso4",
+      "c_cu"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_aq"
+    ],
+    "reactionType": "displacement",
+    "difficulty": "intermediate",
+    "balancedEquation": "Zn + CuSO4 -> ZnSO4 + Cu",
+    "explanation": "Zinc is more reactive than copper, so it displaces copper from copper(II) sulfate solution. The blue colour fades and reddish-brown copper coats the zinc.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-013",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "inorganic",
+      "displacement",
+      "redox"
+    ],
+    "subtype": "Metal displacement",
+    "netIonicEquation": "Zn + Cu^2+ -> Zn^2+ + Cu",
+    "oxidationStates": [
+      {
+        "species": "Zn",
+        "element": "Zn",
+        "before": 0,
+        "after": 2
+      },
+      {
+        "species": "CuSO4",
+        "element": "Cu",
+        "before": 2,
+        "after": 0
+      }
+    ],
+    "hints": {
+      "wrongCondition": "The copper ions must be free in solution to be displaced, so the reaction needs an aqueous medium."
+    }
+  },
+  {
+    "id": "rx_ethene_hbr",
+    "reactants": [
+      "c_ethene"
+    ],
+    "products": [
+      "c_bromoethane"
+    ],
+    "reagents": [
+      "r_hbr"
+    ],
+    "conditions": [
+      "cond_rt"
+    ],
+    "reactionType": "addition",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH2=CH2 + HBr -> CH3CH2Br",
+    "explanation": "Hydrogen bromide adds across the double bond: the electron-rich C=C attacks the slightly positive hydrogen, then bromide bonds to the carbocation. The product is bromoethane.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-014",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "hydrocarbons",
+      "alkene",
+      "addition"
+    ],
+    "subtype": "Electrophilic addition",
+    "mechanism": "electrophilic-addition",
+    "hints": {
+      "wrongCondition": "Hydrogen bromide adds to ethene readily at room temperature."
+    }
+  },
+  {
+    "id": "rx_ethene_h2",
+    "reactants": [
+      "c_ethene",
+      "c_h2"
+    ],
+    "products": [
+      "c_ethane"
+    ],
+    "reagents": [
+      "r_ni"
+    ],
+    "conditions": [
+      "cond_150"
+    ],
+    "reactionType": "addition",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH2=CH2 + H2 -> CH3CH3",
+    "explanation": "Hydrogen adds across the double bond over a hot nickel catalyst, turning the alkene into the saturated alkane ethane.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-015",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "hydrocarbons",
+      "alkene",
+      "hydrogenation"
+    ],
+    "subtype": "Hydrogenation",
+    "substrates": [
+      "c_ethene"
+    ],
+    "hints": {
+      "missingReagent": "Hydrogen and ethene do not react without a metal catalyst.",
+      "wrongCondition": "Catalytic hydrogenation needs the metal catalyst to be hot."
+    }
+  },
+  {
+    "id": "rx_ethane_br2",
+    "reactants": [
+      "c_ethane"
+    ],
+    "products": [
+      "c_bromoethane"
+    ],
+    "reagents": [
+      "r_br2"
+    ],
+    "conditions": [
+      "cond_uv",
+      "cond_excess_substrate"
+    ],
+    "reactionType": "substitution",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH3CH3 + Br2 -> CH3CH2Br + HBr",
+    "explanation": "In UV light the Br–Br bond splits into bromine radicals, which replace a hydrogen atom of ethane. Using excess ethane makes further substitution less likely.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-016",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "hydrocarbons",
+      "alkane",
+      "substitution",
+      "radical"
+    ],
+    "subtype": "Free-radical substitution",
+    "mechanism": "free-radical-substitution",
+    "byproducts": [
+      "HBr"
+    ],
+    "competing": [
+      "With excess bromine, further substitution gives dibromoethanes and more highly brominated products."
+    ],
+    "conditionNotes": {
+      "cond_uv": "UV light supplies the energy to split Br₂ into radicals.",
+      "cond_excess_substrate": "A large excess of ethane makes it likely that a bromine radical meets an unreacted ethane molecule."
+    },
+    "hints": {
+      "wrongCondition": "Alkanes do not react with bromine in the dark. Radicals need UV light, and the proportion of reagent decides how many hydrogens get replaced."
+    }
+  },
+  {
+    "id": "rx_ethyne_lindlar",
+    "reactants": [
+      "c_ethyne",
+      "c_h2"
+    ],
+    "products": [
+      "c_ethene"
+    ],
+    "reagents": [
+      "r_lindlar"
+    ],
+    "conditions": [
+      "cond_rt"
+    ],
+    "reactionType": "addition",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH≡CH + H2 -> CH2=CH2",
+    "explanation": "A poisoned palladium (Lindlar) catalyst lets one molecule of hydrogen add to the triple bond and then stops, so ethyne becomes ethene rather than ethane.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-017",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "hydrocarbons",
+      "alkyne",
+      "hydrogenation"
+    ],
+    "subtype": "Partial hydrogenation",
+    "substrates": [
+      "c_ethyne"
+    ],
+    "competing": [
+      "With an ordinary active catalyst such as nickel, hydrogenation continues all the way to ethane."
+    ]
+  },
+  {
+    "id": "rx_ethyne_ni",
+    "reactants": [
+      "c_ethyne",
+      "c_h2"
+    ],
+    "products": [
+      "c_ethane"
+    ],
+    "reagents": [
+      "r_ni"
+    ],
+    "conditions": [
+      "cond_150"
+    ],
+    "reactionType": "addition",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH≡CH + 2H2 -> CH3CH3",
+    "explanation": "Over an active nickel catalyst both π bonds of the triple bond are hydrogenated, so ethyne is converted all the way to ethane.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-018",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "hydrocarbons",
+      "alkyne",
+      "hydrogenation"
+    ],
+    "subtype": "Hydrogenation",
+    "substrates": [
+      "c_ethyne"
+    ]
+  },
+  {
+    "id": "rx_ethanol_ethene",
+    "reactants": [
+      "c_ethanol"
+    ],
+    "products": [
+      "c_ethene",
+      "c_h2o"
+    ],
+    "reagents": [
+      "r_h2so4_conc"
+    ],
+    "conditions": [
+      "cond_170"
+    ],
+    "reactionType": "elimination",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH3CH2OH -> CH2=CH2 + H2O",
+    "explanation": "Concentrated sulfuric acid protonates the –OH group so that it leaves as water, and a C=C double bond forms. At about 170 °C elimination gives ethene.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-019",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "alcohols",
+      "elimination",
+      "dehydration"
+    ],
+    "subtype": "Dehydration",
+    "acceptedAlternatives": [
+      {
+        "reagents": [
+          "r_al2o3"
+        ],
+        "conditions": [
+          "cond_300"
+        ],
+        "products": [
+          "c_ethene",
+          "c_h2o"
+        ]
+      }
+    ],
+    "competing": [
+      "Around 140 °C an ether (ethoxyethane) forms instead of ethene."
+    ],
+    "conditionNotes": {
+      "cond_170": "Hot enough for elimination to beat ether formation."
+    },
+    "hints": {
+      "missingReagent": "Ethanol will not lose water on its own: it needs a dehydrating acid or a hot catalyst.",
+      "wrongCondition": "Dehydration of an alcohol is very sensitive to temperature. Too low and a different product (an ether) forms."
+    }
+  },
+  {
+    "id": "rx_ethanol_ethanal",
+    "reactants": [
+      "c_ethanol"
+    ],
+    "products": [
+      "c_ethanal",
+      "c_h2o"
+    ],
+    "reagents": [
+      "r_k2cr2o7"
+    ],
+    "conditions": [
+      "cond_gentle_distil",
+      "cond_excess_substrate"
+    ],
+    "reactionType": "oxidation",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH3CH2OH + [O] -> CH3CHO + H2O",
+    "explanation": "Warm acidified dichromate oxidises the primary alcohol to an aldehyde. Using excess ethanol and distilling the ethanal off as soon as it forms keeps it away from the oxidant, so it is not oxidised any further.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-020",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "alcohols",
+      "oxidation",
+      "carbonyl"
+    ],
+    "subtype": "Partial (controlled) oxidation",
+    "conditionNotes": {
+      "cond_gentle_distil": "Ethanal boils at about 21 °C, far below ethanol (78 °C), so it distils out before it can be oxidised again.",
+      "cond_excess_substrate": "With the oxidant in short supply, the aldehyde cannot be taken on to the acid."
+    },
+    "hints": {
+      "wrongCondition": "How far ethanol is oxidised depends on the set-up. If the aldehyde stays in the hot flask with plenty of oxidant, it keeps being oxidised."
+    }
+  },
+  {
+    "id": "rx_ethanal_ethanoic",
+    "reactants": [
+      "c_ethanal"
+    ],
+    "products": [
+      "c_ethanoic_acid"
+    ],
+    "reagents": [
+      "r_k2cr2o7"
+    ],
+    "conditions": [
+      "cond_reflux"
+    ],
+    "reactionType": "oxidation",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH3CHO + [O] -> CH3COOH",
+    "explanation": "Aldehydes are easily oxidised. Heating ethanal under reflux with acidified dichromate keeps it in contact with the oxidant until it has all been converted to ethanoic acid.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-021",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "carbonyl",
+      "oxidation",
+      "acids"
+    ],
+    "subtype": "Oxidation of an aldehyde",
+    "conditionNotes": {
+      "cond_reflux": "Reflux keeps the volatile ethanal in the flask until the oxidation is complete."
+    },
+    "hints": {
+      "wrongCondition": "Ethanal is volatile: unless it is kept in the flask, heated, it escapes before it is fully oxidised."
+    }
+  },
+  {
+    "id": "rx_ethanol_ethanoic",
+    "reactants": [
+      "c_ethanol"
+    ],
+    "products": [
+      "c_ethanoic_acid",
+      "c_h2o"
+    ],
+    "reagents": [
+      "r_k2cr2o7"
+    ],
+    "conditions": [
+      "cond_reflux",
+      "cond_excess_reagent"
+    ],
+    "reactionType": "oxidation",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH3CH2OH + 2[O] -> CH3COOH + H2O",
+    "explanation": "With excess oxidant and heating under reflux, ethanol is oxidised through ethanal and all the way to ethanoic acid in a single operation.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-022",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "alcohols",
+      "oxidation",
+      "acids"
+    ],
+    "subtype": "Full oxidation",
+    "conditionNotes": {
+      "cond_reflux": "Keeps the intermediate ethanal in the flask.",
+      "cond_excess_reagent": "Enough oxidant for two oxidation steps."
+    },
+    "hints": {
+      "wrongCondition": "To go all the way to the acid, the intermediate aldehyde must stay in contact with plenty of oxidant."
+    }
+  },
+  {
+    "id": "rx_bromoethane_hydrolysis",
+    "reactants": [
+      "c_bromoethane",
+      "c_naoh"
+    ],
+    "products": [
+      "c_ethanol"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_aq",
+      "cond_reflux"
+    ],
+    "reactionType": "substitution",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH3CH2Br + NaOH -> CH3CH2OH + NaBr",
+    "explanation": "Hydroxide ions are nucleophiles: they attack the δ+ carbon of bromoethane and push out bromide. In water, substitution is favoured, giving ethanol.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-023",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "derivatives",
+      "haloalkane",
+      "substitution"
+    ],
+    "subtype": "Nucleophilic substitution (SN2)",
+    "mechanism": "nucleophilic-substitution",
+    "substrates": [
+      "c_bromoethane"
+    ],
+    "byproducts": [
+      "NaBr"
+    ],
+    "competing": [
+      "In ethanolic solution the same reagents give mainly elimination (ethene)."
+    ],
+    "conditionNotes": {
+      "cond_aq": "Water as solvent favours hydroxide acting as a nucleophile.",
+      "cond_reflux": "The C–Br bond is broken slowly at room temperature, so heating is needed."
+    },
+    "hints": {
+      "wrongCondition": "Haloalkane + hydroxide needs heat to go at a useful rate, and the solvent decides whether hydroxide acts as a nucleophile (substitution) or a base (elimination)."
+    }
+  },
+  {
+    "id": "rx_bromoethane_elimination",
+    "reactants": [
+      "c_bromoethane",
+      "c_naoh"
+    ],
+    "products": [
+      "c_ethene",
+      "c_h2o"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_ethanolic",
+      "cond_reflux"
+    ],
+    "reactionType": "elimination",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH3CH2Br + NaOH -> CH2=CH2 + NaBr + H2O",
+    "explanation": "In hot ethanolic solution, hydroxide acts as a base: it removes a hydrogen from the carbon next to C–Br while bromide leaves, forming a C=C double bond.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-024",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "derivatives",
+      "haloalkane",
+      "elimination"
+    ],
+    "subtype": "Elimination (E2)",
+    "mechanism": "elimination-e2",
+    "substrates": [
+      "c_bromoethane"
+    ],
+    "byproducts": [
+      "NaBr"
+    ],
+    "competing": [
+      "Some ethanol (substitution) forms as a minor product."
+    ],
+    "conditionNotes": {
+      "cond_ethanolic": "With little water present, hydroxide behaves mainly as a base.",
+      "cond_reflux": "Heating favours elimination over substitution."
+    },
+    "hints": {
+      "wrongCondition": "Same reagents as substitution, different outcome: the solvent and heating decide whether hydroxide removes H⁺ or attacks carbon."
+    }
+  },
+  {
+    "id": "rx_bromoethane_nh3",
+    "reactants": [
+      "c_bromoethane",
+      "c_nh3"
+    ],
+    "products": [
+      "c_ethylamine"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_ethanolic",
+      "cond_sealed_tube",
+      "cond_excess_reagent"
+    ],
+    "reactionType": "substitution",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH3CH2Br + 2NH3 -> CH3CH2NH2 + NH4Br",
+    "explanation": "Ammonia is a nucleophile that replaces bromine. A second ammonia molecule then removes H⁺ to give the primary amine and ammonium bromide. A large excess of ammonia in a sealed tube stops the amine reacting again.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-025",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "derivatives",
+      "haloalkane",
+      "amine",
+      "substitution"
+    ],
+    "subtype": "Nucleophilic substitution (SN2)",
+    "mechanism": "nucleophilic-substitution",
+    "substrates": [
+      "c_bromoethane"
+    ],
+    "byproducts": [
+      "NH4Br"
+    ],
+    "competing": [
+      "With limited ammonia the product amine reacts again, giving secondary and tertiary amines."
+    ],
+    "conditionNotes": {
+      "cond_excess_reagent": "Excess ammonia means a bromoethane molecule almost always meets NH₃, not an amine.",
+      "cond_sealed_tube": "Ammonia is a gas: a sealed tube stops it escaping when heated."
+    },
+    "hints": {
+      "wrongCondition": "Making a primary amine cleanly needs a large excess of ammonia, no water, and a closed vessel because ammonia is volatile."
+    }
+  },
+  {
+    "id": "rx_esterification",
+    "reactants": [
+      "c_ethanoic_acid",
+      "c_ethanol"
+    ],
+    "products": [
+      "c_ethyl_ethanoate",
+      "c_h2o"
+    ],
+    "reagents": [
+      "r_h2so4_conc"
+    ],
+    "conditions": [
+      "cond_reflux"
+    ],
+    "reactionType": "condensation",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH3COOH + CH3CH2OH -> CH3COOCH2CH3 + H2O",
+    "explanation": "A carboxylic acid and an alcohol join to form an ester and water when heated with a concentrated sulfuric acid catalyst. The reaction is reversible, so an equilibrium mixture is obtained rather than complete conversion.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-026",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "esters",
+      "acids",
+      "alcohols",
+      "condensation"
+    ],
+    "subtype": "Esterification (reversible)",
+    "mechanism": "nucleophilic-acyl-substitution",
+    "yieldPercent": 67,
+    "hints": {
+      "missingReagent": "Acid + alcohol is very slow on its own. A strong acid catalyst is needed to reach equilibrium in a reasonable time.",
+      "wrongCondition": "Esterification is slow: the mixture has to be heated under reflux so nothing is lost."
+    }
+  },
+  {
+    "id": "rx_ester_hydrolysis",
+    "reactants": [
+      "c_ethyl_ethanoate"
+    ],
+    "products": [
+      "c_ethanoic_acid",
+      "c_ethanol"
+    ],
+    "reagents": [
+      "r_h2so4_dil"
+    ],
+    "conditions": [
+      "cond_reflux"
+    ],
+    "reactionType": "hydrolysis",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH3COOCH2CH3 + H2O -> CH3COOH + CH3CH2OH",
+    "explanation": "Heating an ester under reflux with dilute acid reverses esterification: water splits the ester back into its carboxylic acid and alcohol. The reaction is reversible, so a large excess of water is used.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-027",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "esters",
+      "hydrolysis"
+    ],
+    "subtype": "Acid hydrolysis",
+    "mechanism": "nucleophilic-acyl-substitution",
+    "hints": {
+      "wrongCondition": "Ester hydrolysis is slow at room temperature: it needs prolonged heating under reflux."
+    }
+  },
+  {
+    "id": "rx_benzene_nitration",
+    "reactants": [
+      "c_benzene"
+    ],
+    "products": [
+      "c_nitrobenzene",
+      "c_h2o"
+    ],
+    "reagents": [
+      "r_hno3_conc",
+      "r_h2so4_conc"
+    ],
+    "conditions": [
+      "cond_warm50"
+    ],
+    "reactionType": "substitution",
+    "difficulty": "intermediate",
+    "balancedEquation": "C6H6 + HNO3 -> C6H5NO2 + H2O",
+    "explanation": "A mixture of concentrated nitric and sulfuric acids makes the nitronium ion NO₂⁺, a strong electrophile that replaces one hydrogen on the ring. Keeping the temperature at about 50 °C or below stops further nitration.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-028",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "aromatic",
+      "substitution",
+      "nitration"
+    ],
+    "subtype": "Electrophilic substitution",
+    "mechanism": "electrophilic-substitution",
+    "competing": [
+      "Above about 50 °C, dinitrobenzene forms as well."
+    ],
+    "conditionNotes": {
+      "cond_warm50": "Warm enough to react, cool enough to avoid a second nitro group being added."
+    },
+    "hints": {
+      "missingReagent": "Benzene is too stable to react with nitric acid alone: a strong electrophile has to be generated first.",
+      "wrongCondition": "Temperature control matters: too cold and nothing happens, too hot and more than one nitro group is added."
+    }
+  },
+  {
+    "id": "rx_ethanal_nabh4",
+    "reactants": [
+      "c_ethanal"
+    ],
+    "products": [
+      "c_ethanol"
+    ],
+    "reagents": [
+      "r_nabh4"
+    ],
+    "conditions": [
+      "cond_rt"
+    ],
+    "reactionType": "reduction",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH3CHO + 2[H] -> CH3CH2OH",
+    "explanation": "Hydride from NaBH₄ attacks the electron-poor carbonyl carbon, and the oxygen is then protonated by the solvent. An aldehyde is reduced to a primary alcohol. Catalytic hydrogenation over nickel gives the same result.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-029",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "carbonyl",
+      "reduction",
+      "alcohols"
+    ],
+    "subtype": "Hydride reduction",
+    "mechanism": "hydride-reduction",
+    "acceptedAlternatives": [
+      {
+        "reagents": [
+          "c_h2",
+          "r_ni"
+        ],
+        "conditions": [
+          "cond_150"
+        ],
+        "products": [
+          "c_ethanol"
+        ]
+      }
+    ],
+    "optionalConditions": [
+      "cond_aq",
+      "cond_ethanolic"
+    ]
+  },
+  {
+    "id": "rx_propan2ol_oxidation",
+    "reactants": [
+      "c_propan2ol"
+    ],
+    "products": [
+      "c_propanone",
+      "c_h2o"
+    ],
+    "reagents": [
+      "r_k2cr2o7"
+    ],
+    "conditions": [
+      "cond_reflux"
+    ],
+    "reactionType": "oxidation",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH3CH(OH)CH3 + [O] -> CH3COCH3 + H2O",
+    "explanation": "A secondary alcohol is oxidised to a ketone by hot acidified dichromate. A ketone has no hydrogen on its carbonyl carbon, so unlike an aldehyde it resists further oxidation.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-030",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "alcohols",
+      "oxidation",
+      "carbonyl"
+    ],
+    "subtype": "Oxidation of a secondary alcohol",
+    "hints": {
+      "wrongCondition": "The oxidation of a secondary alcohol needs heating."
+    }
+  },
+  {
+    "id": "rx_propanone_nabh4",
+    "reactants": [
+      "c_propanone"
+    ],
+    "products": [
+      "c_propan2ol"
+    ],
+    "reagents": [
+      "r_nabh4"
+    ],
+    "conditions": [
+      "cond_rt"
+    ],
+    "reactionType": "reduction",
+    "difficulty": "intermediate",
+    "balancedEquation": "CH3COCH3 + 2[H] -> CH3CH(OH)CH3",
+    "explanation": "Hydride from NaBH₄ adds to the carbonyl carbon of a ketone and the oxygen is protonated, giving a secondary alcohol.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-031",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "carbonyl",
+      "reduction",
+      "alcohols"
+    ],
+    "subtype": "Hydride reduction",
+    "mechanism": "hydride-reduction",
+    "optionalConditions": [
+      "cond_aq",
+      "cond_ethanolic"
+    ]
+  },
+  {
+    "id": "rx_benzene_bromination",
+    "reactants": [
+      "c_benzene"
+    ],
+    "products": [
+      "c_bromobenzene"
+    ],
+    "reagents": [
+      "r_br2",
+      "r_febr3"
+    ],
+    "conditions": [
+      "cond_rt"
+    ],
+    "reactionType": "substitution",
+    "difficulty": "advanced",
+    "balancedEquation": "C6H6 + Br2 -> C6H5Br + HBr",
+    "explanation": "Benzene's delocalised ring resists addition, so bromine alone does not react. FeBr₃ polarises Br₂ into a strong electrophile that substitutes for a hydrogen, keeping the aromatic ring intact.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-032",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "aromatic",
+      "substitution",
+      "halogenation"
+    ],
+    "subtype": "Electrophilic substitution",
+    "mechanism": "electrophilic-substitution",
+    "byproducts": [
+      "HBr"
+    ],
+    "hints": {
+      "missingReagent": "Benzene does not decolourise bromine on its own: the electrophile needs help from a halogen-carrier catalyst."
+    }
+  },
+  {
+    "id": "rx_nitrobenzene_reduction",
+    "reactants": [
+      "c_nitrobenzene"
+    ],
+    "products": [
+      "c_phenylamine",
+      "c_h2o"
+    ],
+    "reagents": [
+      "r_sn_hcl"
+    ],
+    "conditions": [
+      "cond_reflux"
+    ],
+    "reactionType": "reduction",
+    "difficulty": "advanced",
+    "balancedEquation": "C6H5NO2 + 6[H] -> C6H5NH2 + 2H2O",
+    "explanation": "Tin and concentrated hydrochloric acid generate hydrogen that reduces the nitro group to an amine. The product forms as its salt (phenylammonium chloride), and sodium hydroxide is added afterwards to release free phenylamine.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-033",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "aromatic",
+      "reduction",
+      "amine"
+    ],
+    "subtype": "Reduction of a nitro group",
+    "hints": {
+      "wrongCondition": "Reducing a nitro group takes sustained heating under reflux."
+    }
+  },
+  {
+    "id": "rx_propene_hydration",
+    "reactants": [
+      "c_propene",
+      "c_h2o"
+    ],
+    "products": [
+      "c_propan2ol"
+    ],
+    "reagents": [
+      "r_h3po4"
+    ],
+    "conditions": [
+      "cond_300",
+      "cond_pressure"
+    ],
+    "reactionType": "addition",
+    "difficulty": "advanced",
+    "balancedEquation": "CH3CH=CH2 + H2O -> CH3CH(OH)CH3",
+    "explanation": "Acid-catalysed hydration of propene follows Markovnikov's rule: hydrogen adds to the carbon that already has more hydrogens, giving the more stable secondary carbocation, so propan-2-ol is the major product.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-034",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "hydrocarbons",
+      "alkene",
+      "addition",
+      "selectivity"
+    ],
+    "subtype": "Hydration (Markovnikov)",
+    "mechanism": "electrophilic-addition",
+    "substrates": [
+      "c_propene"
+    ],
+    "competing": [
+      "Propan-1-ol forms only as a minor product, via the less stable primary carbocation."
+    ],
+    "hints": {
+      "missingReagent": "An acid catalyst is needed to start the addition of water.",
+      "wrongCondition": "Industrial hydration of alkenes uses high temperature and pressure."
+    }
+  },
+  {
+    "id": "rx_ethanoic_lialh4",
+    "reactants": [
+      "c_ethanoic_acid"
+    ],
+    "products": [
+      "c_ethanol",
+      "c_h2o"
+    ],
+    "reagents": [
+      "r_lialh4"
+    ],
+    "conditions": [
+      "cond_dry_ether"
+    ],
+    "reactionType": "reduction",
+    "difficulty": "advanced",
+    "balancedEquation": "CH3COOH + 4[H] -> CH3CH2OH + H2O",
+    "explanation": "LiAlH₄ is strong enough to reduce a carboxylic acid all the way to a primary alcohol. It must be used in dry ether because it reacts violently with water, followed by an acid work-up.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-035",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "acids",
+      "reduction",
+      "alcohols"
+    ],
+    "subtype": "Hydride reduction",
+    "mechanism": "hydride-reduction",
+    "hints": {
+      "wrongCondition": "LiAlH₄ reacts violently with water and alcohols: the medium has to be completely dry."
+    }
+  },
+  {
+    "id": "rx_bromoethane_mg",
+    "reactants": [
+      "c_bromoethane",
+      "c_mg"
+    ],
+    "products": [
+      "c_ethylmgbr"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_dry_ether"
+    ],
+    "reactionType": "organometallic",
+    "difficulty": "advanced",
+    "balancedEquation": "CH3CH2Br + Mg -> CH3CH2MgBr",
+    "explanation": "Magnesium inserts into the C–Br bond in dry ether, turning an electrophilic carbon into a strongly nucleophilic one (a Grignard reagent). Any trace of water would destroy it, so everything must be anhydrous.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-036",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "derivatives",
+      "organometallic",
+      "grignard"
+    ],
+    "subtype": "Grignard reagent formation",
+    "substrates": [
+      "c_bromoethane"
+    ],
+    "hints": {
+      "wrongCondition": "Grignard reagents are destroyed by water and by protic solvents: the ether has to be absolutely dry."
+    }
+  },
+  {
+    "id": "rx_grignard_ethanal",
+    "reactants": [
+      "c_ethylmgbr",
+      "c_ethanal"
+    ],
+    "products": [
+      "c_butan2ol"
+    ],
+    "reagents": [
+      "r_acid_workup"
+    ],
+    "conditions": [
+      "cond_dry_ether"
+    ],
+    "reactionType": "organometallic",
+    "difficulty": "advanced",
+    "balancedEquation": "CH3CH2MgBr + CH3CHO + H2O -> CH3CH(OH)CH2CH3 + Mg(OH)Br",
+    "explanation": "The nucleophilic carbon of the Grignard reagent attacks the carbonyl carbon of ethanal, forming a new C–C bond. A dilute acid work-up then protonates the alkoxide to give the secondary alcohol butan-2-ol.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-037",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "organometallic",
+      "grignard",
+      "carbonyl",
+      "alcohols"
+    ],
+    "subtype": "Grignard addition",
+    "mechanism": "nucleophilic-addition",
+    "byproducts": [
+      "Mg(OH)Br"
+    ],
+    "hints": {
+      "missingReagent": "The first product of a Grignard addition is an alkoxide salt. A separate acid step is needed to release the alcohol.",
+      "wrongCondition": "The Grignard reagent must stay in dry ether until the acid work-up."
+    }
+  },
+  {
+    "id": "rx_grignard_co2",
+    "reactants": [
+      "c_ethylmgbr",
+      "c_co2"
+    ],
+    "products": [
+      "c_propanoic_acid"
+    ],
+    "reagents": [
+      "r_acid_workup"
+    ],
+    "conditions": [
+      "cond_dry_ether"
+    ],
+    "reactionType": "organometallic",
+    "difficulty": "advanced",
+    "balancedEquation": "CH3CH2MgBr + CO2 + H2O -> CH3CH2COOH + Mg(OH)Br",
+    "explanation": "The Grignard reagent attacks the carbon of carbon dioxide, adding one carbon to the chain as a carboxylate salt. Dilute acid then releases propanoic acid.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-038",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "organometallic",
+      "grignard",
+      "acids"
+    ],
+    "subtype": "Grignard carboxylation",
+    "mechanism": "nucleophilic-addition",
+    "byproducts": [
+      "Mg(OH)Br"
+    ],
+    "substrates": [
+      "c_ethylmgbr"
+    ],
+    "hints": {
+      "missingReagent": "The first product is a carboxylate salt: an acid step is needed to give the carboxylic acid.",
+      "wrongCondition": "The Grignard reagent must stay in dry ether until the acid work-up."
+    }
+  },
+  {
+    "id": "rx_cuso4_nh3",
+    "reactants": [
+      "c_cuso4",
+      "c_nh3"
+    ],
+    "products": [
+      "c_cu_ammine"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_aq",
+      "cond_excess_reagent"
+    ],
+    "reactionType": "complexation",
+    "difficulty": "advanced",
+    "balancedEquation": "CuSO4 + 4NH3 -> [Cu(NH3)4]SO4",
+    "explanation": "A little ammonia first gives a pale-blue precipitate of copper(II) hydroxide. Excess ammonia replaces water ligands around Cu²⁺ and forms the deep-blue complex ion [Cu(NH₃)₄]²⁺ (ligand exchange).",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-039",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "inorganic",
+      "coordination",
+      "complex"
+    ],
+    "subtype": "Ligand substitution",
+    "substrates": [
+      "c_cuso4"
+    ],
+    "competing": [
+      "With only a little ammonia, pale-blue Cu(OH)₂ precipitates instead of the complex."
+    ],
+    "hints": {
+      "wrongCondition": "With a deficiency of ammonia only copper(II) hydroxide precipitates: the ligands must be in excess."
+    }
+  },
+  {
+    "id": "rx_h2o2_decomp",
+    "reactants": [
+      "c_h2o2"
+    ],
+    "products": [
+      "c_h2o",
+      "c_o2"
+    ],
+    "reagents": [
+      "r_mno2"
+    ],
+    "conditions": [
+      "cond_rt"
+    ],
+    "reactionType": "redox",
+    "difficulty": "advanced",
+    "balancedEquation": "2H2O2 -> 2H2O + O2",
+    "explanation": "Hydrogen peroxide is both oxidised and reduced at once (disproportionation): one oxygen goes from −1 to 0 in O₂, another from −1 to −2 in water. MnO₂ speeds this up without being used up.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-040",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "inorganic",
+      "redox",
+      "disproportionation"
+    ],
+    "subtype": "Disproportionation",
+    "mechanism": "disproportionation",
+    "oxidationStates": [
+      {
+        "species": "H2O2",
+        "element": "O",
+        "before": -1,
+        "after": -2
+      },
+      {
+        "species": "H2O2",
+        "element": "O",
+        "before": -1,
+        "after": 0
+      }
+    ],
+    "hints": {
+      "missingReagent": "Hydrogen peroxide decomposes very slowly by itself: a catalyst is needed to see rapid bubbling."
+    }
+  },
+  {
+    "id": "rx_dibromoethane_ethyne",
+    "reactants": [
+      "c_dibromoethane",
+      "c_naoh"
+    ],
+    "products": [
+      "c_ethyne",
+      "c_h2o"
+    ],
+    "reagents": [],
+    "conditions": [
+      "cond_ethanolic",
+      "cond_reflux",
+      "cond_excess_reagent"
+    ],
+    "reactionType": "elimination",
+    "difficulty": "advanced",
+    "balancedEquation": "BrCH2CH2Br + 2NaOH -> CH≡CH + 2NaBr + 2H2O",
+    "explanation": "Hot ethanolic hydroxide removes HBr twice from 1,2-dibromoethane. The first elimination gives bromoethene, the second forms the triple bond of ethyne. Excess base drives both steps.",
+    "source": {
+      "name": "ChemCraft curated - standard textbook chemistry",
+      "identifier": "CC-CUR-041",
+      "verificationStatus": "verified",
+      "suitability": "curated-educational"
+    },
+    "tags": [
+      "derivatives",
+      "haloalkane",
+      "elimination",
+      "alkyne"
+    ],
+    "subtype": "Double elimination",
+    "mechanism": "elimination-e2",
+    "substrates": [
+      "c_dibromoethane"
+    ],
+    "byproducts": [
+      "NaBr"
+    ],
+    "competing": [
+      "With limited base the reaction can stop at bromoethene (vinyl bromide)."
+    ],
+    "hints": {
+      "wrongCondition": "Two eliminations need excess base, no water, and heat."
+    }
+  }
+]

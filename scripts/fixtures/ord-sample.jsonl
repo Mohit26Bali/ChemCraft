@@ -1,0 +1,3 @@
+{"reaction_id":"SYNTHETIC-TEST-1","dataset":"synthetic fixture, not real ORD data","reactants":[{"smiles":"C=C"}],"reagents":[{"smiles":"O"}],"products":[{"smiles":"CCO"}],"temperature_c":300,"yield_percent":5,"source_url":"https://example.invalid/synthetic"}
+{"reaction_id":"SYNTHETIC-TEST-2","dataset":"synthetic fixture, not real ORD data","reactants":[{"smiles":"CC(C)(C)Br"}],"products":[{"smiles":"CC(C)(C)O"}]}
+{"dataset":"synthetic fixture: missing id"}

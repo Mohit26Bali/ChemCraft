@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "ChemCraft: The Reaction Lab",
+    "slug": "chemcraft",
+    "scheme": "chemcraft",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0A1020",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A1020"
+    },
+    "ios": { "supportsTablet": false, "bundleIdentifier": "com.chemcraft.reactionlab" },
+    "android": {
+      "package": "com.chemcraft.reactionlab",
+      "adaptiveIcon": {
+        "backgroundColor": "#0A1020",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": { "bundler": "metro", "output": "single", "favicon": "./assets/favicon.png" },
+    "plugins": ["expo-router", "expo-font"],
+    "experiments": { "typedRoutes": false }
+  }
+}

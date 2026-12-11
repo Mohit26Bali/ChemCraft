@@ -1,0 +1,21 @@
+[
+  {"id":"cond_rt","name":"Room temperature","group":"setup","description":"No heating, about 20–25 °C."},
+  {"id":"cond_warm50","name":"Warm to about 50 °C","group":"setup","description":"Gentle controlled warming, kept at or below 50 °C."},
+  {"id":"cond_gentle_distil","name":"Warm gently and distil off the product","group":"setup","description":"Warm the mixture and distil the product out as it forms."},
+  {"id":"cond_reflux","name":"Heat under reflux","group":"setup","description":"Boil with a condenser so nothing escapes."},
+  {"id":"cond_sealed_tube","name":"Heat in a sealed tube","group":"setup","description":"Heat in a closed container so volatile reagents cannot escape."},
+  {"id":"cond_150","name":"Heat to about 150 °C","group":"setup","description":"Moderate heating, e.g. hot nickel catalyst."},
+  {"id":"cond_170","name":"Heat to about 170 °C","group":"setup","description":"Strong controlled heating."},
+  {"id":"cond_300","name":"Heat to about 300 °C","group":"setup","description":"High-temperature industrial conditions."},
+  {"id":"cond_ignite","name":"Ignite / heat strongly","group":"setup","description":"Burn in air or heat very strongly."},
+
+  {"id":"cond_uv","name":"UV light","group":"energy","description":"Ultraviolet light to start a radical reaction."},
+  {"id":"cond_pressure","name":"High pressure (60–70 atm)","group":"energy","description":"Industrial high-pressure reactor."},
+
+  {"id":"cond_aq","name":"Aqueous solution","group":"medium","description":"Dissolved in water."},
+  {"id":"cond_ethanolic","name":"Ethanolic solution","group":"medium","description":"Dissolved in ethanol (alcohol solvent), no water."},
+  {"id":"cond_dry_ether","name":"Dry ether (anhydrous)","group":"medium","description":"Completely dry diethyl ether as solvent."},
+
+  {"id":"cond_excess_reagent","name":"Excess reagent","group":"ratio","description":"Use more of the added reagent than the starting compound."},
+  {"id":"cond_excess_substrate","name":"Excess starting compound","group":"ratio","description":"Use more of the starting compound than the added reagent."}
+]
