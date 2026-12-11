@@ -1,22 +1,45 @@
-// Screens 9-10: experiment builder (reagents + conditions) and reaction run.
+// Screens 9-10: experiment builder and reaction run. One card shows the whole
+// setup; each row opens its own list of choices, and Run stays on screen.
 import { router, useLocalSearchParams } from "expo-router";
-import React, { useMemo, useState } from "react";
-import { Alert, Text, View } from "react-native";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Alert, Pressable, Text, View, type ScrollViewInstance } from "react-native";
 import type { ConditionGroup } from "../data/types";
 import { db } from "../engine/db";
 import { engine, GROUP_LABELS, type Failure } from "../engine/engine";
+import { closestReaction, coachStep, rowForFailure, type BenchRow } from "../game/bench";
 import { REACTION_TYPE_LABELS } from "../game/challenges";
 import { setLastResult } from "../game/session";
 import { inventory, missionAvailable } from "../game/state";
 import { actions, getState, useGame } from "../game/store";
-import { Badge, Body, Button, Chip, GlassCard, Muted, Screen, SectionTitle } from "../ui/components";
-import { CompoundVisual, Formula } from "../ui/CompoundVisual";
+import { Body, Button, Chip, GlassCard, Muted, Screen } from "../ui/components";
+import { Formula } from "../ui/CompoundVisual";
 import { haptic } from "../ui/haptics";
 import { ReactionAnimation, type Phase } from "../ui/ReactionAnimation";
+import { Sheet } from "../ui/Sheet";
 import { colors } from "../ui/theme";
 
 const GROUPS: ConditionGroup[] = ["setup", "energy", "medium", "ratio"];
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const chipRow = { flexDirection: "row", flexWrap: "wrap", gap: 8 } as const;
+const groupTitle = { color: colors.muted, fontWeight: "700", fontSize: 13 } as const;
+
+function SetupRow({ label, value, empty, mark, onPress, children }: { label: string; value: string; empty?: boolean; mark?: string; onPress: () => void; children?: React.ReactNode }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${label}: ${value}. Change`}
+      onPress={() => { haptic("tap"); onPress(); }}
+      style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 60, paddingVertical: 8, paddingHorizontal: 10, borderRadius: 14, borderWidth: 1, borderColor: mark ?? colors.border, backgroundColor: mark ? mark + "1A" : colors.surface, opacity: pressed ? 0.8 : 1 })}
+    >
+      <View style={{ flex: 1 }}>
+        <Text style={{ color: colors.faint, fontSize: 11, fontWeight: "800", letterSpacing: 1 }}>{label.toUpperCase()}</Text>
+        <Text style={{ color: empty ? colors.muted : colors.text, fontSize: 16, fontWeight: empty ? "400" : "800" }}>{value}</Text>
+        {children}
+      </View>
+      <Text style={{ color: colors.cyan, fontWeight: "800" }}>Change</Text>
+    </Pressable>
+  );
+}
 
 export default function Experiment() {
   const params = useLocalSearchParams<{ substrate?: string; missionId?: string }>();
@@ -24,32 +47,60 @@ export default function Experiment() {
   const mission = params.missionId ? db.missions.find((m) => m.id === params.missionId) : undefined;
   const available = useMemo(() => (mission ? missionAvailable(g, mission.id) : inventory(g)), [g, mission]);
   const list = useMemo(() => [...available].map((id) => db.compounds.get(id)).filter((c): c is NonNullable<typeof c> => !!c).sort((a, b) => a.name.localeCompare(b.name)), [available]);
+  const canReact = (id: string) => engine.reactionsForSubstrate(id, g.difficulty).length > 0;
 
-  const [substrate, setSubstrate] = useState<string>(params.substrate && available.has(params.substrate) ? params.substrate : list[0]?.id ?? "c_ethene");
+  const [substrate, setSubstrate] = useState<string>(() => (params.substrate && available.has(params.substrate) ? params.substrate : (list.find((c) => canReact(c.id)) ?? list[0])?.id ?? "c_ethene"));
   const [reagents, setReagents] = useState<string[]>([]);
   const [conds, setConds] = useState<Partial<Record<ConditionGroup, string>>>({});
   const [phase, setPhase] = useState<Phase>("idle");
   const [failure, setFailure] = useState<Failure | null>(null);
   const [hintShown, setHintShown] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [sheet, setSheet] = useState<BenchRow | null>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
+  // leaving the screen cancels a reaction that is still running
+  const alive = useRef(true);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
 
   const sub = db.compounds.get(substrate)!;
-  const toggleReagent = (id: string) => setReagents((r) => (r.includes(id) ? r.filter((x) => x !== id) : [...r, id]));
-  const pickSubstrate = (id: string) => {
-    setSubstrate(id);
-    setReagents((r) => r.filter((x) => x !== id));
-    setFailure(null);
-    setPhase("idle");
-  };
   const conditionIds = Object.values(conds).filter(Boolean) as string[];
   const guide = engine.reactionsForSubstrate(substrate, g.difficulty);
 
-  const reset = () => {
-    setReagents([]);
-    setConds({});
+  const changed = () => {
     setFailure(null);
     setPhase("idle");
   };
+  const toggleReagent = (id: string) => {
+    setReagents((r) => (r.includes(id) ? r.filter((x) => x !== id) : [...r, id]));
+    changed();
+  };
+  const toggleCondition = (group: ConditionGroup, id: string) => {
+    setConds((s) => ({ ...s, [group]: s[group] === id ? undefined : id }));
+    changed();
+  };
+  const pickSubstrate = (id: string) => {
+    setSubstrate(id);
+    setReagents((r) => r.filter((x) => x !== id));
+    changed();
+    setSheet(null);
+  };
+  const clear = () => {
+    setReagents([]);
+    setConds({});
+    changed();
+  };
+
+  // first-time walkthrough: beginners, until their first successful reaction
+  const coaching = g.difficulty === "beginner" && g.stats.successes === 0 && !mission;
+  const followable = closestReaction(guide.filter((r) => r.reactants.every((x) => available.has(x))), substrate, { reagents, conditions: conditionIds });
+  const coach = coaching ? coachStep(followable, substrate, { reagents, conditions: conditionIds }, engine.nameOf) : null;
+  const failedRow = failure ? rowForFailure(failure.kind) : null;
+  const mark = (row: BenchRow) => (failedRow === row ? colors.red : coach?.row === row ? colors.amber : undefined);
 
   const run = async () => {
     if (busy) return;
@@ -59,7 +110,9 @@ export default function Experiment() {
     setBusy(true);
     setPhase("running");
     haptic("tap");
+    scroll.current?.scrollTo({ y: 0, animated: true });
     await sleep(res.ok ? 1500 : 800);
+    if (!alive.current) return;
     if (!res.ok) {
       actions.failure();
       setFailure(res);
@@ -74,6 +127,7 @@ export default function Experiment() {
     setPhase("success");
     haptic("success");
     await sleep(350);
+    if (!alive.current) return;
     setBusy(false);
     router.push("/result");
   };
@@ -87,77 +141,43 @@ export default function Experiment() {
     setHintShown(true);
   };
 
-  const catalog = db.raw.reagents;
-  const compoundReagents = list.filter((c) => c.id !== substrate);
+  const startGroups = [
+    { title: "Can react at your level", items: list.filter((c) => canReact(c.id)) },
+    { title: "Nothing recorded to start from", items: list.filter((c) => !canReact(c.id)) },
+  ].filter((x) => x.items.length);
 
   return (
-    <Screen title="Experiment" subtitle={mission ? `Mission: ${mission.title}` : "Free Lab"} back>
-      <GlassCard accent={colors.cyan}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-          <CompoundVisual compound={sub} width={120} height={72} />
-          <View style={{ flex: 1 }}>
-            <Muted>Starting compound</Muted>
-            <Text style={{ color: colors.text, fontSize: 18, fontWeight: "800" }}>{sub.name}</Text>
-            <Formula compound={sub} size={14} />
-          </View>
-        </View>
-      </GlassCard>
-
-      <ReactionAnimation phase={phase} />
-
-      <SectionTitle>1 · Starting compound</SectionTitle>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-        {list.map((c) => (
-          <Chip key={c.id} label={c.name} selected={substrate === c.id} onPress={() => pickSubstrate(c.id)} />
-        ))}
-      </View>
-
-      {g.difficulty !== "advanced" ? (
+    <Screen
+      title="Experiment"
+      subtitle={mission ? `Mission: ${mission.title}` : "Free Lab"}
+      back
+      scrollRef={scroll}
+      footer={<Button label={busy ? "Reacting…" : "Run reaction"} icon="flask" disabled={busy} onPress={run} />}
+    >
+      {coach ? (
         <GlassCard accent={colors.amber}>
-          <Text style={{ color: colors.amber, fontWeight: "800", fontSize: 12, letterSpacing: 1 }}>{g.difficulty === "beginner" ? "GUIDED LAB" : "LAB NOTEBOOK"}</Text>
-          {guide.length === 0 ? (
-            <Muted>{sub.name} is a product here. It has no reactions of its own at your level.</Muted>
-          ) : (
-            guide.map((r) => {
-              const needs = [...r.reactants.filter((x) => x !== substrate), ...r.reagents].map((id) => db.compounds.get(id)?.name ?? db.reagents.get(id)?.name ?? id);
-              return (
-                <Body key={r.id} style={{ fontSize: 14 }}>
-                  • {REACTION_TYPE_LABELS[r.reactionType]}
-                  {g.difficulty === "beginner" && needs.length ? ` — needs ${needs.join(" + ")}` : ""}
-                </Body>
-              );
-            })
-          )}
-          {g.difficulty === "intermediate" ? <Muted>You must pick the right reagents and the right conditions.</Muted> : null}
+          <Text style={{ color: colors.amber, fontWeight: "800", fontSize: 12, letterSpacing: 1 }}>YOUR FIRST REACTION</Text>
+          <Body>{coach.text}</Body>
         </GlassCard>
       ) : null}
 
-      <SectionTitle>2 · Reagents and catalysts</SectionTitle>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-        {catalog.map((r) => (
-          <Chip key={r.id} label={r.name} sub={r.role} selected={reagents.includes(r.id)} onPress={() => toggleReagent(r.id)} color={colors.violet} />
-        ))}
-      </View>
-      <SectionTitle>Compounds on hand</SectionTitle>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-        {compoundReagents.map((c) => (
-          <Chip key={c.id} label={c.name} selected={reagents.includes(c.id)} onPress={() => toggleReagent(c.id)} color={colors.teal} />
-        ))}
-      </View>
-
-      <SectionTitle>3 · Conditions</SectionTitle>
-      {GROUPS.map((grp) => (
-        <View key={grp} style={{ gap: 6 }}>
-          <Text style={{ color: colors.muted, fontWeight: "700", fontSize: 13 }}>{GROUP_LABELS[grp]}</Text>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-            {db.raw.conditions
-              .filter((c) => c.group === grp)
-              .map((c) => (
-                <Chip key={c.id} label={c.name} selected={conds[grp] === c.id} color={colors.amber} onPress={() => setConds((s) => ({ ...s, [grp]: s[grp] === c.id ? undefined : c.id }))} />
-              ))}
+      <GlassCard accent={colors.cyan}>
+        <View style={{ gap: 8 }}>
+          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+            <Text style={{ color: colors.text, fontSize: 17, fontWeight: "800" }}>Your experiment</Text>
+            {reagents.length || conditionIds.length ? (
+              <Pressable accessibilityRole="button" onPress={clear} disabled={busy} hitSlop={10}>
+                <Text style={{ color: colors.muted, fontWeight: "700" }}>Clear</Text>
+              </Pressable>
+            ) : null}
           </View>
+          <SetupRow label="Start with" value={sub.name} mark={mark("start")} onPress={() => !busy && setSheet("start")}>
+            <Formula compound={sub} size={13} />
+          </SetupRow>
+          <SetupRow label="Add" value={reagents.length ? reagents.map(engine.nameOf).join(" + ") : "Nothing added"} empty={!reagents.length} mark={mark("reagents")} onPress={() => !busy && setSheet("reagents")} />
+          <SetupRow label="Conditions" value={conditionIds.length ? conditionIds.map(engine.nameOf).join(", ") : "None set"} empty={!conditionIds.length} mark={mark("conditions")} onPress={() => !busy && setSheet("conditions")} />
         </View>
-      ))}
+      </GlassCard>
 
       {failure ? (
         <GlassCard accent={colors.red}>
@@ -178,14 +198,74 @@ export default function Experiment() {
             )
           ) : null}
         </GlassCard>
+      ) : (
+        <ReactionAnimation phase={phase} height={120} />
+      )}
+
+      {g.difficulty !== "advanced" && !coach ? (
+        <GlassCard accent={colors.amber}>
+          <Text style={{ color: colors.amber, fontWeight: "800", fontSize: 12, letterSpacing: 1 }}>{g.difficulty === "beginner" ? "GUIDED LAB" : "LAB NOTEBOOK"}</Text>
+          {guide.length === 0 ? (
+            <Muted>{sub.name} has no reactions of its own at your level.</Muted>
+          ) : (
+            <>
+              <Muted>{sub.name} can do this:</Muted>
+              {guide.map((r) => {
+                const needs = [...r.reactants.filter((x) => x !== substrate), ...r.reagents].map(engine.nameOf);
+                return (
+                  <Body key={r.id} style={{ fontSize: 14 }}>
+                    • {REACTION_TYPE_LABELS[r.reactionType]}
+                    {g.difficulty === "beginner" && needs.length ? `: add ${needs.join(" + ")}` : ""}
+                  </Body>
+                );
+              })}
+            </>
+          )}
+        </GlassCard>
       ) : null}
 
-      <View style={{ flexDirection: "row", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-        <Badge label={`${reagents.length} reagent${reagents.length === 1 ? "" : "s"}`} color={colors.violet} />
-        <Badge label={`${conditionIds.length} condition${conditionIds.length === 1 ? "" : "s"}`} color={colors.amber} />
-      </View>
-      <Button label={busy ? "Reacting…" : "Run reaction"} icon="flask" disabled={busy} onPress={run} />
-      <Button label="Clear bench" kind="ghost" onPress={reset} disabled={busy} />
+      <Sheet visible={sheet === "start"} title="Start with" rule="Pick one compound." onClose={() => setSheet(null)}>
+        {startGroups.map((group) => (
+          <View key={group.title} style={{ gap: 8 }}>
+            <Text style={groupTitle}>{group.title}</Text>
+            <View style={chipRow}>
+              {group.items.map((c) => (
+                <Chip key={c.id} label={c.name} selected={substrate === c.id} onPress={() => pickSubstrate(c.id)} />
+              ))}
+            </View>
+          </View>
+        ))}
+      </Sheet>
+
+      <Sheet visible={sheet === "reagents"} title="Add" rule="Pick as many as the reaction needs, or none. Tap again to remove." onClose={() => setSheet(null)}>
+        <Text style={groupTitle}>Compounds you have</Text>
+        <View style={chipRow}>
+          {list.filter((c) => c.id !== substrate).map((c) => (
+            <Chip key={c.id} label={c.name} selected={reagents.includes(c.id)} onPress={() => toggleReagent(c.id)} color={colors.teal} />
+          ))}
+        </View>
+        <Text style={groupTitle}>Reagents and catalysts</Text>
+        <View style={chipRow}>
+          {db.raw.reagents.map((r) => (
+            <Chip key={r.id} label={r.name} sub={r.role} selected={reagents.includes(r.id)} onPress={() => toggleReagent(r.id)} color={colors.violet} />
+          ))}
+        </View>
+      </Sheet>
+
+      <Sheet visible={sheet === "conditions"} title="Conditions" rule="At most one from each group. Some reactions need none. Tap again to remove." onClose={() => setSheet(null)}>
+        {GROUPS.map((grp) => (
+          <View key={grp} style={{ gap: 8 }}>
+            <Text style={groupTitle}>{GROUP_LABELS[grp]}</Text>
+            <View style={chipRow}>
+              {db.raw.conditions
+                .filter((c) => c.group === grp)
+                .map((c) => (
+                  <Chip key={c.id} label={c.name} selected={conds[grp] === c.id} color={colors.amber} onPress={() => toggleCondition(grp, c.id)} />
+                ))}
+            </View>
+          </View>
+        ))}
+      </Sheet>
     </Screen>
   );
 }

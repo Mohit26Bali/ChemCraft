@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import React from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance, type StyleProp, type ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { Difficulty } from "../data/types";
 import { haptic } from "./haptics";
@@ -20,6 +20,8 @@ export function Screen({
   tabScreen = false,
   right,
   contentStyle,
+  footer,
+  scrollRef,
 }: {
   children: React.ReactNode;
   title?: string;
@@ -29,6 +31,9 @@ export function Screen({
   tabScreen?: boolean;
   right?: React.ReactNode;
   contentStyle?: StyleProp<ViewStyle>;
+  /** stays visible below the scrolling content */
+  footer?: React.ReactNode;
+  scrollRef?: React.Ref<ScrollViewInstance>;
 }) {
   const body = (
     <>
@@ -53,12 +58,13 @@ export function Screen({
     <LinearGradient colors={[colors.bg2, colors.bg]} style={{ flex: 1 }}>
       <SafeAreaView style={{ flex: 1 }} edges={tabScreen ? ["top", "left", "right"] : ["top", "left", "right", "bottom"]}>
         {scroll ? (
-          <ScrollView contentContainerStyle={[styles.scroll, contentStyle]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+          <ScrollView ref={scrollRef} style={{ flex: 1 }} contentContainerStyle={[styles.scroll, contentStyle]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
             {body}
           </ScrollView>
         ) : (
           <View style={[styles.fixed, contentStyle]}>{body}</View>
         )}
+        {footer ? <View style={styles.footer}>{footer}</View> : null}
       </SafeAreaView>
     </LinearGradient>
   );
@@ -217,6 +223,7 @@ export function EmptyState({ icon = "flask-outline", title, text }: { icon?: Ico
 export const styles = StyleSheet.create({
   scroll: { padding: space.lg, paddingBottom: 40, gap: space.md },
   fixed: { flex: 1, padding: space.lg, gap: space.md },
+  footer: { paddingHorizontal: space.lg, paddingVertical: space.md, borderTopWidth: 1, borderColor: colors.border },
   header: { flexDirection: "row", alignItems: "center", gap: space.sm, marginBottom: space.xs },
   backBtn: { width: MIN_TOUCH - 8, height: MIN_TOUCH - 8, borderRadius: radius.pill, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   title: { color: colors.text, fontSize: 24, fontWeight: "800", letterSpacing: 0.2 },

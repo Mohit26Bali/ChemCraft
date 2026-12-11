@@ -13,7 +13,7 @@ npm install
 npx expo start
 ```
 
-Checks (type-check, database validation, 71 tests):
+Checks (type-check, database validation, 75 tests):
 
 ```bash
 npm run check
@@ -88,7 +88,7 @@ Mission 12, "From Ethene to Ethanoic Acid", works as the spec example: ethene �
 ## 6. Incomplete, untested or missing (read this)
 
 - **Live PubChem has not been tested.** The build sandbox could not reach it. The client is tested against mocked responses only (success, cache, 404, rate limit, offline, formula mismatch). Try the button once on your device.
-- **Not tested on a physical phone or in Expo Go.** What was verified: TypeScript is clean; all 71 tests pass; the Android bundle builds offline with Metro; and the web build was driven headlessly through menu → difficulty → lab → experiment → result → mission completion with no console errors. Touch feel, haptics, safe-area insets and performance on real devices are unverified.
+- **Not tested on a physical phone or in Expo Go.** What was verified: TypeScript is clean; all 75 tests pass; the Android bundle builds offline with Metro; and the web build was driven headlessly through menu → difficulty → lab → experiment → result → mission completion with no console errors. Touch feel, haptics, safe-area insets and performance on real devices are unverified.
 - **Package versions were pinned offline** from Expo's bundled version list because Expo's servers were unreachable. `npx expo install --check` on your machine is a good first step.
 - **No Rhea or KEGG integration** (listed as optional/future).
 - **No condition-optimisation mechanic.** Advanced mechanics implemented: limiting reagent/yield, mechanism identification, competing-pathway notes, strict condition selection. "Yield" is a typical textbook value per reaction, not a simulation.
@@ -109,5 +109,5 @@ src/storage/    persistence (AsyncStorage-compatible, tested in memory)
 src/services/   optional PubChem client
 src/ui/         shared components, animation, structure viewer
 scripts/        validate-data, import-ord
-tests/          71 tests (node:test via tsx)
+tests/          75 tests (node:test via tsx)
 ```
